@@ -209,6 +209,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 }
 </style>
 <link rel="stylesheet" href="navigation.css?v=43d924b92803">
+<link rel="stylesheet" href="csharp-lessons.css">
 </head>
 <body>
 
@@ -271,6 +272,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
       <a href="#ch21"><b>21</b>Переменные</a>
       <a href="#ch22"><b>22</b>Классы</a>
       <a href="#ch23"><b>23</b>Триггеры</a>
+      <a href="#ch24"><b>24</b>Интерактивные объекты</a>
       <h3 class="nav-group">Приложения</h3>
       <a href="#keys"><b>А</b>Клавиши</a>
       <a href="#fix"><b>Б</b>Если не работает</a>
@@ -336,6 +338,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
     <li><a href="#ch21"><b>21</b>Переменные и типы данных</a></li>
     <li><a href="#ch22"><b>22</b>Классы объектов и наследование</a></li>
     <li><a href="#ch23"><b>23</b>Столкновения и триггеры</a></li>
+    <li><a href="#ch24"><b>24</b>Классы объектов. Продолжение</a></li>
   </ul>
   <p class="toc-h">Приложения</p>
   <ul class="toc">
@@ -2055,6 +2058,40 @@ public class HelloWorld : MonoBehaviour
         </tbody>
       </table></div>
     </div>
+    <div class="card wide lesson-lab" data-s>
+      <h3>Кто вызывает код и откуда берутся команды Unity</h3>
+      <p>В скрипте HelloWorld есть два разных действия. Ты <b>объявляешь</b> метод <code>Start</code>, а внутри него <b>вызываешь</b> готовый метод <code>print</code>. Если названия пока сливаются, проследи путь от кнопки Play до сообщения в Console.</p>
+      <dl class="lesson-reference">
+        <div><dt><code>using UnityEngine;</code></dt><dd>Библиотека Unity уже подключена в проекте. Эта строка позволяет писать короткие имена типов из пространства имён UnityEngine, например <code>MonoBehaviour</code> вместо <code>UnityEngine.MonoBehaviour</code>.</dd></div>
+        <div><dt><code>: MonoBehaviour</code></dt><dd>Класс наследуется от базового класса скриптов Unity. Благодаря этому экземпляр можно прикрепить к GameObject, а внутри класса доступны унаследованные члены вроде <code>print</code> и <code>gameObject</code>.</dd></div>
+        <div><dt><code>Start()</code> и <code>Update()</code></dt><dd>Их тело пишешь ты. Unity узнаёт методы по имени и сигнатуре. <code>Start</code> вызывается один раз перед первым Update включённого компонента, <code>Update</code> — каждый кадр, пока компонент включён и объект активен.</dd></div>
+        <div><dt><code>print("Hello");</code></dt><dd>Круглые скобки здесь означают вызов. Строка в скобках — аргумент. Unity пишет сообщение в Console, а сам метод ничего не возвращает. В обычном классе можно вызвать <code>Debug.Log("Hello")</code> через тип Debug из UnityEngine.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>От Play до Console</h4>
+        <ol class="trace-steps">
+          <li><h4>Нажимаем Play</h4><p>На активном кубе есть включённый компонент HelloWorld. Unity готовится вызвать его Start.</p><pre class="cs"><code>public class HelloWorld : MonoBehaviour</code></pre></li>
+          <li><h4>Unity входит в Start</h4><p>Слово void говорит, что метод не возвращает значение. Скобки пустые, потому что у Start здесь нет параметров.</p><pre class="cs"><code>void Start()</code></pre></li>
+          <li><h4>Наш код вызывает print</h4><p>Unity выводит текст. При следующем кадре Start для этого экземпляра второй раз не вызовется.</p><pre class="cs"><code>print(&quot;Hello, World!&quot;);</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+      <div class="lesson-question">
+        <h4>Предскажи результат</h4>
+        <p>Что произойдёт, если перенести единственный вызов print из Start в Update? Нажми на свой вариант, чтобы проверить себя.</p>
+        <details><summary>Сообщение начнёт повторяться</summary><p>Верно. Update выполняется каждый кадр, поэтому и вложенный вызов print повторяется.</p></details>
+        <details><summary>Сообщение всё равно появится один раз</summary><p>Так было бы в Start. Update вызывается снова в каждом кадре.</p></details>
+      </div>
+      <div class="lesson-practice">
+        <h4>Попробуй в Unity</h4>
+        <p>Переименуй <code>Start</code> в <code>SayHello</code> и запусти сцену. Сообщение исчезнет. Верни <code>Start</code> и вызови из него <code>SayHello()</code>. Так ты увидишь разницу между событием Unity и своим методом.</p>
+      </div>
+    </div>
     <div class="card" data-s>
       <h3>Правила записи C#</h3>
       <ul>
@@ -2270,6 +2307,40 @@ public class NPC : MonoBehaviour
       <p><code>Vector3</code> хранит три значения: x, y и z. Здесь сначала читаем позицию в локальную переменную, затем меняем z и записываем позицию обратно.</p>
       <div class="note tip"><b class="l">Зачем deltaTime</b><code>Time.deltaTime</code> — время между кадрами в секундах. Умножение скорости на это время делает перемещение зависимым от прошедшего времени. При speed = 1.2 объект проходит примерно 1.2 единицы за секунду.</div>
     </div>
+    <div class="card wide lesson-lab" data-s>
+      <h3>Куб движется вперёд: разбираем один кадр</h3>
+      <p>Возьмём движение из NPC.cs. Для простого опыта прикрепи скрипт к кубу без Rigidbody. Задай Speed = 2 в Inspector. В модели куб начинает кадр в точке (0, 0, 0), а между кадрами прошло 0,02 секунды.</p>
+      <dl class="lesson-reference">
+        <div><dt><code>transform.position</code></dt><dd><code>transform</code> — свойство компонента, доступное через MonoBehaviour. Оно даёт Transform того объекта, где висит скрипт. <code>position</code> — свойство Transform с позицией в мировых координатах. Точка выбирает член объекта.</dd></div>
+        <div><dt><code>Vector3 newPosition</code></dt><dd><code>Vector3</code> — тип Unity с тремя полями <code>x</code>, <code>y</code>, <code>z</code>. Присваивание копирует координаты в локальную переменную. Она создаётся заново при каждом вызове Update.</dd></div>
+        <div><dt><code>Time.deltaTime</code></dt><dd><code>Time</code> — тип Unity. Его свойство <code>deltaTime</code> читаем прямо по имени типа. Оно даёт прошедшее игровое время в секундах. Скорость в единицах за секунду умножаем на время кадра и получаем расстояние.</dd></div>
+        <div><dt><code>newPosition.z += …</code></dt><dd><code>+=</code> прибавляет к старому значению. Ось Z здесь мировая, поэтому поворот куба не меняет направление движения.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>От координат до перемещения</h4>
+        <ol class="trace-steps">
+          <li><h4>Берём копию позиции</h4><p>У куба и у локальной копии пока одинаковые координаты (0, 0, 0).</p><pre class="cs"><code>Vector3 newPosition = transform.position;</code></pre></li>
+          <li><h4>Меняем координату в копии</h4><p>2 × 0,02 даёт 0,04. Теперь в копии (0, 0, 0.04), а куб ещё в исходной точке.</p><pre class="cs"><code>newPosition.z += speed * Time.deltaTime;</code></pre></li>
+          <li><h4>Записываем позицию обратно</h4><p>Теперь куб тоже в точке (0, 0, 0.04). В следующем кадре Update прочитает уже эту позицию.</p><pre class="cs"><code>transform.position = newPosition;</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+      <div class="lesson-question">
+        <h4>Предскажи результат</h4>
+        <p>Что произойдёт, если убрать последнюю строку? Нажми на свой вариант, чтобы проверить себя.</p>
+        <details><summary>Куб останется на месте</summary><p>Верно. Мы поменяли только локальную копию координат.</p></details>
+        <details><summary>Куб будет двигаться как раньше</summary><p>Для движения нужно записать координаты в свойство transform.position.</p></details>
+      </div>
+      <div class="lesson-practice">
+        <h4>Попробуй в Unity</h4>
+        <p>Верни последнюю строку, замени <code>z</code> на <code>x</code> и проверь, куда поедет куб. Затем поверни его на 90° вокруг Y. Направление останется вдоль мировой X.</p>
+      </div>
+    </div>
     <div class="card sum wide" data-s>
       <h3>Коротко</h3>
       <p>Тип + имя + значение: <code>float speed = 1.2f;</code>. Повторное присваивание обновляет переменную. Поля видны методам класса, локальные переменные — своему блоку. Настраивай параметры компонента в Inspector и учитывай порядок команд.</p>
@@ -2310,6 +2381,46 @@ public class Robot : MonoBehaviour
     }
 }</code></pre>
       <p>Поля удобно размещать перед методами. У метода после имени есть <code>()</code> и блок <code>{ }</code>. <code>void</code> означает, что он не возвращает результат. SayHello нужно вызвать; само объявление его не запускает.</p>
+    </div>
+    <div class="card wide lesson-lab" data-s>
+      <h3>Свои методы: параметры, вызов и результат</h3>
+      <p>Метод — именованное действие класса. Поле хранит данные между вызовами, а параметр получает значение на время одного вызова. Следующий фрагмент можно поместить внутри класса NPC из главы 21.</p>
+      <dl class="lesson-reference">
+        <div><dt><code>public void Heal(int amount)</code></dt><dd><code>public</code> разрешает вызов из другого класса. <code>void</code> означает отсутствие результата, а <code>int amount</code> объявляет параметр — входное целое число.</dd></div>
+        <div><dt><code>Heal(2)</code></dt><dd><code>2</code> — аргумент, который получает параметр <code>amount</code>. Внутри NPC можно вызвать <code>Heal(2)</code>, а из другого компонента — <code>npc.Heal(2)</code>, если есть ссылка на экземпляр NPC.</dd></div>
+        <div><dt><code>public bool HasHealth()</code></dt><dd><code>bool</code> — тип результата. Выражение <code>health &gt; 0</code> даёт <code>true</code> или <code>false</code>. <code>return</code> завершает метод и отдаёт это значение вызывающему коду.</dd></div>
+        <div><dt><code>GetComponent&lt;NPC&gt;()</code></dt><dd>Готовый метод Unity, доступный компоненту. В угловых скобках указываем тип для поиска, круглые скобки запускают вызов. Поиск идёт на том же GameObject. Если NPC там нет, прежде чем вызывать его методы, проверь ссылку на <code>null</code>.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>Один вызов Heal и одна проверка</h4>
+        <ol class="trace-steps">
+          <li><h4>До вызова</h4><p>У этого экземпляра NPC здоровье равно 5. Вызов Heal передаёт числу amount значение 2.</p><pre class="cs"><code>Heal(2);</code></pre></li>
+          <li><h4>Внутри Heal</h4><p>Поле health увеличивается на amount. После выхода из метода поле сохранит значение 7.</p><pre class="cs"><code>public void Heal(int amount)
+{
+    health += amount;
+}</code></pre></li>
+          <li><h4>Проверяем состояние</h4><p>7 больше нуля. Вызов HasHealth() вернёт true. Это значение можно записать в переменную или использовать в условии.</p><pre class="cs"><code>public bool HasHealth()
+{
+    return health &gt; 0;
+}</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+      <div class="lesson-question">
+        <h4>Предскажи результат</h4>
+        <p>У двух NPC по 5 здоровья. Что будет после вызова npcA.Heal(2)? Нажми на свой вариант, чтобы проверить себя.</p>
+        <details><summary>У первого 7, у второго 5</summary><p>Верно. Поле health принадлежит конкретному экземпляру.</p></details>
+        <details><summary>У обоих 7</summary><p>У каждого NPC своё поле health. Вызов через npcA меняет только его значение.</p></details>
+      </div>
+      <div class="lesson-practice">
+        <h4>Попробуй в Unity</h4>
+        <p>Добавь оба метода к NPC из предыдущей главы. В конце <code>Start</code> напиши <code>Heal(2);</code>, затем <code>Debug.Log(health);</code> и <code>Debug.Log(HasHealth());</code>. При исходных Health = 5 и Level = 1 ожидай 8 и True: Start уже прибавил уровень.</p>
+      </div>
     </div>
     <div class="card wide" data-s>
       <h3>Как читать объявление класса</h3>
@@ -2462,6 +2573,39 @@ public class SpeedTrigger : MonoBehaviour
       <p>Проверка <code>player != null</code> пропускает объекты без нужного компонента, а <code>&amp;&amp;</code> означает «и». Условие <code>speedFactor &gt; 0f</code> исключает нулевой и отрицательный множители.</p>
       <div class="note warn"><b class="l">Условия примера</b>Используй один коллайдер игрока, расположенный на том же GameObject, что и FirstPersonMovement. Не меняй множитель и скорость другим кодом, пока игрок внутри. Для нескольких коллайдеров или отключения зоны во время эффекта понадобится отдельный учёт входов и сброс ускорения.</div>
     </div>
+    <div class="card wide lesson-lab" data-s>
+      <h3>Как Unity передаёт в скрипт вошедший коллайдер</h3>
+      <p>Ты объявляешь методы событий, а физика Unity вызывает их. В этом опыте у игрока один коллайдер с компонентом FirstPersonMovement на том же объекте. Начальная скорость бега — 8, множитель — 2,5.</p>
+      <dl class="lesson-reference">
+        <div><dt><code>OnTriggerEnter(Collider other)</code></dt><dd>Имя метода и тип параметра задаёт Unity. Имя <code>other</code> можно сменить. Во время вызова Unity передаёт в параметр коллайдер, который вошёл в зону.</dd></div>
+        <div><dt><code>other.GetComponent&lt;FirstPersonMovement&gt;()</code></dt><dd><code>GetComponent</code> — метод Unity, а <code>FirstPersonMovement</code> — тип скрипта из учебного проекта. Поиск идёт на объекте коллайдера other. Вызывай метод с тем типом, который действительно есть на игроке.</dd></div>
+        <div><dt><code>player != null &amp;&amp; speedFactor &gt; 0f</code></dt><dd>Оператор <code>&amp;&amp;</code> требует, чтобы обе проверки были истинны. Если компонент не найден, блок пропускается и код внутри не пытается обращаться к <code>player.runSpeed</code>.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>Игрок входит, остаётся внутри и выходит</h4>
+        <ol class="trace-steps">
+          <li><h4>Вход</h4><p>Unity вызывает OnTriggerEnter. Компонент найден, множитель положительный. Скорость меняется с 8 до 20.</p><pre class="cs"><code>player.runSpeed *= speedFactor;</code></pre></li>
+          <li><h4>Внутри зоны</h4><p>Скрипт не объявляет OnTriggerStay. В этой модели скорость остаётся 20.</p><pre class="cs"><code>// runSpeed = 20</code></pre></li>
+          <li><h4>Выход</h4><p>Unity вызывает OnTriggerExit. Деление 20 на 2,5 возвращает скорость 8 при том же множителе.</p><pre class="cs"><code>player.runSpeed /= speedFactor;</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+      <div class="lesson-question">
+        <h4>Предскажи результат</h4>
+        <p>В зону попал ящик с Rigidbody без FirstPersonMovement. Что сделает ускоритель? Нажми на свой вариант, чтобы проверить себя.</p>
+        <details><summary>Пропустит ящик</summary><p>Верно. Поиск вернёт null, а условие не пропустит выполнение в блок.</p></details>
+        <details><summary>Ускорит ящик</summary><p>У ящика нет нужного компонента с полем runSpeed. Само событие входа может прийти, но условие не выполнится.</p></details>
+      </div>
+      <div class="lesson-practice">
+        <h4>Попробуй в Unity</h4>
+        <p>Проверь в Play, что Run Speed меняется при входе и возвращается после выхода. Если событие приходит, а скорость не меняется, проверь, на одном ли GameObject находятся коллайдер и FirstPersonMovement.</p>
+      </div>
+    </div>
     <div class="card" data-s>
       <h3>Прикрепить и проверить ускоритель</h3>
       <ol>
@@ -2476,6 +2620,153 @@ public class SpeedTrigger : MonoBehaviour
     <div class="card sum" data-s>
       <h3>Коротко</h3>
       <p>Collider задаёт оболочку, Is Trigger превращает её в область событий. Enter включает эффект, Exit снимает. GetComponent находит компонент другого объекта, точка открывает доступ к его полю. Ошибки настройки ищи в <a href="#fix">разделе «Если что-то не работает»</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ch24">
+  <div class="sec-head">
+    <span class="code">Глава 24</span>
+    <h2>Классы объектов. Продолжение</h2>
+    <p>Сделаем телепорт, батут и ловушку для 3D-платформера. Все три объекта реагируют на вход игрока в триггер, но выполняют разные действия.</p>
+  </div>
+  <div class="grid">
+    <div class="card wide" data-s>
+      <h3>Подготовь площадку для проверки</h3>
+      <ol>
+        <li>Возьми игрока из главы <a href="#ch23">«Столкновения и триггеры»</a> или создай тестовую капсулу с <span class="ui">Collider</span> и <span class="ui">Rigidbody</span>. Поставь тег <span class="ui">Player</span> на объект с Rigidbody. Для тестовой капсулы оставь включённой гравитацию и выключи <span class="ui">Is Kinematic</span>.</li>
+        <li>Для каждой механики создай отдельный объект с <span class="ui">Box Collider</span> и включи <span class="ui">Is Trigger</span>. Если объект должен быть твёрдым, добавь ему отдельную поверхность с обычным коллайдером. Размести зону так, чтобы игрок успел войти в неё до столкновения с поверхностью.</li>
+        <li>Сохрани каждый класс в одноимённом файле и прикрепи его к объекту с триггером. С пустой капсулой можно обойтись без скрипта управления: помести её над нужной зоной и нажми Play.</li>
+      </ol>
+      <p><code>other</code> — коллайдер, который вошёл в зону. <code>other.attachedRigidbody</code> даёт ссылку на его физическое тело, даже если сам коллайдер находится на дочернем объекте. Проверка тега позволяет пропустить ящики и другие объекты.</p>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Телепорт меняет позицию игрока</h3>
+      <p>Создай пустой объект <span class="ui">ExitPoint</span> там, где должен появиться игрок. Оставь место для его коллайдера и расположи точку вне других триггеров. Перетащи <span class="ui">ExitPoint</span> в поле <span class="ui">Destination</span> в Inspector.</p>
+      <pre class="cs"><code>using UnityEngine;
+
+public class TeleportZone : MonoBehaviour
+{
+    [SerializeField] private Transform destination;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Rigidbody player = other.attachedRigidbody;
+        if (player == null || !player.CompareTag("Player") || destination == null)
+        {
+            return;
+        }
+
+        player.position = destination.position;
+        player.velocity = Vector3.zero;
+    }
+}</code></pre>
+      <p><code>destination.position</code> берёт координаты точки в мире. <code>Vector3.zero</code> обнуляет линейную скорость, чтобы игрок не продолжил падение или разбег после переноса. Если поле Destination пустое, метод завершится без переноса.</p>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Батут подбрасывает игрока</h3>
+      <p>В презентации батут меняет параметр высоты прыжка в контроллере. Здесь сделаем автоматический отскок через Rigidbody, чтобы пример работал с тестовой капсулой. Задай <span class="ui">Bounce Speed</span> в Inspector.</p>
+      <pre class="cs"><code>using UnityEngine;
+
+public class BouncePad : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float bounceSpeed = 8f;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Rigidbody player = other.attachedRigidbody;
+        if (player == null || !player.CompareTag("Player"))
+        {
+            return;
+        }
+
+        Vector3 velocity = player.velocity;
+        velocity.y = bounceSpeed;
+        player.velocity = velocity;
+    }
+}</code></pre>
+      <p>Меняется только вертикальная скорость. Например, при скорости <code>(2, -4, 1)</code> и настройке <code>8</code> получится <code>(2, 8, 1)</code>. Горизонтальное движение сохранится. Если контроллер игрока сам перезаписывает скорость, отскок нужно встроить в его логику движения.</p>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Ловушка перезапускает сцену</h3>
+      <p>В Unity 2021.3 открой <span class="path"><span>File</span><span>Build Settings</span></span> и добавь сохранённую сцену в <span class="ui">Scenes In Build</span>. Убедись, что она включена в списке.</p>
+      <pre class="cs"><code>using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class RestartTrap : MonoBehaviour
+{
+    private bool restarting;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Rigidbody player = other.attachedRigidbody;
+        if (restarting || player == null || !player.CompareTag("Player"))
+        {
+            return;
+        }
+
+        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        if (sceneIndex &lt; 0)
+        {
+            Debug.LogWarning("Добавь текущую сцену в Scenes In Build.");
+            return;
+        }
+
+        restarting = true;
+        SceneManager.LoadScene(sceneIndex);
+    }
+}</code></pre>
+      <p>Поле <code>restarting</code> запоминает, что ловушка уже запросила перезапуск. После загрузки восстановится сохранённое состояние сцены, включая исходное положение игрока.</p>
+    </div>
+
+    <div class="card wide lesson-lab" data-s>
+      <h3>Читаем API телепорта, батута и ловушки</h3>
+      <p>У всех трёх скриптов одна точка входа, <code>OnTriggerEnter</code>. Сначала выясняем, кто вошёл, потом выполняем действие. Разбери, что в каждой строке читается, вызывается или изменяется.</p>
+      <dl class="lesson-reference">
+        <div><dt><code>other.attachedRigidbody</code></dt><dd>Свойство Collider возвращает связанное физическое тело или <code>null</code>. Collider может быть дочерним объектом тела. <code>player.CompareTag("Player")</code> вызывает метод компонента и проверяет тег GameObject этого Rigidbody.</dd></div>
+        <div><dt><code>[SerializeField] private Transform destination</code></dt><dd><code>SerializeField</code> — атрибут Unity, который позволяет сохранить поддерживаемое закрытое поле и настроить его через Inspector. Сюда перетаскивают ExitPoint. При пустом поле отрабатывает <code>return;</code>, который завершает метод досрочно.</dd></div>
+        <div><dt><code>player.position</code> и <code>player.velocity</code></dt><dd>Это свойства Rigidbody. Запись в <code>position</code> телепортирует тело. <code>velocity</code> хранит скорость по трём осям. Чтобы обновить только Y, прочитай вектор, измени копию и запиши её обратно.</dd></div>
+        <div><dt><code>SceneManager.LoadScene(sceneIndex)</code></dt><dd>Метод вызывается через тип SceneManager из пространства имён <code>UnityEngine.SceneManagement</code>. Ему передают индекс сцены из списка сборки. <code>GetActiveScene()</code> возвращает активную сцену, из которой берём свойство <code>buildIndex</code>.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>Что меняет каждая зона</h4>
+        <ol class="trace-steps">
+          <li><h4>Телепорт</h4><p>Назначенная точка задаёт новую позицию тела. Затем обнуляем линейную скорость, чтобы игрок не продолжил падение после переноса.</p><pre class="cs"><code>player.position = destination.position;
+player.velocity = Vector3.zero;</code></pre></li>
+          <li><h4>Батут</h4><p>Из скорости (2, −4, 1) получаем (2, 8, 1). Горизонтальные составляющие остаются прежними.</p><pre class="cs"><code>Vector3 velocity = player.velocity;
+velocity.y = bounceSpeed;
+player.velocity = velocity;</code></pre></li>
+          <li><h4>Ловушка</h4><p>При наличии сцены в сборке запрос загружает её снова. Поле restarting блокирует повторный запрос от этой ловушки до загрузки.</p><pre class="cs"><code>restarting = true;
+SceneManager.LoadScene(sceneIndex);</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+      <div class="lesson-question">
+        <h4>Предскажи результат</h4>
+        <p>Что будет, если забыть назначить ExitPoint в Inspector? Нажми на свой вариант, чтобы проверить себя.</p>
+        <details><summary>Телепорт пропустит действие</summary><p>Верно. Проверка destination == null сработает до чтения destination.position.</p></details>
+        <details><summary>Игрок переместится в координаты (0, 0, 0)</summary><p>Пустая ссылка не задаёт координат. Метод завершится на return.</p></details>
+      </div>
+      <div class="lesson-practice">
+        <h4>Попробуй в Unity</h4>
+        <p>Проверь телепорт с пустым и заполненным Destination. Затем сравни отскок с Bounce Speed = 4 и 8. Если ловушка пишет предупреждение, проверь, что сцена сохранена и включена в Scenes In Build.</p>
+      </div>
+    </div>
+    <div class="card wide sum" data-s>
+      <h3>Самопроверка</h3>
+      <ul>
+        <li>Проверь каждый объект отдельно. Игрок появляется в ExitPoint, отскакивает вверх и возвращается к старту после попадания в ловушку.</li>
+        <li>Проверь обычный куб с Rigidbody без тега Player. Вход куба в зону не должен запускать механику.</li>
+        <li>Предскажи результат перед проверкой. Что изменится, если увеличить Bounce Speed? Почему триггер телепорта не стоит размещать в точке выхода?</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -2672,6 +2963,7 @@ public class SpeedTrigger : MonoBehaviour
 })();
 </script>
 <script src="navigation.js?v=9dcf95dca822"></script>
+<script src="csharp-lessons.js"></script>
 </body>
 </html>
 
