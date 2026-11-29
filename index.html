@@ -292,7 +292,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
       <span><kbd>ПКМ</kbd> правая кнопка мыши</span>
       <span><kbd>ЛКМ</kbd> левая кнопка мыши</span>
       <span>На Mac вместо <kbd>Ctrl</kbd> жми <kbd>Command</kbd></span>
-      <span>Версия редактора: <span class="num">Unity 2021.3</span></span>
+      <span>Интерфейс в главах 1–23 показан на Unity 2021.3. Примеры главы 24 рассчитаны на Unity 6.</span>
     </div>
   </div>
 </div>
@@ -2629,7 +2629,7 @@ public class SpeedTrigger : MonoBehaviour
   <div class="sec-head">
     <span class="code">Глава 24</span>
     <h2>Классы объектов. Продолжение</h2>
-    <p>Сделаем телепорт, батут и ловушку для 3D-платформера. Все три объекта реагируют на вход игрока в триггер, но выполняют разные действия.</p>
+    <p>Сделаем телепорт, батут и ловушку для 3D-платформера. Все три объекта реагируют на вход игрока в триггер. Примеры рассчитаны на Unity 6 (6000.x).</p>
   </div>
   <div class="grid">
     <div class="card wide" data-s>
@@ -2637,7 +2637,7 @@ public class SpeedTrigger : MonoBehaviour
       <ol>
         <li>Возьми игрока из главы <a href="#ch23">«Столкновения и триггеры»</a> или создай тестовую капсулу с <span class="ui">Collider</span> и <span class="ui">Rigidbody</span>. Поставь тег <span class="ui">Player</span> на объект с Rigidbody. Для тестовой капсулы оставь включённой гравитацию и выключи <span class="ui">Is Kinematic</span>.</li>
         <li>Для каждой механики создай отдельный объект с <span class="ui">Box Collider</span> и включи <span class="ui">Is Trigger</span>. Если объект должен быть твёрдым, добавь ему отдельную поверхность с обычным коллайдером. Размести зону так, чтобы игрок успел войти в неё до столкновения с поверхностью.</li>
-        <li>Сохрани каждый класс в одноимённом файле и прикрепи его к объекту с триггером. С пустой капсулой можно обойтись без скрипта управления: помести её над нужной зоной и нажми Play.</li>
+        <li>Сохрани каждый класс в одноимённом файле и прикрепи его к объекту с триггером. Для проверки телепорта и ловушки достаточно капсулы: помести её немного выше триггера, чтобы она вошла в зону при падении. Для батута понадобится скрипт прыжка из этой главы.</li>
       </ol>
       <p><code>other</code> — коллайдер, который вошёл в зону. <code>other.attachedRigidbody</code> даёт ссылку на его физическое тело, даже если сам коллайдер находится на дочернем объекте. Проверка тега позволяет пропустить ящики и другие объекты.</p>
     </div>
@@ -2654,46 +2654,143 @@ public class TeleportZone : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Rigidbody player = other.attachedRigidbody;
-        if (player == null || !player.CompareTag("Player") || destination == null)
+        if (player == null || !player.CompareTag(&quot;Player&quot;) || destination == null)
         {
             return;
         }
 
         player.position = destination.position;
-        player.velocity = Vector3.zero;
+        player.linearVelocity = Vector3.zero;
     }
 }</code></pre>
       <p><code>destination.position</code> берёт координаты точки в мире. <code>Vector3.zero</code> обнуляет линейную скорость, чтобы игрок не продолжил падение или разбег после переноса. Если поле Destination пустое, метод завершится без переноса.</p>
     </div>
 
     <div class="card wide" data-s>
-      <h3>Батут подбрасывает игрока</h3>
-      <p>В презентации батут меняет параметр высоты прыжка в контроллере. Здесь сделаем автоматический отскок через Rigidbody, чтобы пример работал с тестовой капсулой. Задай <span class="ui">Bounce Speed</span> в Inspector.</p>
+      <h3>Прыжок игрока в Unity 6</h3>
+      <p>Батут меняет высоту прыжка, а игрок прыгает по нажатию пробела. <code>PlatformerJump</code> — учебный компонент, который можно проверить на капсуле. Если в твоём проекте уже есть скрипт прыжка, отключи его на время проверки, чтобы два скрипта не управляли скоростью одновременно.</p>
+      <ol>
+        <li>Проверь, что установлен пакет <span class="ui">Input System</span> в Package Manager. В <span class="path"><span>Edit</span><span>Project Settings</span><span>Player</span></span> для <span class="ui">Active Input Handling</span> выбери <span class="ui">Input System Package (New)</span> или <span class="ui">Both</span>. Если старый контроллер использует <code>Input.GetAxis</code>, выбери <span class="ui">Both</span>.</li>
+        <li>Прикрепи <code>PlatformerJump.cs</code> к тому же объекту, что и Rigidbody. Создай дочерний пустой объект у ступней и назначь его в <span class="ui">Ground Check</span>.</li>
+        <li>Положи пол с обычным коллайдером на отдельный слой, например <span class="ui">Ground</span>. В <span class="ui">Ground Layers</span> выбери этот слой. Игрок и триггеры батута не должны входить в эту маску. Для расчёта высоты нужна включённая гравитация вниз по Y. Для теста выставь <span class="ui">Linear Damping</span> в 0.</li>
+      </ol>
       <pre class="cs"><code>using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class BouncePad : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+public class PlatformerJump : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float bounceSpeed = 8f;
+    [SerializeField, Min(0f)] private float jumpHeight = 1f;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private LayerMask groundLayers;
 
-    private void OnTriggerEnter(Collider other)
+    private Rigidbody body;
+    private bool jumpRequested;
+
+    public float JumpHeight
     {
-        Rigidbody player = other.attachedRigidbody;
-        if (player == null || !player.CompareTag("Player"))
+        get { return jumpHeight; }
+        set { jumpHeight = Mathf.Max(0f, value); }
+    }
+
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current != null &amp;&amp; Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            jumpRequested = true;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!jumpRequested)
         {
             return;
         }
 
-        Vector3 velocity = player.velocity;
-        velocity.y = bounceSpeed;
-        player.velocity = velocity;
+        jumpRequested = false;
+        if (groundCheck == null || jumpHeight &lt;= 0f ||
+            !Physics.CheckSphere(groundCheck.position, 0.12f, groundLayers, QueryTriggerInteraction.Ignore))
+        {
+            return;
+        }
+
+        Vector3 velocity = body.linearVelocity;
+        velocity.y = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
+        body.linearVelocity = velocity;
+    }
+
+    private void OnDisable()
+    {
+        jumpRequested = false;
     }
 }</code></pre>
-      <p>Меняется только вертикальная скорость. Например, при скорости <code>(2, -4, 1)</code> и настройке <code>8</code> получится <code>(2, 8, 1)</code>. Горизонтальное движение сохранится. Если контроллер игрока сам перезаписывает скорость, отскок нужно встроить в его логику движения.</p>
+      <p><code>Update</code> запоминает нажатие пробела, а <code>FixedUpdate</code> применяет прыжок на шаге физики. <code>Physics.CheckSphere</code> проверяет, пересекается ли маленькая сфера у ступней с коллайдером на слое пола, и игнорирует триггеры. <code>JumpHeight</code> задаёт высоту в единицах Unity. Формула под корнем вычисляет скорость по Y, необходимую для этой высоты при заданной гравитации. Скорость по X и Z сохраняется.</p>
+    </div>
+
+    <div class="card wide" data-s>
+      <h3>Батут повышает высоту прыжка</h3>
+      <p>Прикрепи <code>BouncePad.cs</code> к триггеру над твёрдой площадкой. В Inspector задай <span class="ui">Boosted Jump Height</span> = 3. Для примера используй один коллайдер игрока и зоны батута без перекрытия.</p>
+      <pre class="cs"><code>using UnityEngine;
+
+public class BouncePad : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float boostedJumpHeight = 3f;
+
+    private PlatformerJump currentPlayer;
+    private Collider playerCollider;
+    private float originalJumpHeight;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Rigidbody body = other.attachedRigidbody;
+        if (currentPlayer != null || body == null || !body.CompareTag(&quot;Player&quot;) ||
+            !body.TryGetComponent&lt;PlatformerJump&gt;(out var jump))
+        {
+            return;
+        }
+
+        currentPlayer = jump;
+        playerCollider = other;
+        originalJumpHeight = jump.JumpHeight;
+        jump.JumpHeight = boostedJumpHeight;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other == playerCollider)
+        {
+            RestoreJumpHeight();
+        }
+    }
+
+    private void OnDisable()
+    {
+        RestoreJumpHeight();
+    }
+
+    private void RestoreJumpHeight()
+    {
+        if (currentPlayer != null)
+        {
+            currentPlayer.JumpHeight = originalJumpHeight;
+        }
+
+        currentPlayer = null;
+        playerCollider = null;
+    }
+}</code></pre>
+      <p>При входе <code>TryGetComponent</code> ищет <code>PlatformerJump</code> на объекте Rigidbody. Батут запоминает прежнюю высоту прыжка и задаёт новую. После выхода или отключения батута прежнее значение восстанавливается. Если игрок уже в воздухе, восстановление влияет на следующий прыжок.</p>
     </div>
 
     <div class="card wide" data-s>
       <h3>Ловушка перезапускает сцену</h3>
-      <p>В Unity 2021.3 открой <span class="path"><span>File</span><span>Build Settings</span></span> и добавь сохранённую сцену в <span class="ui">Scenes In Build</span>. Убедись, что она включена в списке.</p>
+      <p>В Unity 6 открой <span class="path"><span>File</span><span>Build Profiles</span><span>Scene List</span></span> и добавь сохранённую сцену. Убедись, что она включена в список сцен активного профиля.</p>
       <pre class="cs"><code>using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -2704,20 +2801,20 @@ public class RestartTrap : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Rigidbody player = other.attachedRigidbody;
-        if (restarting || player == null || !player.CompareTag("Player"))
+        if (restarting || player == null || !player.CompareTag(&quot;Player&quot;))
         {
             return;
         }
 
-        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int sceneIndex = gameObject.scene.buildIndex;
         if (sceneIndex &lt; 0)
         {
-            Debug.LogWarning("Добавь текущую сцену в Scenes In Build.");
+            Debug.LogWarning(&quot;Добавь сцену ловушки в Scene List активного профиля сборки.&quot;);
             return;
         }
 
         restarting = true;
-        SceneManager.LoadScene(sceneIndex);
+        SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single);
     }
 }</code></pre>
       <p>Поле <code>restarting</code> запоминает, что ловушка уже запросила перезапуск. После загрузки восстановится сохранённое состояние сцены, включая исходное положение игрока.</p>
@@ -2729,19 +2826,18 @@ public class RestartTrap : MonoBehaviour
       <dl class="lesson-reference">
         <div><dt><code>other.attachedRigidbody</code></dt><dd>Свойство Collider возвращает связанное физическое тело или <code>null</code>. Collider может быть дочерним объектом тела. <code>player.CompareTag("Player")</code> вызывает метод компонента и проверяет тег GameObject этого Rigidbody.</dd></div>
         <div><dt><code>[SerializeField] private Transform destination</code></dt><dd><code>SerializeField</code> — атрибут Unity, который позволяет сохранить поддерживаемое закрытое поле и настроить его через Inspector. Сюда перетаскивают ExitPoint. При пустом поле отрабатывает <code>return;</code>, который завершает метод досрочно.</dd></div>
-        <div><dt><code>player.position</code> и <code>player.velocity</code></dt><dd>Это свойства Rigidbody. Запись в <code>position</code> телепортирует тело. <code>velocity</code> хранит скорость по трём осям. Чтобы обновить только Y, прочитай вектор, измени копию и запиши её обратно.</dd></div>
-        <div><dt><code>SceneManager.LoadScene(sceneIndex)</code></dt><dd>Метод вызывается через тип SceneManager из пространства имён <code>UnityEngine.SceneManagement</code>. Ему передают индекс сцены из списка сборки. <code>GetActiveScene()</code> возвращает активную сцену, из которой берём свойство <code>buildIndex</code>.</dd></div>
+        <div><dt><code>player.position</code> и <code>player.linearVelocity</code></dt><dd>Это свойства Rigidbody. Запись в <code>position</code> телепортирует тело. В Unity 6 <code>linearVelocity</code> хранит линейную скорость по трём осям. Скрипт прыжка меняет Y через копию вектора.</dd></div>
+        <div><dt><code>SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single)</code></dt><dd>Метод вызывается через тип SceneManager из пространства имён <code>UnityEngine.SceneManagement</code>. Ему передают индекс сцены из списка сборки. <code>gameObject.scene</code> даёт сцену, в которой находится ловушка. Из неё берём <code>buildIndex</code>. Режим <code>Single</code> заменяет загруженные сцены сценой из списка.</dd></div>
       </dl>
       <div class="lesson-trace">
         <h4>Что меняет каждая зона</h4>
         <ol class="trace-steps">
           <li><h4>Телепорт</h4><p>Назначенная точка задаёт новую позицию тела. Затем обнуляем линейную скорость, чтобы игрок не продолжил падение после переноса.</p><pre class="cs"><code>player.position = destination.position;
-player.velocity = Vector3.zero;</code></pre></li>
-          <li><h4>Батут</h4><p>Из скорости (2, −4, 1) получаем (2, 8, 1). Горизонтальные составляющие остаются прежними.</p><pre class="cs"><code>Vector3 velocity = player.velocity;
-velocity.y = bounceSpeed;
-player.velocity = velocity;</code></pre></li>
+player.linearVelocity = Vector3.zero;</code></pre></li>
+          <li><h4>Батут</h4><p>В зоне сохраняем исходную высоту и задаём высоту батута. Вертикальная скорость изменится, когда игрок нажмёт пробел на земле.</p><pre class="cs"><code>originalJumpHeight = jump.JumpHeight;
+jump.JumpHeight = boostedJumpHeight;</code></pre></li>
           <li><h4>Ловушка</h4><p>При наличии сцены в сборке запрос загружает её снова. Поле restarting блокирует повторный запрос от этой ловушки до загрузки.</p><pre class="cs"><code>restarting = true;
-SceneManager.LoadScene(sceneIndex);</code></pre></li>
+SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single);</code></pre></li>
         </ol>
         <div class="trace-controls" hidden>
           <button type="button" class="trace-previous">Назад</button>
@@ -2758,15 +2854,15 @@ SceneManager.LoadScene(sceneIndex);</code></pre></li>
       </div>
       <div class="lesson-practice">
         <h4>Попробуй в Unity</h4>
-        <p>Проверь телепорт с пустым и заполненным Destination. Затем сравни отскок с Bounce Speed = 4 и 8. Если ловушка пишет предупреждение, проверь, что сцена сохранена и включена в Scenes In Build.</p>
+        <p>Проверь телепорт с пустым и заполненным Destination. Затем сравни прыжки по пробелу на обычном полу и на батуте. После выхода из зоны высота должна восстановиться. Если ловушка пишет предупреждение, проверь список сцен активного профиля сборки.</p>
       </div>
     </div>
     <div class="card wide sum" data-s>
       <h3>Самопроверка</h3>
       <ul>
-        <li>Проверь каждый объект отдельно. Игрок появляется в ExitPoint, отскакивает вверх и возвращается к старту после попадания в ловушку.</li>
+        <li>Проверь каждый объект отдельно. Игрок появляется в ExitPoint, прыгает выше по пробелу в зоне батута и возвращается к старту после попадания в ловушку.</li>
         <li>Проверь обычный куб с Rigidbody без тега Player. Вход куба в зону не должен запускать механику.</li>
-        <li>Предскажи результат перед проверкой. Что изменится, если увеличить Bounce Speed? Почему триггер телепорта не стоит размещать в точке выхода?</li>
+        <li>Предскажи результат перед проверкой. Что изменится, если увеличить Boosted Jump Height? Почему триггер телепорта не стоит размещать в точке выхода?</li>
       </ul>
     </div>
   </div>
