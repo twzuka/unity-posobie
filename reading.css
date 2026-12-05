@@ -108,7 +108,7 @@ main.wrap {
   font-size: 14px;
 }
 
-:is(#ch20, #ch21, #ch22, #ch23, #ch24) > .grid {
+:is(#ch20, #ch21, #ch22, #ch23, #ch24, #ch25) > .grid {
   grid-template-columns: minmax(0, 1fr);
 }
 

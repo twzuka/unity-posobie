@@ -210,7 +210,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 </style>
 <link rel="stylesheet" href="navigation.css?v=43d924b92803">
 <link rel="stylesheet" href="csharp-lessons.css">
-<link rel="stylesheet" href="reading.css?v=070c99cd6bb6">
+<link rel="stylesheet" href="reading.css?v=5410f16fe506">
 </head>
 <body>
 
@@ -274,6 +274,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
       <a href="#ch22"><b>22</b>Классы</a>
       <a href="#ch23"><b>23</b>Триггеры</a>
       <a href="#ch24"><b>24</b>Интерактивные объекты</a>
+      <a href="#ch25"><b>25</b>Функции и методы</a>
       <h3 class="nav-group">Приложения</h3>
       <a href="#keys"><b>А</b>Клавиши</a>
       <a href="#fix"><b>Б</b>Если не работает</a>
@@ -292,7 +293,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
       <span><kbd>ПКМ</kbd> правая кнопка мыши</span>
       <span><kbd>ЛКМ</kbd> левая кнопка мыши</span>
       <span>На Mac вместо <kbd>Ctrl</kbd> жми <kbd>Command</kbd></span>
-      <span>Интерфейс в главах 1–23 показан на Unity 2021.3. Примеры главы 24 рассчитаны на Unity 6.</span>
+      <span>Курс использует Unity 2021.3. В главах C# приведены исходные решения из архива. Где настройки отличаются в Unity 6, это отмечено в тексте.</span>
     </div>
   </div>
 </div>
@@ -340,6 +341,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
     <li><a href="#ch22"><b>22</b>Классы объектов и наследование</a></li>
     <li><a href="#ch23"><b>23</b>Столкновения и триггеры</a></li>
     <li><a href="#ch24"><b>24</b>Классы объектов. Продолжение</a></li>
+    <li><a href="#ch25"><b>25</b>Функции и методы</a></li>
   </ul>
   <p class="toc-h">Приложения</p>
   <ul class="toc">
@@ -2008,11 +2010,12 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
   <div class="sec-head">
     <span class="code">Глава 20</span>
     <h2>C#: первые скрипты и GitHub</h2>
-    <p>Код задаёт правила игры: что происходит при запуске, как ведут себя персонажи и как игрок взаимодействует с миром.</p>
+    <p>Как проверить, что Unity выполняет твой код? Прикрепи скрипт к объекту, нажми Play и найди сообщение в Console. Затем напишем ещё три скрипта и сохраним их на GitHub.</p>
   </div>
   <div class="grid">
     <div class="card" data-s>
-      <h3>Алгоритм, программа и скрипт</h3>
+      <h3>От задачи к скрипту</h3>
+      <p>Чтобы вывести приветствие, нам нужны три шага. Создать объект, добавить ему компонент HelloWorld, запустить сцену. После запуска Unity вызовет <code>Start()</code>, а команда внутри него выведет строку. Такой порядок действий уже можно описать как алгоритм.</p>
       <ul>
         <li><b>Алгоритм</b> — понятная последовательность действий для достижения цели. Линейный алгоритм выполняет шаги по очереди.</li>
         <li><b>Программа</b> — алгоритм, записанный на языке программирования. В Unity используем C# («си шарп»).</li>
@@ -2033,21 +2036,28 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
     </div>
     <div class="card wide" data-s>
       <h3>Первый рабочий скрипт: HelloWorld.cs</h3>
-      <pre class="cs"><code>using UnityEngine;
+      <p>Полные решения в этом разделе взяты из архива курса. В них есть строки <code>using System.Collections;</code> и <code>using System.Collections.Generic;</code> из шаблона. В этих примерах классы коллекций не используются. <code>using UnityEngine;</code> нужен для коротких имён типов Unity, например <code>MonoBehaviour</code>.</p>
+      <p>В папках следующих уроков архив повторяет уже готовые файлы. Переноси в проект по одному файлу каждого класса. Если Unity сообщает, что класс уже объявлен, проверь, нет ли второй копии скрипта в <code>Assets</code>.</p>
+      <pre class="cs" data-course-file="HelloWorld.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class HelloWorld : MonoBehaviour
 {
+    // Start is called before the first frame update
     void Start()
     {
-        // Выводим приветствие один раз.
+        //Вывод в консоль приветствия миру
         print("Hello, World!");
     }
 
+    // Update is called once per frame
     void Update()
     {
-        // Здесь можно выполнять действия каждый кадр.
+
     }
-}</code></pre>
+}
+</code></pre>
       <div class="tbl"><table>
         <thead><tr><th>Часть кода</th><th>Зачем нужна</th></tr></thead>
         <tbody>
@@ -2113,38 +2123,83 @@ public class HelloWorld : MonoBehaviour
         <li>Открой <span class="path"><span>Window</span><span>General</span><span>Console</span></span>.</li>
         <li>Нажми <span class="ui">Play</span>: в Console появится приветствие.</li>
       </ol>
-      <div class="note tip"><b class="l">Проверь</b>Перенеси <code>print("crickets");</code> в Update: сообщение начнёт повторяться каждый кадр. Включённый <span class="ui">Collapse</span> объединит одинаковые сообщения со счётчиком.</div>
+    </div>
+    <div class="card" data-s>
+      <h3>Crickets.cs: сообщение каждый кадр</h3>
+      <p>Прикрепи Crickets к отдельному объекту. В HelloWorld вызов <code>print</code> стоит в <code>Start</code>, в Crickets — в <code>Update</code>. Unity вызывает Update на каждом кадре, поэтому одинаковых сообщений будет много. Кнопка <span class="ui">Collapse</span> в Console сгруппирует их и покажет счётчик.</p>
+      <pre class="cs" data-course-file="Crickets.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Crickets : MonoBehaviour
+{
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        print("crickets");
+    }
+}
+</code></pre>
+      <details><summary>Что будет, если перенести вызов в Start?</summary><p>Сообщение появится один раз на каждый включённый экземпляр Crickets, когда Unity впервые вызовет его Start. Сам текст останется тем же.</p></details>
     </div>
     <div class="card" data-s>
       <h3>Удалить объект при запуске</h3>
-      <p>Создай <code>DestroyObject.cs</code> и прикрепи к кубу. <code>gameObject</code> — объект, на котором стоит этот компонент.</p>
-      <pre class="cs"><code>using UnityEngine;
+      <p>Создай <code>Destroy.cs</code> и прикрепи к кубу. <code>gameObject</code> — объект, на котором стоит этот компонент.</p>
+      <pre class="cs" data-course-file="Destroy.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
-public class DestroyObject : MonoBehaviour
+public class Destroy : MonoBehaviour
 {
+    // Start is called before the first frame update
     void Start()
     {
         Destroy(gameObject);
     }
-}</code></pre>
-      <p>В Play куб исчезнет. После остановки игры объект сцены вернётся.</p>
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+}
+</code></pre>
+      <p>В Play куб исчезнет, потому что <code>Destroy(gameObject)</code> получает ссылку именно на объект с этим скриптом. После остановки игры вернётся сохранённое состояние сцены. Для проверки прикрепи скрипт только к одному из двух кубов и предскажи, какой исчезнет.</p>
     </div>
     <div class="card" data-s>
       <h3>Создать примитив из кода</h3>
-      <p>Создай <code>CreatePrimitives.cs</code> и прикрепи к пустому объекту. В Start появятся два куба.</p>
-      <pre class="cs"><code>using UnityEngine;
+      <p>Создай <code>CreatePrimitives.cs</code> и прикрепи к пустому объекту. В Start появятся шесть кубов. Каждый вызов <code>GameObject.CreatePrimitive</code> создаёт новый объект, а присваивание после <code>.transform.position</code> ставит его в нужную точку.</p>
+      <pre class="cs" data-course-file="CreatePrimitives.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class CreatePrimitives : MonoBehaviour
 {
+    // Start is called before the first frame update
     void Start()
     {
-        GameObject.CreatePrimitive(PrimitiveType.Cube)
-            .transform.position = new Vector3(0, 0, 0);
-        GameObject.CreatePrimitive(PrimitiveType.Cube)
-            .transform.position = new Vector3(0, 1, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(0, 0, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(-0.5f, 1, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(0.5f, 1, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(0.5f, 2, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(-0.5f, 2, 0);
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = new Vector3(0, 3, 0);
     }
-}</code></pre>
-      <p><code>new Vector3(x, y, z)</code> задаёт три координаты, а <code>transform.position</code> — позицию в мире. Перенос строки перед точкой продолжает ту же инструкцию.</p>
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+}
+</code></pre>
+      <p><code>new Vector3(x, y, z)</code> задаёт три координаты, а <code>transform.position</code> — позицию в мире. На высоте <code>y = 1</code> будут два куба с <code>x = −0,5</code> и <code>x = 0,5</code>. Высота у них одинаковая, поэтому они окажутся рядом. Попробуй предсказать, где будет верхний куб, затем посмотри на объект в Scene.</p>
       <div class="note warn"><b class="l">Важно</b>В Update новые кубы будут создаваться каждый кадр. Для разового создания используй Start.</div>
     </div>
     <div class="card" data-s>
@@ -2166,12 +2221,11 @@ public class CreatePrimitives : MonoBehaviour
   </div>
 </section>
 
-<!-- 21 -->
 <section class="sec" id="ch21">
   <div class="sec-head">
     <span class="code">Глава 21</span>
     <h2>Переменные и типы данных</h2>
-    <p>Здоровье, уровень и скорость меняются во время игры. Переменные позволяют хранить эти значения и использовать их в расчётах.</p>
+    <p>Как дать двум персонажам разную скорость, используя один скрипт? Сохрани скорость в поле компонента и задай каждому персонажу своё значение в Inspector. На примере NPC разберём, как код читает и меняет эти данные.</p>
   </div>
   <div class="grid">
     <div class="card wide" data-s>
@@ -2283,28 +2337,43 @@ private int level = 1;
     </div>
     <div class="card wide" data-s>
       <h3>Практика: NPC.cs — здоровье и движение</h3>
+      <p>Сначала <code>Start</code> читает старое значение <code>health</code>, прибавляет <code>level</code> и записывает сумму в то же поле. При настройках из архива получится 5 + 1 = 6, и Console покажет «Жизней: 6». Лишь затем <code>Update</code> начинает двигать объект. Если в Inspector уже задано другое здоровье, расчёт стартует с него.</p>
       <p>Прикрепи скрипт к кубу или модели NPC. При запуске здоровье увеличится на уровень, затем объект будет двигаться вдоль мировой оси Z.</p>
-      <pre class="cs"><code>using UnityEngine;
+      <pre class="cs" data-course-file="NPC.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class NPC : MonoBehaviour
 {
+    //Здоровье NPC
     public int health = 5;
+
+    //Уровень NPC
     public int level = 1;
+
+    //Скорость NPC
     public float speed = 1.2f;
+
 
     void Start()
     {
-        health += level;
+        health = health + level;
         print("Жизней: " + health);
     }
 
     void Update()
     {
+        //Создаём переменную вида Vector3 и сохраняем в неё позицию NPC
         Vector3 newPosition = transform.position;
+
+        //Меняем позицию NPC по оси z согласно скорости NPC и времени между кадрами
         newPosition.z += speed * Time.deltaTime;
+
+        //Меняем позицию NPC на новое значение, рассчитанное выше
         transform.position = newPosition;
     }
-}</code></pre>
+}
+</code></pre>
       <p><code>Vector3</code> хранит три значения: x, y и z. Здесь сначала читаем позицию в локальную переменную, затем меняем z и записываем позицию обратно.</p>
       <div class="note tip"><b class="l">Зачем deltaTime</b><code>Time.deltaTime</code> — время между кадрами в секундах. Умножение скорости на это время делает перемещение зависимым от прошедшего времени. При speed = 1.2 объект проходит примерно 1.2 единицы за секунду.</div>
     </div>
@@ -2349,17 +2418,16 @@ public class NPC : MonoBehaviour
   </div>
 </section>
 
-<!-- 22 -->
 <section class="sec" id="ch22">
   <div class="sec-head">
     <span class="code">Глава 22</span>
     <h2>Классы объектов и наследование</h2>
-    <p>У врагов, машин и ускорителей есть общие данные и поведение. Классы позволяют описать эти правила и использовать их для разных объектов.</p>
+    <p>Почему один скрипт NPC можно прикрепить к двум кубам, и у каждого будет своё здоровье? Класс задаёт общие правила, а каждый прикреплённый компонент хранит свои значения. Разберём это перед созданием ускорителя.</p>
   </div>
   <div class="grid">
     <div class="card" data-s>
       <h3>Класс и экземпляр</h3>
-      <p><b>Класс</b> описывает данные и поведение. <b>Экземпляр класса</b> — конкретный объект, созданный по этому описанию. Такой способ организации кода называется <b>объектно-ориентированным программированием (ООП)</b>.</p>
+      <p><b>Класс</b> описывает данные и поведение. В коде <code>NPC</code> есть поле <code>health</code> и метод <code>Start()</code>. Первое хранит число, второй выполняет команды. <b>Экземпляр класса</b> — конкретный объект, созданный по этому описанию. Такой способ организации кода называется <b>объектно-ориентированным программированием (ООП)</b>.</p>
       <p>У всех NPC есть здоровье, уровень и скорость. Но один NPC может иметь health = 5, другой — health = 10.</p>
       <div class="flow" aria-label="Один класс NPC и два экземпляра компонентов"><span class="a">Класс NPC</span><b>→</b><span>NPC на кубе: health 5</span><span>NPC на капсуле: health 10</span></div>
       <p>Прикрепив NPC к двум GameObject, получишь два отдельных экземпляра компонента NPC. Настройки каждого можно менять независимо.</p>
@@ -2384,7 +2452,8 @@ public class Robot : MonoBehaviour
       <p>Поля удобно размещать перед методами. У метода после имени есть <code>()</code> и блок <code>{ }</code>. <code>void</code> означает, что он не возвращает результат. SayHello нужно вызвать; само объявление его не запускает.</p>
     </div>
     <div class="card wide lesson-lab" data-s>
-      <h3>Свои методы: параметры, вызов и результат</h3>
+      <h3>Дополнительный опыт: поле и метод одного NPC</h3>
+      <p>Это учебное дополнение к авторскому <code>NPC.cs</code>. Для опыта используй копию проекта. Параметры и возвращаемые значения подробнее разобраны в <a href="#ch25">главе 25</a>.</p>
       <p>Метод — именованное действие класса. Поле хранит данные между вызовами, а параметр получает значение на время одного вызова. Следующий фрагмент можно поместить внутри класса NPC из главы 21.</p>
       <dl class="lesson-reference">
         <div><dt><code>public void Heal(int amount)</code></dt><dd><code>public</code> разрешает вызов из другого класса. <code>void</code> означает отсутствие результата, а <code>int amount</code> объявляет параметр — входное целое число.</dd></div>
@@ -2484,12 +2553,11 @@ if (npc != null)
   </div>
 </section>
 
-<!-- 23 -->
 <section class="sec" id="ch23">
   <div class="sec-head">
     <span class="code">Глава 23</span>
     <h2>Столкновения и триггеры</h2>
-    <p>Создадим ускоритель: на стрелках персонаж бежит быстрее, после выхода возвращается к прежней скорости.</p>
+    <p>Как стрелки узнают, что игрок на них наступил? Unity сообщает об этом через триггер. На входе скрипт умножает скорость бега, на выходе делит её на тот же множитель.</p>
   </div>
   <div class="grid">
     <div class="card" data-s>
@@ -2547,7 +2615,9 @@ if (npc != null)
     <div class="card wide" data-s>
       <h3>SpeedTrigger.cs — готовый ускоритель</h3>
       <p>Этот пример использует компонент <code>FirstPersonMovement</code> из учебного проекта и его публичное поле <code>runSpeed</code>. В пустом Unity-проекте такого класса нет: сначала нужен контроллер из заготовки.</p>
-      <pre class="cs"><code>using UnityEngine;
+      <pre class="cs" data-course-file="SpeedTrigger.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class SpeedTrigger : MonoBehaviour
 {
@@ -2555,23 +2625,19 @@ public class SpeedTrigger : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        FirstPersonMovement player = other.GetComponent&lt;FirstPersonMovement&gt;();
-        if (player != null &amp;&amp; speedFactor &gt; 0f)
-        {
-            player.runSpeed *= speedFactor;
-        }
+        //Увеличение скорости бега игрока
+        other.GetComponent&lt;FirstPersonMovement&gt;().runSpeed *= speedFactor;
     }
 
     void OnTriggerExit(Collider other)
     {
-        FirstPersonMovement player = other.GetComponent&lt;FirstPersonMovement&gt;();
-        if (player != null &amp;&amp; speedFactor &gt; 0f)
-        {
-            player.runSpeed /= speedFactor;
-        }
+        //Уменьшение скорости бега игрока
+        other.GetComponent&lt;FirstPersonMovement&gt;().runSpeed /= speedFactor;
     }
-}</code></pre>
-      <p>Проверка <code>player != null</code> пропускает объекты без нужного компонента, а <code>&amp;&amp;</code> означает «и». Условие <code>speedFactor &gt; 0f</code> исключает нулевой и отрицательный множители.</p>
+}
+
+</code></pre>
+      <p>В решении курса <code>GetComponent</code> сразу соединён с <code>.runSpeed</code>. Это работает, когда вошедший коллайдер стоит на том же объекте, что и <code>FirstPersonMovement</code>. Если другой объект запустит триггер и компонент не найдётся, <code>GetComponent</code> вернёт <code>null</code>, а доступ к <code>runSpeed</code> вызовет <code>NullReferenceException</code>. Для своей игры можно сначала сохранить результат поиска и проверить его на <code>null</code>.</p>
       <div class="note warn"><b class="l">Условия примера</b>Используй один коллайдер игрока, расположенный на том же GameObject, что и FirstPersonMovement. Не меняй множитель и скорость другим кодом, пока игрок внутри. Для нескольких коллайдеров или отключения зоны во время эффекта понадобится отдельный учёт входов и сброс ускорения.</div>
     </div>
     <div class="card wide lesson-lab" data-s>
@@ -2580,14 +2646,14 @@ public class SpeedTrigger : MonoBehaviour
       <dl class="lesson-reference">
         <div><dt><code>OnTriggerEnter(Collider other)</code></dt><dd>Имя метода и тип параметра задаёт Unity. Имя <code>other</code> можно сменить. Во время вызова Unity передаёт в параметр коллайдер, который вошёл в зону.</dd></div>
         <div><dt><code>other.GetComponent&lt;FirstPersonMovement&gt;()</code></dt><dd><code>GetComponent</code> — метод Unity, а <code>FirstPersonMovement</code> — тип скрипта из учебного проекта. Поиск идёт на объекте коллайдера other. Вызывай метод с тем типом, который действительно есть на игроке.</dd></div>
-        <div><dt><code>player != null &amp;&amp; speedFactor &gt; 0f</code></dt><dd>Оператор <code>&amp;&amp;</code> требует, чтобы обе проверки были истинны. Если компонент не найден, блок пропускается и код внутри не пытается обращаться к <code>player.runSpeed</code>.</dd></div>
+        <div><dt><code>runSpeed *= speedFactor</code></dt><dd>Оператор <code>*=</code> читает старую скорость, умножает её на множитель и записывает результат в то же поле. Оператор <code>/=</code> на выходе делит её на множитель.</dd></div>
       </dl>
       <div class="lesson-trace">
         <h4>Игрок входит, остаётся внутри и выходит</h4>
         <ol class="trace-steps">
-          <li><h4>Вход</h4><p>Unity вызывает OnTriggerEnter. Компонент найден, множитель положительный. Скорость меняется с 8 до 20.</p><pre class="cs"><code>player.runSpeed *= speedFactor;</code></pre></li>
+          <li><h4>Вход</h4><p>Unity вызывает OnTriggerEnter. Компонент найден, множитель положительный. Скорость меняется с 8 до 20.</p><pre class="cs"><code>other.GetComponent&lt;FirstPersonMovement&gt;().runSpeed *= speedFactor;</code></pre></li>
           <li><h4>Внутри зоны</h4><p>Скрипт не объявляет OnTriggerStay. В этой модели скорость остаётся 20.</p><pre class="cs"><code>// runSpeed = 20</code></pre></li>
-          <li><h4>Выход</h4><p>Unity вызывает OnTriggerExit. Деление 20 на 2,5 возвращает скорость 8 при том же множителе.</p><pre class="cs"><code>player.runSpeed /= speedFactor;</code></pre></li>
+          <li><h4>Выход</h4><p>Unity вызывает OnTriggerExit. Деление 20 на 2,5 возвращает скорость 8 при том же множителе.</p><pre class="cs"><code>other.GetComponent&lt;FirstPersonMovement&gt;().runSpeed /= speedFactor;</code></pre></li>
         </ol>
         <div class="trace-controls" hidden>
           <button type="button" class="trace-previous">Назад</button>
@@ -2599,8 +2665,8 @@ public class SpeedTrigger : MonoBehaviour
       <div class="lesson-question">
         <h4>Предскажи результат</h4>
         <p>В зону попал ящик с Rigidbody без FirstPersonMovement. Что сделает ускоритель? Нажми на свой вариант, чтобы проверить себя.</p>
-        <details><summary>Пропустит ящик</summary><p>Верно. Поиск вернёт null, а условие не пропустит выполнение в блок.</p></details>
-        <details><summary>Ускорит ящик</summary><p>У ящика нет нужного компонента с полем runSpeed. Само событие входа может прийти, но условие не выполнится.</p></details>
+        <details><summary>В Console появится ошибка</summary><p>Верно, если коллайдер ящика вызовет событие входа. Авторский код сразу обращается к runSpeed, а GetComponent вернёт null.</p></details>
+        <details><summary>Пропустит ящик без ошибки</summary><p>Для такого результата нужна проверка на null либо настройка слоёв, при которой событие для ящика не приходит.</p></details>
       </div>
       <div class="lesson-practice">
         <h4>Попробуй в Unity</h4>
@@ -2629,215 +2695,107 @@ public class SpeedTrigger : MonoBehaviour
   <div class="sec-head">
     <span class="code">Глава 24</span>
     <h2>Классы объектов. Продолжение</h2>
-    <p>Сделаем телепорт, батут и ловушку для 3D-платформера. Все три объекта реагируют на вход игрока в триггер. Примеры рассчитаны на Unity 6 (6000.x).</p>
+    <p>Как один и тот же триггер может перенести игрока, усилить его прыжок или вернуть уровень к началу? Событие сообщает, что произошло, а действие задаёт скрипт зоны. Соберём три объекта по образцу из архива курса.</p>
   </div>
   <div class="grid">
-    <div class="card wide" data-s>
-      <h3>Подготовь площадку для проверки</h3>
+    <div class="card" data-s>
+      <h3>Подготовь три зоны</h3>
       <ol>
-        <li>Возьми игрока из главы <a href="#ch23">«Столкновения и триггеры»</a> или создай тестовую капсулу с <span class="ui">Collider</span> и <span class="ui">Rigidbody</span>. Поставь тег <span class="ui">Player</span> на объект с Rigidbody. Для тестовой капсулы оставь включённой гравитацию и выключи <span class="ui">Is Kinematic</span>.</li>
-        <li>Для каждой механики создай отдельный объект с <span class="ui">Box Collider</span> и включи <span class="ui">Is Trigger</span>. Если объект должен быть твёрдым, добавь ему отдельную поверхность с обычным коллайдером. Размести зону так, чтобы игрок успел войти в неё до столкновения с поверхностью.</li>
-        <li>Сохрани каждый класс в одноимённом файле и прикрепи его к объекту с триггером. Для проверки телепорта и ловушки достаточно капсулы: помести её немного выше триггера, чтобы она вошла в зону при падении. Для батута понадобится скрипт прыжка из этой главы.</li>
+        <li>Используй учебный 3D Platformer из <a href="#ch23">предыдущей главы</a>. У игрока должны быть Collider и Rigidbody. Для батута нужен ещё и компонент <code>Jump</code> из заготовки. Его исходника в архиве решений нет.</li>
+        <li>Подготовь по одному объекту для телепорта, батута и ловушки. На каждом включи <span class="ui">Is Trigger</span> у коллайдера зоны. У платформы батута оставь отдельную твёрдую поверхность, чтобы на неё можно было встать.</li>
+        <li>Сохрани каждый скрипт в одноимённом файле и прикрепи к нужной зоне. Проверь зоны по одной, чтобы видеть, какое действие вызвало изменение.</li>
       </ol>
-      <p><code>other</code> — коллайдер, который вошёл в зону. <code>other.attachedRigidbody</code> даёт ссылку на его физическое тело, даже если сам коллайдер находится на дочернем объекте. Проверка тега позволяет пропустить ящики и другие объекты.</p>
+      <p>В авторских скриптах нет фильтра по тегу Player. Для этой практики настрой зоны так, чтобы их пересекал только ожидаемый коллайдер игрока. Иначе телепорт переместит другой объект, а батут может получить <code>null</code> при поиске компонента.</p>
     </div>
+    <div class="card" data-s>
+      <h3>Телепорт переносит в указанную точку</h3>
+      <p>Создай пустой объект в месте назначения. Помести его вне другого триггера и достаточно далеко от стен, чтобы поместился игрок. Перетащи точку из Hierarchy в поле <span class="ui">Teleport Point</span> у компонента <code>Teleport</code>.</p>
+      <pre class="cs" data-course-file="Teleport.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
-    <div class="card wide" data-s>
-      <h3>Телепорт меняет позицию игрока</h3>
-      <p>Создай пустой объект <span class="ui">ExitPoint</span> там, где должен появиться игрок. Оставь место для его коллайдера и расположи точку вне других триггеров. Перетащи <span class="ui">ExitPoint</span> в поле <span class="ui">Destination</span> в Inspector.</p>
-      <pre class="cs"><code>using UnityEngine;
-
-public class TeleportZone : MonoBehaviour
+public class Teleport : MonoBehaviour
 {
-    [SerializeField] private Transform destination;
+    public Transform teleportPoint;
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        Rigidbody player = other.attachedRigidbody;
-        if (player == null || !player.CompareTag(&quot;Player&quot;) || destination == null)
-        {
-            return;
-        }
-
-        player.position = destination.position;
-        player.linearVelocity = Vector3.zero;
+        //Меняет позицию игрока на позицию другого телепорта
+        other.transform.position = teleportPoint.position;
     }
-}</code></pre>
-      <p><code>destination.position</code> берёт координаты точки в мире. <code>Vector3.zero</code> обнуляет линейную скорость, чтобы игрок не продолжил падение или разбег после переноса. Если поле Destination пустое, метод завершится без переноса.</p>
+}
+
+</code></pre>
+      <p>Когда игрок входит в зону, Unity передаёт его коллайдер в <code>other</code>. Справа от <code>=</code> код читает мировые координаты точки, слева записывает их в позицию GameObject вошедшего коллайдера. Поэтому рассчитано на коллайдер на самом объекте игрока. Если он на дочернем объекте, переместится этот дочерний объект.</p>
+      <details><summary>Что будет, если поле Teleport Point пустое?</summary><p>В <code>teleportPoint</code> будет <code>null</code>. Считывать <code>.position</code> не у чего, поэтому в Console появится ошибка. Сначала проверь назначение точки в Inspector.</p></details>
     </div>
+    <div class="card" data-s>
+      <h3>Батут увеличивает силу прыжка</h3>
+      <p>Прикрепи <code>Trampoline</code> к зоне над поверхностью батута. Проверь, что <code>Jump</code> находится на том же GameObject, что и коллайдер игрока. <code>GetComponent&lt;Jump&gt;()</code> ищет компонент именно там.</p>
+      <pre class="cs" data-course-file="Trampoline.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
-    <div class="card wide" data-s>
-      <h3>Прыжок игрока в Unity 6</h3>
-      <p>Батут меняет высоту прыжка, а игрок прыгает по нажатию пробела. <code>PlatformerJump</code> — учебный компонент, который можно проверить на капсуле. Если в твоём проекте уже есть скрипт прыжка, отключи его на время проверки, чтобы два скрипта не управляли скоростью одновременно.</p>
-      <ol>
-        <li>Проверь, что установлен пакет <span class="ui">Input System</span> в Package Manager. В <span class="path"><span>Edit</span><span>Project Settings</span><span>Player</span></span> для <span class="ui">Active Input Handling</span> выбери <span class="ui">Input System Package (New)</span> или <span class="ui">Both</span>. Если старый контроллер использует <code>Input.GetAxis</code>, выбери <span class="ui">Both</span>.</li>
-        <li>Прикрепи <code>PlatformerJump.cs</code> к тому же объекту, что и Rigidbody. Создай дочерний пустой объект у ступней и назначь его в <span class="ui">Ground Check</span>.</li>
-        <li>Положи пол с обычным коллайдером на отдельный слой, например <span class="ui">Ground</span>. В <span class="ui">Ground Layers</span> выбери этот слой. Игрок и триггеры батута не должны входить в эту маску. Для расчёта высоты нужна включённая гравитация вниз по Y. Для теста выставь <span class="ui">Linear Damping</span> в 0.</li>
-      </ol>
-      <pre class="cs"><code>using UnityEngine;
-using UnityEngine.InputSystem;
-
-[RequireComponent(typeof(Rigidbody))]
-public class PlatformerJump : MonoBehaviour
+public class Trampoline : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float jumpHeight = 1f;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private LayerMask groundLayers;
-
-    private Rigidbody body;
-    private bool jumpRequested;
-
-    public float JumpHeight
+    void OnTriggerEnter(Collider other)
     {
-        get { return jumpHeight; }
-        set { jumpHeight = Mathf.Max(0f, value); }
+        //Увеличение силы прыжка
+        other.GetComponent&lt;Jump&gt;().jumpStrength = 10;
+
     }
 
-    private void Awake()
+    void OnTriggerExit(Collider other)
     {
-        body = GetComponent&lt;Rigidbody&gt;();
+        //Уменьшение силы прыжка
+        other.GetComponent&lt;Jump&gt;().jumpStrength = 2;
+
     }
+}
 
-    private void Update()
-    {
-        if (Keyboard.current != null &amp;&amp; Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            jumpRequested = true;
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        if (!jumpRequested)
-        {
-            return;
-        }
-
-        jumpRequested = false;
-        if (groundCheck == null || jumpHeight &lt;= 0f ||
-            !Physics.CheckSphere(groundCheck.position, 0.12f, groundLayers, QueryTriggerInteraction.Ignore))
-        {
-            return;
-        }
-
-        Vector3 velocity = body.linearVelocity;
-        velocity.y = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
-        body.linearVelocity = velocity;
-    }
-
-    private void OnDisable()
-    {
-        jumpRequested = false;
-    }
-}</code></pre>
-      <p><code>Update</code> запоминает нажатие пробела, а <code>FixedUpdate</code> применяет прыжок на шаге физики. <code>Physics.CheckSphere</code> проверяет, пересекается ли маленькая сфера у ступней с коллайдером на слое пола, и игнорирует триггеры. <code>JumpHeight</code> задаёт высоту в единицах Unity. Формула под корнем вычисляет скорость по Y, необходимую для этой высоты при заданной гравитации. Скорость по X и Z сохраняется.</p>
+</code></pre>
+      <p>При входе в зону авторский скрипт присваивает <code>jumpStrength</code> значение 10, при выходе — 2. Это параметр силы прыжка в контроллере, поэтому 10 не означает высоту в 10 метров. Сам прыжок по-прежнему выполняет <code>Jump</code>. Если исходная сила была 4, после выхода останется 2: скрипт задаёт фиксированное число.</p>
+      <details><summary>Нужно ли нажимать кнопку прыжка?</summary><p>Да. Вход лишь меняет поле <code>jumpStrength</code>. Прыжок произойдёт, когда контроллер обработает команду игрока.</p></details>
     </div>
+    <div class="card" data-s>
+      <h3>Ловушка загружает сцену заново</h3>
+      <p>В поле <span class="ui">Scene Name</span> укажи имя сохранённой сцены без расширения <code>.unity</code>. Для перезапуска впиши имя текущего уровня. Параметр <code>Collider other</code> здесь не указан, потому что авторский метод не читает данные вошедшего объекта.</p>
+      <pre class="cs" data-course-file="SceneChange.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor.SceneManagement;
 
-    <div class="card wide" data-s>
-      <h3>Батут повышает высоту прыжка</h3>
-      <p>Прикрепи <code>BouncePad.cs</code> к триггеру над твёрдой площадкой. В Inspector задай <span class="ui">Boosted Jump Height</span> = 3. Для примера используй один коллайдер игрока и зоны батута без перекрытия.</p>
-      <pre class="cs"><code>using UnityEngine;
-
-public class BouncePad : MonoBehaviour
+public class SceneChange : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float boostedJumpHeight = 3f;
+    //Имя сцены, которую нужно перезапустить
+    public string sceneName;
 
-    private PlatformerJump currentPlayer;
-    private Collider playerCollider;
-    private float originalJumpHeight;
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter()
     {
-        Rigidbody body = other.attachedRigidbody;
-        if (currentPlayer != null || body == null || !body.CompareTag(&quot;Player&quot;) ||
-            !body.TryGetComponent&lt;PlatformerJump&gt;(out var jump))
-        {
-            return;
-        }
-
-        currentPlayer = jump;
-        playerCollider = other;
-        originalJumpHeight = jump.JumpHeight;
-        jump.JumpHeight = boostedJumpHeight;
+        //Перезапуск сцены
+        EditorSceneManager.LoadScene(sceneName);
     }
+}
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other == playerCollider)
-        {
-            RestoreJumpHeight();
-        }
-    }
-
-    private void OnDisable()
-    {
-        RestoreJumpHeight();
-    }
-
-    private void RestoreJumpHeight()
-    {
-        if (currentPlayer != null)
-        {
-            currentPlayer.JumpHeight = originalJumpHeight;
-        }
-
-        currentPlayer = null;
-        playerCollider = null;
-    }
-}</code></pre>
-      <p>При входе <code>TryGetComponent</code> ищет <code>PlatformerJump</code> на объекте Rigidbody. Батут запоминает прежнюю высоту прыжка и задаёт новую. После выхода или отключения батута прежнее значение восстанавливается. Если игрок уже в воздухе, восстановление влияет на следующий прыжок.</p>
+</code></pre>
+      <p>При повторной загрузке сцена начнётся с сохранённого положения объектов. Поэтому игрок вернётся на старт, если именно там он находится в сохранённой сцене.</p>
+      <details>
+        <summary>Вариант для сборки игры и Unity 6</summary>
+        <p>Выше оставлен код из архива. <code>UnityEditor.SceneManagement</code> доступен в редакторе. Для сборки внеси две замены в тот же файл <code>SceneChange.cs</code>, сохранив класс и поле <code>sceneName</code>. Сначала замени строку подключения пространства имён.</p>
+        <pre class="cs"><code>using UnityEngine.SceneManagement;</code></pre>
+        <p>Затем замени строку внутри <code>OnTriggerEnter</code>.</p>
+        <pre class="cs"><code>SceneManager.LoadScene(sceneName);</code></pre>
+        <p>Добавь сцену в список сборки. В Unity 2021.3 это <span class="ui">File → Build Settings → Scenes In Build</span>, в Unity 6 — <span class="ui">File → Build Profiles → Scene List</span>. Проверь, что сцена включена в активном профиле.</p>
+      </details>
     </div>
-
-    <div class="card wide" data-s>
-      <h3>Ловушка перезапускает сцену</h3>
-      <p>В Unity 6 открой <span class="path"><span>File</span><span>Build Profiles</span><span>Scene List</span></span> и добавь сохранённую сцену. Убедись, что она включена в список сцен активного профиля.</p>
-      <pre class="cs"><code>using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class RestartTrap : MonoBehaviour
-{
-    private bool restarting;
-
-    private void OnTriggerEnter(Collider other)
-    {
-        Rigidbody player = other.attachedRigidbody;
-        if (restarting || player == null || !player.CompareTag(&quot;Player&quot;))
-        {
-            return;
-        }
-
-        int sceneIndex = gameObject.scene.buildIndex;
-        if (sceneIndex &lt; 0)
-        {
-            Debug.LogWarning(&quot;Добавь сцену ловушки в Scene List активного профиля сборки.&quot;);
-            return;
-        }
-
-        restarting = true;
-        SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single);
-    }
-}</code></pre>
-      <p>Поле <code>restarting</code> запоминает, что ловушка уже запросила перезапуск. После загрузки восстановится сохранённое состояние сцены, включая исходное положение игрока.</p>
-    </div>
-
     <div class="card wide lesson-lab" data-s>
-      <h3>Читаем API телепорта, батута и ловушки</h3>
-      <p>У всех трёх скриптов одна точка входа, <code>OnTriggerEnter</code>. Сначала выясняем, кто вошёл, потом выполняем действие. Разбери, что в каждой строке читается, вызывается или изменяется.</p>
-      <dl class="lesson-reference">
-        <div><dt><code>other.attachedRigidbody</code></dt><dd>Свойство Collider возвращает связанное физическое тело или <code>null</code>. Collider может быть дочерним объектом тела. <code>player.CompareTag("Player")</code> вызывает метод компонента и проверяет тег GameObject этого Rigidbody.</dd></div>
-        <div><dt><code>[SerializeField] private Transform destination</code></dt><dd><code>SerializeField</code> — атрибут Unity, который позволяет сохранить поддерживаемое закрытое поле и настроить его через Inspector. Сюда перетаскивают ExitPoint. При пустом поле отрабатывает <code>return;</code>, который завершает метод досрочно.</dd></div>
-        <div><dt><code>player.position</code> и <code>player.linearVelocity</code></dt><dd>Это свойства Rigidbody. Запись в <code>position</code> телепортирует тело. В Unity 6 <code>linearVelocity</code> хранит линейную скорость по трём осям. Скрипт прыжка меняет Y через копию вектора.</dd></div>
-        <div><dt><code>SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single)</code></dt><dd>Метод вызывается через тип SceneManager из пространства имён <code>UnityEngine.SceneManagement</code>. Ему передают индекс сцены из списка сборки. <code>gameObject.scene</code> даёт сцену, в которой находится ловушка. Из неё берём <code>buildIndex</code>. Режим <code>Single</code> заменяет загруженные сцены сценой из списка.</dd></div>
-      </dl>
+      <h3>Проследи, что меняется при входе в каждую зону</h3>
       <div class="lesson-trace">
-        <h4>Что меняет каждая зона</h4>
         <ol class="trace-steps">
-          <li><h4>Телепорт</h4><p>Назначенная точка задаёт новую позицию тела. Затем обнуляем линейную скорость, чтобы игрок не продолжил падение после переноса.</p><pre class="cs"><code>player.position = destination.position;
-player.linearVelocity = Vector3.zero;</code></pre></li>
-          <li><h4>Батут</h4><p>В зоне сохраняем исходную высоту и задаём высоту батута. Вертикальная скорость изменится, когда игрок нажмёт пробел на земле.</p><pre class="cs"><code>originalJumpHeight = jump.JumpHeight;
-jump.JumpHeight = boostedJumpHeight;</code></pre></li>
-          <li><h4>Ловушка</h4><p>При наличии сцены в сборке запрос загружает её снова. Поле restarting блокирует повторный запрос от этой ловушки до загрузки.</p><pre class="cs"><code>restarting = true;
-SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single);</code></pre></li>
+          <li><h4>Телепорт</h4><p>При входе позиция объекта становится равной позиции точки назначения.</p><pre class="cs"><code>other.transform.position = teleportPoint.position;</code></pre></li>
+          <li><h4>Батут</h4><p>Пока игрок внутри зоны, его компонент Jump использует новую силу. При выходе OnTriggerExit задаст 2.</p><pre class="cs"><code>other.GetComponent&lt;Jump&gt;().jumpStrength = 10;</code></pre></li>
+          <li><h4>Ловушка</h4><p>В авторском варианте запрос загрузки получает имя сцены из Inspector.</p><pre class="cs"><code>EditorSceneManager.LoadScene(sceneName);</code></pre></li>
         </ol>
         <div class="trace-controls" hidden>
           <button type="button" class="trace-previous">Назад</button>
@@ -2847,23 +2805,238 @@ SceneManager.LoadScene(sceneIndex, LoadSceneMode.Single);</code></pre></li>
         </div>
       </div>
       <div class="lesson-question">
-        <h4>Предскажи результат</h4>
-        <p>Что будет, если забыть назначить ExitPoint в Inspector? Нажми на свой вариант, чтобы проверить себя.</p>
-        <details><summary>Телепорт пропустит действие</summary><p>Верно. Проверка destination == null сработает до чтения destination.position.</p></details>
-        <details><summary>Игрок переместится в координаты (0, 0, 0)</summary><p>Пустая ссылка не задаёт координат. Метод завершится на return.</p></details>
-      </div>
-      <div class="lesson-practice">
-        <h4>Попробуй в Unity</h4>
-        <p>Проверь телепорт с пустым и заполненным Destination. Затем сравни прыжки по пробелу на обычном полу и на батуте. После выхода из зоны высота должна восстановиться. Если ловушка пишет предупреждение, проверь список сцен активного профиля сборки.</p>
+        <h4>Проверь себя</h4>
+        <p>У игрока исходная сила прыжка 4. Какие значения он получит на батуте и после выхода?</p>
+        <details><summary>Показать разбор</summary><p>На батуте 10, после выхода 2. Оба числа записаны в коде. Чтобы вернуть именно 4, понадобилось бы сначала сохранить прежнее значение.</p></details>
       </div>
     </div>
-    <div class="card wide sum" data-s>
-      <h3>Самопроверка</h3>
-      <ul>
-        <li>Проверь каждый объект отдельно. Игрок появляется в ExitPoint, прыгает выше по пробелу в зоне батута и возвращается к старту после попадания в ловушку.</li>
-        <li>Проверь обычный куб с Rigidbody без тега Player. Вход куба в зону не должен запускать механику.</li>
-        <li>Предскажи результат перед проверкой. Что изменится, если увеличить Boosted Jump Height? Почему триггер телепорта не стоит размещать в точке выхода?</li>
-      </ul>
+    <div class="card sum" data-s>
+      <h3>Проверь три механики на одном уровне</h3>
+      <p>Сравни прыжок на обычном полу и на батуте. Затем проверь, что телепорт переносит в назначенную точку, а ловушка возвращает сцену к старту. Объясни напарнику, что во всех трёх случаях делает Unity и что делает твой скрипт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ch25">
+  <div class="sec-head">
+    <span class="code">Глава 25</span>
+    <h2>Функции и методы</h2>
+    <p>Как сделать так, чтобы враг наносил урон, а здоровье по-прежнему хранилось у игрока? Враг вызывает <code>TakeDamage(2)</code> у конкретного игрока. Игрок сам уменьшает своё здоровье и сообщает результат в Console.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-s>
+      <h3>Зачем выносить действие в метод?</h3>
+      <p>В прошлом уроке батут нашёл компонент <code>Jump</code> и поменял его поле. Поле хранит значение. <b>Метод</b> хранит команды, которые класс может выполнить по вызову. «Функция» — более общее название такого действия, а методом называют функцию, принадлежащую классу или другому типу.</p>
+      <p>Пусть урон нанесут и враг, и ловушка. Оба объекта могут попросить игрока выполнить <code>TakeDamage</code>. Тогда правило обновления здоровья находится в одном месте. Если позже понадобится добавить звук ранения, его можно будет вызвать внутри этого метода.</p>
+    </div>
+    <div class="card lesson-lab" data-s>
+      <h3>Как прочитать объявление метода?</h3>
+      <pre class="cs"><code>public void TakeDamage(int damage)
+{
+    health -= damage;
+    print("Здоровье игрока: " + health);
+}</code></pre>
+      <dl class="lesson-reference">
+        <div><dt><code>public</code></dt><dd>Другой скрипт может вызвать этот метод, если у него есть ссылка на компонент Player.</dd></div>
+        <div><dt><code>void</code></dt><dd>Метод выполняет действие и не отдаёт значение вызывающему коду. Он меняет поле и печатает сообщение, но результат его вызова нельзя присвоить переменной.</dd></div>
+        <div><dt><code>int damage</code></dt><dd>Параметр — имя и тип входного значения. Здесь <code>damage</code> доступен внутри метода и принимает число при каждом вызове.</dd></div>
+        <div><dt><code>player.TakeDamage(playerDamage)</code></dt><dd><code>player</code> — ссылка на конкретный компонент. <code>playerDamage</code> — аргумент, то есть выражение, значение которого передаём в параметр.</dd></div>
+      </dl>
+      <div class="lesson-trace">
+        <h4>Один удар по шагам</h4>
+        <ol class="trace-steps">
+          <li><h4>Враг нашёл игрока</h4><p>Unity передаёт вошедший коллайдер в OnTriggerEnter. Враг ищет Player на этом же объекте.</p><pre class="cs"><code>Player player = other.GetComponent&lt;Player&gt;();</code></pre></li>
+          <li><h4>Враг вызывает метод</h4><p>Поле playerDamage равно 2. При вызове параметр damage получает это число.</p><pre class="cs"><code>player.TakeDamage(playerDamage);</code></pre></li>
+          <li><h4>Игрок обновляет своё поле</h4><p>Было 10, стало 8. Следующий вызов начнёт с 8. В Console появится «Здоровье игрока: 8».</p><pre class="cs"><code>health -= damage;
+print("Здоровье игрока: " + health);</code></pre></li>
+        </ol>
+        <div class="trace-controls" hidden>
+          <button type="button" class="trace-previous">Назад</button>
+          <button type="button" class="trace-next">Следующий шаг</button>
+          <button type="button" class="trace-restart">Сначала</button>
+          <span class="trace-progress" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-s>
+      <h3>Кто вызывает метод и что получает обратно?</h3>
+      <p>Изнутри класса свой метод можно вызвать по имени, например <code>TakeDamage(2)</code> внутри Player. Из Enemy сначала нужна ссылка на экземпляр Player. Запись <code>player.TakeDamage(2)</code> указывает, чьё здоровье уменьшить. Само объявление с фигурными скобками ничего не запускает.</p>
+      <p>Часть методов вызывает движок. <code>Start</code> подходит для подготовки перед первым обновлением, <code>Update</code> выполняется каждый кадр, а <code>OnTriggerEnter</code> Unity вызывает при входе в зону. Свои методы вроде <code>TakeDamage</code> вызываем из нужного места сами.</p>
+      <p>Дополнительный пример к уроку. Если нужно спросить, сколько здоровья осталось, можно добавить в Player метод с результатом типа <code>int</code>.</p>
+      <pre class="cs"><code>public int GetHealth()
+{
+    return health;
+}</code></pre>
+      <p><code>return</code> завершает метод и отдаёт число. Вызов <code>int current = player.GetHealth();</code> сохраняет его в переменной. <code>print</code> в <code>TakeDamage</code> лишь показывает сообщение, поэтому <code>int current = player.TakeDamage(2);</code> не скомпилируется.</p>
+      <details><summary>Два удара подряд по 2. Какие числа покажет Console?</summary><p>Из начальных 10 первый вызов оставит 8, второй — 6. Параметр damage каждый раз получает 2, а поле health хранит результат между вызовами.</p></details>
+    </div>
+    <div class="card" data-s>
+      <h3>Спланируй классы перед написанием кода</h3>
+      <p>В задании «Создание методов» сначала составь карту двух классов. Для каждого реши, что он должен хранить, какие действия выполняет и кто передаёт ему данные.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Компонент</th><th>Что хранит</th><th>Что делает</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Player</th><td>Здоровье, число монет, префаб и точку атаки</td><td>Принимает урон, считает монеты, создаёт снаряд по клику</td></tr>
+          <tr><th scope="row">Enemy</th><td>Скорость, цель и величину урона</td><td>Движется к цели, поворачивается к ней и передаёт урон игроку при входе в триггер</td></tr>
+        </tbody>
+      </table></div>
+      <p>Метод, который связывает классы, — <code>TakeDamage</code>. Враг решает, когда ударить и сколько урона передать. Игрок знает своё здоровье и меняет его.</p>
+    </div>
+    <div class="card" data-s>
+      <h3>Player.cs: здоровье, монеты и выстрел</h3>
+      <p>Прикрепи Player к объекту игрока с коллайдером. <code>health</code> и <code>coins</code> закрыты, поэтому другие компоненты будут вызывать <code>TakeDamage</code> и <code>CollectCoins</code>. Счётчик монет типа <code>int</code> начинает с нуля, даже если после объявления нет <code>= 0</code>.</p>
+      <pre class="cs" data-course-file="Player.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    //Максимальное здоровье игрока
+    private int health = 10;
+
+    //Число собранных монет
+    private int coins;
+
+    //Префаб огненнего шара и параметр Transform точки атаки
+    public GameObject fireballPrefab;
+    public Transform attackPoint;
+
+
+    //Метод, понижающий здоровье игрока
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        print("Здоровье игрока: " + health);
+    }
+
+    //Метод, увеличивающий число монеток
+    public void CollectCoins()
+    {
+        coins++;
+        print("Собранные монетки: " + coins);
+    }
+
+
+    void Update()
+    {
+
+        //Если игрок кликает левой кнопкой мыши, то создаётся огненный шар
+        if (Input.GetMouseButtonDown(0))
+        {
+            Instantiate(fireballPrefab, attackPoint.position, attackPoint.rotation);
+        }
+
+    }
+}
+</code></pre>
+      <p>Присвой в Inspector префаб снаряда полю <span class="ui">Fireball Prefab</span>, а пустой объект перед игроком — полю <span class="ui">Attack Point</span>. <code>Instantiate</code> создаёт копию префаба в позиции и с поворотом этой точки. Поверни точку так, чтобы её локальная ось Z смотрела в направлении выстрела.</p>
+      <p><code>Input.GetMouseButtonDown(0)</code> сообщает о новом нажатии левой кнопки мыши. В Unity 6 авторский пример использует старый ввод. В настройке <span class="ui">Active Input Handling</span> включи <span class="ui">Input Manager (Old)</span> или <span class="ui">Both</span>, чтобы этот вызов работал.</p>
+    </div>
+    <div class="card" data-s>
+      <h3>Enemy.cs: движение к цели и удар</h3>
+      <p>Прикрепи Enemy к врагу, назначь игрока в <span class="ui">Target</span> и задай положительный <span class="ui">Speed</span>. Для удара нужен коллайдер-триггер и физическая настройка из <a href="#ch23">главы 23</a>. В примере коллайдер игрока и его Player должны стоять на одном GameObject.</p>
+      <pre class="cs" data-course-file="Enemy.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    //Скорость движения врага
+    public float speed;
+
+    //Цель, к которой движется враг
+    public Transform target;
+
+    //Очки урона от атаки врагом игрока
+    public int playerDamage = 2;
+
+
+    void Update()
+    {
+        //Меняет каждый кадр позицию NPC на новую
+        transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+
+        //Разворачивает каждый кадр NPC лицом к цели
+        transform.LookAt(target.position);
+    }
+
+    //При столкновении врага с игроком второму наносится урон
+    private void OnTriggerEnter(Collider other)
+    {
+        Player player = other.GetComponent&lt;Player&gt;();
+        player.TakeDamage(playerDamage);
+    }
+}</code></pre>
+      <p><code>Vector3.MoveTowards</code> получает текущую позицию, цель и максимальное расстояние за кадр. При скорости 3 и времени кадра 0,02 секунды враг пройдёт до 0,06 единицы. Если до цели меньше, метод вернёт её координаты и враг не проскочит мимо. <code>LookAt</code> отдельно поворачивает объект лицом к цели.</p>
+      <details><summary>Почему здоровье не уменьшается каждый кадр контакта?</summary><p>Урон стоит в <code>OnTriggerEnter</code>. Для той же пары коллайдеров он срабатывает при входе. Чтобы получить новый удар, выйди из зоны и зайди снова. Если коллайдеров несколько, каждый может запустить своё событие.</p></details>
+    </div>
+    <div class="card" data-s>
+      <h3>Coin.cs: монета вызывает метод игрока</h3>
+      <p>В архиве есть и готовая монета. Прикрепи Coin к объекту с коллайдером-триггером. При входе игрока монета находит Player, вызывает <code>CollectCoins()</code> без аргументов и только потом уничтожает свой GameObject. Счётчик остаётся у игрока после исчезновения монеты.</p>
+      <pre class="cs" data-course-file="Coin.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    void OnTriggerEnter(Collider other) {
+
+        Player player = other.GetComponent&lt;Player&gt;();
+
+        //Количество монеток обновляется
+        player.CollectCoins();
+
+        //Монетка, которую собрали, уничтожается
+        Destroy(gameObject);
+    }
+
+}
+</code></pre>
+      <p>Если монету пересечёт объект без Player, авторский пример получит <code>null</code> и остановится на вызове метода. Проверь слои и компонент именно на вошедшем объекте.</p>
+    </div>
+    <div class="card" data-s>
+      <h3>Missile.cs: снаряд летит вперёд</h3>
+      <p>Прикрепи Missile к префабу снаряда, задай положительную скорость и настрой его триггер. <code>transform.forward</code> даёт направление локальной оси Z в мировых координатах. Префаб получает поворот точки атаки, поэтому снаряд летит туда, куда направлена эта точка.</p>
+      <pre class="cs" data-course-file="Missile.cs"><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Missile : MonoBehaviour
+{
+    //Скорость полёта огненного шара
+    public float speed;
+
+    void Update()
+    {
+        //Клон огненного шара уничтожается через 3 секунды
+        Destroy(gameObject, 3);
+        //Каждый кадр позиция шара обновляется на результат умножения вектора движния вперёд (0,0,1) и скорости
+        transform.position += transform.forward * speed * Time.deltaTime;
+    }
+
+    void OnTriggerEnter(Collider other) {
+
+        //Враг уничтожается
+        Enemy enemy = other.GetComponent&lt;Enemy&gt;();
+        Destroy(enemy.gameObject);
+
+        //Снаряд уничтожается
+        Destroy(gameObject);
+
+    }
+
+}
+</code></pre>
+      <p>Авторский код запрашивает удаление с задержкой в <code>Update</code> и сразу уничтожает врага вместе со снарядом при попадании. Для попадания <code>Enemy</code> должен быть на том же объекте, что и вошедший коллайдер. Настрой слои так, чтобы снаряд не попадал в игрока или предмет без Enemy. В своей доработке можно поставить таймер один раз в <code>Start</code> и обработать попадания в другие объекты отдельно.</p>
+    </div>
+    <div class="card sum" data-s>
+      <h3>Проверь механику, затем измени одно условие</h3>
+      <ol>
+        <li>Сначала проверь Enemy и Player. Враг должен повернуться к игроку, приблизиться, а при входе в триггер в Console должно появиться здоровье 8. До запуска назначь префаб и точку атаки либо не нажимай кнопку выстрела.</li>
+        <li>После этого проверь пополнение счётчика при сборе монеты и исчезновение врага при попадании снаряда. Если видишь <code>NullReferenceException</code>, открой строку в Console и выясни, какая ссылка пуста.</li>
+        <li>Поменяй <span class="ui">Player Damage</span> с 2 на 3 и до запуска предскажи здоровье после двух ударов. Объясни, какое число здесь аргумент, где параметр и какое поле хранит итог.</li>
+      </ol>
+      <details><summary>Показать результат опыта</summary><p>При исходных 10 очках после первого удара останется 7, после второго — 4. Аргумент <code>playerDamage</code> передаёт 3 в параметр <code>damage</code>, а изменения сохраняются в поле <code>health</code>.</p></details>
     </div>
   </div>
 </section>
