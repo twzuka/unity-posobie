@@ -171,3 +171,94 @@ main.wrap {
   background: var(--accent-soft);
   border-color: var(--accent);
 }
+
+/* Reference pages use cards with room for both keys and their descriptions. */
+#keys .keys {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+#keys .keys > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--panel);
+}
+
+#keys .keys dt {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#keys .keys dd {
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#keys kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 2px 2px 0;
+  font-size: 13px;
+  color: var(--fg);
+}
+
+#fix .trouble {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+}
+
+#fix .tr {
+  padding: 22px;
+  border-top: 3px solid var(--line);
+}
+
+#fix .tr .q {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+#fix .tr .a {
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#fix .tr code {
+  color: var(--fg);
+}
+
+#words dl.words {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+
+#words dl.words > div {
+  padding: 20px 22px;
+}
+
+#words dl.words dt {
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+#words dl.words dd {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.chapter-list a.on,
+.chapter-list a.on b {
+  color: var(--nav-accent);
+}
