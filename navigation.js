@@ -1,244 +1,369 @@
-/* Navigation shared by the two independently hosted learning sites. */
 (() => {
-  const sidebar = document.getElementById('topics-panel');
-  const toggle = document.querySelector('.topics-toggle');
-  const close = document.querySelector('.topics-close');
-  const backdrop = document.querySelector('.menu-backdrop');
-  const reading = document.querySelector('.reading-pane');
-  const header = document.querySelector('.site-header');
-  const list = document.querySelector('.chapter-list');
-  const links = [...list.querySelectorAll('a[href^="#"]')];
-  const sections = [...document.querySelectorAll('main section.sec')];
-  const toc = document.getElementById('toc');
-  const search = document.getElementById('q');
-  const status = document.getElementById('search-status');
-  const resultsButton = document.querySelector('.search-results-button');
-  const current = document.querySelector('[data-current-topic]');
-  const mobile = window.matchMedia('(max-width: 900px)');
-  const main = document.getElementById('main');
-  const intro = document.querySelector('.hero');
-  const empty = document.querySelector('#nores, #empty');
-  const baseTitle = document.title;
-  const results = document.createElement('section');
-  results.className = 'search-results';
-  results.setAttribute('aria-labelledby', 'results-heading');
-  results.hidden = true;
-  const resultsHeading = document.createElement('h2');
-  resultsHeading.id = 'results-heading';
-  resultsHeading.textContent = 'Результаты поиска';
-  const resultList = document.createElement('div');
-  resultList.className = 'search-result-list';
-  results.append(resultsHeading, resultList);
-  toc.before(results);
-  let selectedPage = toc;
-  let activeId = '';
-  let open = false;
-
-  function revealCurrent() {
-    const active = links.find(link => link.classList.contains('on'));
-    if (!active) return;
-    const item = active.getBoundingClientRect();
-    const viewport = list.getBoundingClientRect();
-    if (item.top < viewport.top) list.scrollTop += item.top - viewport.top - 8;
-    else if (item.bottom > viewport.bottom) list.scrollTop += item.bottom - viewport.bottom + 8;
+  const $ = (q, root=document) => root.querySelector(q);
+  const $$ = (q, root=document) => Array.from(root.querySelectorAll(q));
+  const byId = id => document.getElementById(id);
+  const paths = {
+    panel:'M3 4h18v16H3zM9 4v16',
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    bookmark:'M6 3h12v18l-6-4-6 4z',
+    search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+    box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+    peaks:'M2 19l6-11 4 6 4-9 6 14H2ZM13 11l3 2 3-2',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    down:'M6 9l6 6 6-6', right:'M9 6l6 6-6 6',
+    keys:'M2 5h20v14H2zM6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8',
+    fix:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01',
+    words:'M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14',
+    tick:'M4 13l5 5L20 6', close:'M5 5l14 14M19 5 5 19',
+    arrow:'M4 12h16m-6-6 6 6-6 6'
+  };
+  const icon = key => '<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+  $$('[data-icon]').forEach(el => el.innerHTML=icon(el.dataset.icon));
+  const main=$('main'), rail=$('#rail'), home=$('#toc'), saved=$('#saved'), dialog=$('#finder'), query=$('#query');
+  const mobile=matchMedia('(max-width: 900px)');
+  const pages=$$('main > section.sec');
+  const titles = new Map(pages.map(p=>[p,$('h2',p).textContent.trim()]));
+  const groups=['Основы Unity','Дизайн 3D-уровней','Программирование на C#','Справочник'];
+  const routes=['basics','design','programming','reference'];
+  const logos=['box','peaks','code','words'];
+  const groupOf = p => p.classList.contains('u1')?2:!p.id.startsWith('ch')?3:Number(p.id.slice(2))<=12?0:1;
+  const chapters=groups.map((_,i)=>pages.filter(p=>groupOf(p)===i));
+  const units=chapters.slice(0,3).flat();
+  const side=new Map(), listings=new Map(), menus=[];
+  const filters=new Map();
+  const store = {
+    get(k,def) { try{return JSON.parse(localStorage.getItem('unity-book:'+k))??def;}catch{return def;} },
+    set(k,value) { try{localStorage.setItem('unity-book:'+k,JSON.stringify(value));}catch{} }
+  };
+  const done=new Set(store.get('finished',[]).filter(id=>units.includes(byId(id))));
+  const stars=new Set(store.get('stars',[]).filter(id=>pages.includes(byId(id))));
+  let last=store.get('place',''), current=null, shelf=2;
+  function node(tag,cls,text) {
+    const el=document.createElement(tag);
+    if(cls) el.className=cls;
+    if(text) el.textContent=text;
+    return el;
   }
-
-  function mark(id) {
-    if (activeId === id) return;
-    activeId = id;
-    links.forEach(link => {
-      const selected = link.hash === '#' + id;
-      link.classList.toggle('on', selected);
-      if (selected) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  function link(id,cls,text) {
+    const a=node('a',cls,text);
+    a.href='#'+id;
+    return a;
+  }
+  function catalogItem(p){
+    const row=link(p.id,'topic-row');
+    row.dataset.group=groupOf(p);
+    const marker=node('i','mark');
+    marker.innerHTML=icon(groupOf(p)===3?p.id:'tick');
+    const words=node('span');
+    words.append(node('strong','',titles.get(p)));
+    const tags=$$('.u1-road a',p).map(a=>a.lastChild.textContent);
+    const brief=tags.length?tags.slice(0,4).join(' · '):$('.sec-head p',p)?.textContent;
+    words.append(node('small','',brief));
+    row.append(marker,words);
+    row.insertAdjacentHTML('beforeend',icon('right'));
+    row.classList.toggle('done',done.has(p.id));
+    return row;
+  }
+  groups.forEach((name,g)=>{
+    const tab=link(routes[g],'shelf');
+    tab.dataset.group=g;
+    tab.innerHTML=icon(logos[g]);
+    tab.append(name,node('small','',chapters[g].length));
+    $('#shelves').append(tab);
+    const list=node('div','topic-list');
+    list.dataset.group=g;
+    list.hidden=true;
+    $('#catalog').append(list);
+    let menu=$('#refs');
+    if (g<3) {
+      const d=node('details','section-menu');
+      d.dataset.group=g;
+      const summary=node('summary');
+      summary.innerHTML=icon(logos[g])+'<span>'+name+'</span>'+icon('down');
+      menu=node('div','links');
+      d.append(summary,menu);
+      menus.push(d);
+      $('#sections').append(d);
+      d.addEventListener('toggle',()=>{
+        if (d.open) menus.filter(x=>x!==d).forEach(x=>x.open=false);
+      });
+    }
+    chapters[g].forEach(p=>{
+      const a=link(p.id,g===3?'rail-link':'lesson-link');
+      if(g===3)a.innerHTML=icon(p.id);
+      else a.innerHTML='<i class="mark">'+icon('tick')+'</i>';
+      a.append(node('span','',titles.get(p)));
+      menu.append(a);
+      side.set(p,a);
+      const row=catalogItem(p);
+      list.append(row);
+      listings.set(p,row);
+      p.dataset.group=g;
     });
-    const active = links.find(link => link.hash === '#' + id);
-    current.textContent = active
-      ? [...active.childNodes].map(node => node.textContent.trim()).filter(Boolean).join(' · ')
-      : 'Оглавление';
-    if (!mobile.matches || open) revealCurrent();
+  });
+  function setShelf(i){
+    shelf=i;
+    $$('.shelf').forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    $$('#catalog .topic-list').forEach((list,k)=>list.hidden=k!==i);
   }
-
-  function setOpen(value, restoreFocus = true) {
-    open = value && mobile.matches;
-    document.body.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    backdrop.hidden = !open;
-    sidebar.inert = mobile.matches && !open;
-    reading.inert = open;
-    header.inert = open;
-    if (open) {
-      sidebar.setAttribute('role', 'dialog');
-      sidebar.setAttribute('aria-modal', 'true');
-      close.focus();
-      revealCurrent();
-    } else {
-      sidebar.removeAttribute('role');
-      sidebar.removeAttribute('aria-modal');
-      if (restoreFocus) toggle.focus();
+  const star=$('#star');
+  function updateProgress() {
+    $('#star-count').textContent=stars.size;
+    $('#count').textContent=done.size+' из '+units.length;
+    $('#total').max=units.length;
+    $('#total').value=done.size;
+    for (const p of units) {
+      const ok=done.has(p.id);
+      side.get(p).classList.toggle('done',ok);
+      listings.get(p).classList.toggle('done',ok);
+      const b=$('.complete',p);
+      b.setAttribute('aria-pressed',String(ok));
+      b.innerHTML=icon('tick')+(ok?'Тема пройдена':'Отметить пройденной');
     }
+    const marked=stars.has(current?.id);
+    star.setAttribute('aria-pressed',String(marked));
+    star.title=marked?'Убрать из закладок':'Добавить в закладки';
+    star.setAttribute('aria-label',star.title);
+    const bookmarks=$('#bookmarks');
+    bookmarks.replaceChildren();
+    if (!stars.size) bookmarks.append(node('p','empty-state','Открой тему и нажми значок закладки вверху. Здесь появится ссылка на неё.'));
+    for(const id of stars){
+      const item=node('div','bookmark-item');
+      const remove=node('button','icon');
+      remove.innerHTML=icon('close');
+      remove.setAttribute('aria-label','Убрать из закладок · '+titles.get(byId(id)));
+      remove.addEventListener('click',()=>toggleStar(id));
+      item.append(catalogItem(byId(id)),remove);
+      bookmarks.append(item);
+    }
+    const lastPage=byId(last)?.closest('main > section');
+    const resume=$('#resume');
+    if(lastPage&&units.includes(lastPage)){
+      resume.href='#'+last;
+      resume.textContent='Продолжить';
+      resume.title=titles.get(lastPage);
+      resume.nextElementSibling.href='#'+(groupOf(lastPage)===2?'ch1':'ch20');
+      resume.nextElementSibling.textContent=groupOf(lastPage)===2?'К основам':'Перейти к C#';
+    }
+    if(!resume.querySelector('svg')) resume.insertAdjacentHTML('beforeend',icon('arrow'));
   }
-
-  toggle.addEventListener('click', () => setOpen(!open));
-  close.addEventListener('click', () => setOpen(false));
-  backdrop.addEventListener('click', () => setOpen(false));
-  document.addEventListener('keydown', event => {
-    if (!open) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      setOpen(false);
+  function toggleStar(id){
+    if(stars.has(id))stars.delete(id);else stars.add(id);
+    store.set('stars',[...stars]);
+    updateProgress();
+  }
+  star.addEventListener('click',()=>{ if(current)toggleStar(current.id); });
+  // Label the reading stops before indexing them. Each search result gets a direct link.
+  const index=[];
+  pages.forEach((p,i)=>{
+    const title=titles.get(p);
+    const group=groupOf(p);
+    const isLesson=group===2;
+    const topics=$$(isLesson?'article':'.grid > .card, .trouble > .tr, dl.words > div, dl.keys > div',p);
+    const links=node('nav','quicklinks');
+    links.setAttribute('aria-label','В этой теме');
+    const entry=(target,heading,body,priority=2)=> {
+      index.push({id:target.id,heading,body,title,group,priority,
+        key:normal(heading), hay:normal(body)});
+    };
+    entry(p,title,$('.sec-head p,.u1-title p',p)?.textContent||'',0);
+    topics.forEach((item,j)=>{
+      if(!item.id)item.id=p.id+'-part-'+(j+1);
+      const h=$('h3,dt,.q',item)?.textContent.trim();
+      if(!h)return;
+      if(group<2) links.append(link(item.id,'',h));
+      const copy=item.cloneNode(true);
+      $$('.u1-file, .u1-pager, .experiment',copy).forEach(x=>x.remove());
+      entry(item,h,copy.textContent.replace(/\s+/g,' '));
+      $$('.u1-file',item).forEach((f,k)=>{
+        f.id='file-'+item.id+'-'+(k+1);
+        const pre=$('[data-course-file]',f);
+        entry(f,pre.dataset.courseFile+' · '+h,pre.textContent.replace(/\s+/g,' '),1);
+      });
+    });
+    if(links.childElementCount>1){
+      const wrap=node('details','quick');
+      wrap.append(node('summary','','В этой теме'),links);
+      $('.sec-head',p).after(wrap);
     }
-    if (event.key === 'Tab') {
-      const focusable = [...sidebar.querySelectorAll('a[href],button,input')]
-        .filter(element => !element.disabled && element.getClientRects().length);
-      const first = focusable[0], last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+    if (group===3) {
+      const search=node('input','filter-input');
+      search.type='search';
+      search.placeholder={keys:'Команда или клавиша',fix:'Что случилось? Например, CS0246',words:'Найти термин или его значение'}[p.id];
+      search.setAttribute('aria-label',search.placeholder);
+      const info=node('span');
+      info.setAttribute('role','status');
+      const wrap=node('div','filter');
+      wrap.innerHTML=icon('search');
+      wrap.append(search,info);
+      $('.sec-head',p).after(wrap);
+      function filter() {
+        const q=normal(search.value);
+        let found=0;
+        topics.forEach(t=>{
+          t.hidden=!normal(t.textContent).includes(q);
+          if(!t.hidden) found++;
+        });
+        info.textContent=found?found+' из '+topics.length:'Нет совпадений';
+      }
+      search.oninput=filter;
+      filters.set(p,()=>{search.value='';filter();});
+      filter();
+    }
+    const end=node('nav','chapter-pagination');
+    end.setAttribute('aria-label','Переход между темами');
+    const next=pages[i+1],prev=pages[i-1];
+    if(group<3){
+      const b=node('button','complete');
+      b.addEventListener('click',()=>{
+        if(done.has(p.id))done.delete(p.id);else done.add(p.id);
+        store.set('finished',[...done]);updateProgress();
+      });
+      end.append(b);
+    }
+    const pair=node('div','chapter-pair');
+    for (const [adjacent,forward] of [[prev,false],[next,true]]){
+      const dest=adjacent && (groupOf(adjacent)===3)===(group===3)?adjacent:null;
+      const a=link(dest?.id||'toc','');
+      a.append(node('small','',forward?'Дальше →':'← Назад'),node('span','',dest?titles.get(dest):'Содержание'));
+      pair.append(a);
+    }
+    end.append(pair);p.append(end);
+  });
+  $$('.u1-checklist').forEach(list=>{
+    const id='check:'+list.closest('article').id;
+    const fields=$$('input',list);
+    const saved=store.get(id,[]);
+    fields.forEach((el,i)=>el.checked=!!saved[i]);
+    list.addEventListener('change',()=>{
+      store.set(id,fields.map(el=>el.checked));
+      const output=$('output',list);
+      if(output && output.id!=='u1-total')output.textContent=fields.filter(el=>el.checked).length+' из '+fields.length;
+    });
+    list.dispatchEvent(new Event('change'));
+  });
+  function isOpen(){ return mobile.matches ? document.body.classList.contains('drawer') : !document.body.classList.contains('narrow'); }
+  function toggle(force) {
+    const show=force??!isOpen();
+    document.body.classList.toggle('drawer',mobile.matches&&show);
+    document.body.classList.toggle('narrow',!mobile.matches&&!show);
+    $('#shade').hidden=!(mobile.matches&&show);
+    main.inert=!$('#shade').hidden;
+    rail.inert=!show;
+    $('#toggle').setAttribute('aria-expanded',String(show));
+    if(!mobile.matches)store.set('side',show);
+    if(show)reveal();
+  }
+  function reveal(){
+    const a=side.get(current);
+    if(!a||!isOpen())return;
+    const scroller=$('.rail-scroll');
+    const r=a.getBoundingClientRect(), bound=scroller.getBoundingClientRect();
+    if(r.top<bound.top||r.bottom>bound.bottom)
+      scroller.scrollTop+=r.top-bound.top-bound.height/2;
+  }
+  $('#toggle').onclick=()=>toggle();
+  $('#shade').onclick=()=>toggle(false);
+  const resize=()=>toggle(!mobile.matches&&store.get('side',true));
+  mobile.addEventListener('change',resize);
+  function route(){
+    const id=location.hash.slice(1);
+    const tab=routes.indexOf(id);
+    const target=byId(id);
+    const page=target?.closest('main > section.sec')||null;
+    const bookmarks=id==='saved';
+    const atHome=!bookmarks&&!page;
+    const g=page?groupOf(page):tab===-1?shelf:tab;
+    current=page;
+    setShelf(g);
+    if (mobile.matches)toggle(false);
+    home.hidden=!atHome;
+    saved.hidden=!bookmarks;
+    star.hidden=!page;
+    pages.forEach(p=>p.hidden=p!==page);
+    const heading=page?titles.get(page):bookmarks?'Закладки':'Содержание';
+    document.title=heading+' · Пособие по Unity';
+    const trail=$('#trail');
+    trail.replaceChildren();
+    if(page) trail.append(link(routes[g],'',groups[g]));
+    else if(bookmarks) trail.textContent='Закладки';
+    $$('#rail a').forEach(a=>{
+      const on=page?side.get(page)===a:a.hash===(atHome?'#toc':'#saved');
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    menus.forEach((m,k)=>m.open=g===k&&!bookmarks);
+    if(page) {
+      if(filters.has(page)) filters.get(page)();
+      page.dispatchEvent(new CustomEvent('topicshow',{detail:target}));
+      if(target.matches('details')) target.open=true;
+      if(units.includes(page)){
+        last=target.closest('article,.card')?.id || page.id;
+        store.set('place',last);
       }
     }
-  });
-  mobile.addEventListener('change', () => {
-    const focusedInSidebar = sidebar.contains(document.activeElement);
-    setOpen(false, false);
-    if (mobile.matches && focusedInSidebar) toggle.focus();
-    else if (!mobile.matches && document.activeElement === toggle) links[0].focus();
-    if (!mobile.matches) revealCurrent();
-  });
-
-  function makePageLink(target, next) {
-    const link = document.createElement('a');
-    link.href = '#' + target.id;
-    link.className = next ? 'next' : 'previous';
-    const label = document.createElement('span');
-    label.textContent = next ? 'Следующая тема →' : '← Предыдущая тема';
-    const title = document.createElement('strong');
-    title.textContent = target.querySelector('h2').textContent;
-    link.append(label, title);
-    return link;
-  }
-  sections.forEach((section, index) => {
-    const pagination = document.createElement('nav');
-    pagination.className = 'chapter-pagination';
-    pagination.setAttribute('aria-label', 'Переходы между темами');
-    pagination.append(makePageLink(sections[index - 1] || toc, false));
-    if (sections[index + 1]) pagination.append(makePageLink(sections[index + 1], true));
-    section.append(pagination);
-  });
-
-  function showPage(page) {
-    selectedPage = page;
-    sections.forEach(section => section.hidden = section !== page);
-    toc.hidden = page !== toc;
-    intro.hidden = page !== toc;
-    results.hidden = true;
-    empty.hidden = true;
-    document.querySelectorAll('.chapter-pagination').forEach(nav => nav.hidden = false);
-    document.title = page === toc ? baseTitle : page.querySelector('h2').textContent + ' — ' + baseTitle;
-    mark(page.id);
-  }
-
-  function makeSearchResult(section) {
-    const link = document.createElement('a');
-    link.className = 'search-result';
-    link.href = '#' + section.id;
-    const title = document.createElement('h3');
-    title.textContent = section.querySelector('h2').textContent;
-    const matches = [...section.querySelectorAll('[data-s]')].filter(item => !item.hidden);
-    const excerpt = document.createElement('p');
-    const text = matches[0].textContent.replace(/\s+/g, ' ').trim();
-    excerpt.textContent = text.length > 180 ? text.slice(0, 180) + '…' : text;
-    const action = document.createElement('span');
-    action.textContent = 'Открыть тему →';
-    link.append(title, excerpt, action);
-    return link;
-  }
-
-  function updateSearch() {
-    const searching = !!search.value.trim();
-    const matches = sections.filter(section => !section.hidden);
-    status.textContent = searching ? (matches.length ? 'Найдено тем: ' + matches.length : 'Ничего не найдено') : '';
-    resultsButton.hidden = !searching || !matches.length;
-    if (searching) {
-      resultList.replaceChildren(...matches.map(makeSearchResult));
-      sections.forEach(section => section.hidden = true);
-      intro.hidden = true;
-      toc.hidden = true;
-      results.hidden = !matches.length;
-      empty.hidden = !!matches.length;
-      document.title = 'Поиск — ' + baseTitle;
-      mark('');
-      current.textContent = 'Результаты поиска';
-      window.scrollTo({top: 0, behavior: 'instant'});
-    } else showPage(selectedPage);
-  }
-  search.addEventListener('input', updateSearch);
-  document.getElementById('clear').addEventListener('click', updateSearch);
-  resultsButton.addEventListener('click', () => {
-    setOpen(false, false);
-    if (!results.hidden) focusTarget(results);
-  });
-  search.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !resultsButton.hidden) {
-      event.preventDefault();
-      resultsButton.click();
-    }
-  });
-
-  function focusTarget(target) {
-    target.setAttribute('tabindex', '-1');
-    target.scrollIntoView({block: 'start', behavior: 'instant'});
-    target.focus({preventScroll: true});
-  }
-  function clearSearch() {
-    if (!search.value) return;
-    search.value = '';
-    search.dispatchEvent(new Event('input', {bubbles: true}));
-  }
-  function pageFor(target) {
-    return target && (target.closest('section.sec') || target.closest('#toc'));
-  }
-  function hashTarget() {
-    try {
-      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch {
-      return null;
+    updateProgress();
+    reveal();
+    if(tab>=0&&window.scrollY>$('#shelves').offsetTop-72){
+      $('#shelves').scrollIntoView({block:'start'});
+    } else if(page&&target!==page) {
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    } else {
+      main.focus({preventScroll:true});
+      window.scrollTo(0,0);
     }
   }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    event.preventDefault();
-    if (target === main) {
-      focusTarget(main);
-      return;
+  function normal(s) { return s.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim(); }
+  function search(){
+    const term=normal(query.value);
+    const items=term?index.map(item=>{
+      const rank=item.key===term?0:item.key.startsWith(term)?1:item.key.includes(term)?2:item.hay.includes(term)?3:
+        term.split(' ').every(t=>(item.key+' '+item.hay).includes(t))?4:5;
+      return {item,rank};
+    }).filter(m=>m.rank<5).sort((a,b)=>a.rank-b.rank||a.item.priority-b.item.priority).map(m=>m.item):[];
+    const results=$('#results');
+    results.replaceChildren();
+    $('#result-status').textContent=term?(items.length?'Найдено · '+items.length:'Ничего не найдено. Попробуй название файла или другую часть слова.'):'Быстрый переход';
+    const entries=term?items:['ch1','ch20','ch23','hud','keys','fix'].map(id=>index.find(m=>m.id===id));
+    for(const m of entries){
+      const a=link(m.id,'result');
+      a.append(node('strong','',m.heading),node('small','',m.title===m.heading?groups[m.group]:m.title));
+      results.append(a);
     }
-    clearSearch();
-    if (open) setOpen(false, false);
-    const page = pageFor(target);
-    if (page) showPage(page);
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    focusTarget(target);
+  }
+  function find(){
+    if(dialog.open) return;
+    if(mobile.matches) toggle(false);
+    query.value='';
+    search();
+    dialog.showModal();
+    query.focus();
+  }
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();find();}
+    if(e.key==='Escape'&&mobile.matches&&isOpen()){toggle(false);$('#toggle').focus();}
+    if(!dialog.open)return;
+    if(e.key==='Escape'){e.preventDefault();dialog.close();return;}
+    const links=$$('#results a');
+    const j=links.indexOf(document.activeElement);
+    if(e.key==='Enter'&&e.target===query){e.preventDefault();links[0]?.click();}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      (links[j+(e.key==='ArrowDown'?1:-1)]||query).focus();
+    }
   });
-
-  window.addEventListener('hashchange', () => {
-    clearSearch();
-    if (open) setOpen(false, false);
-    const target = hashTarget();
-    showPage(pageFor(target) || toc);
-    if (target) focusTarget(target);
-    else window.scrollTo({top: 0, behavior: 'instant'});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  query.addEventListener('input',search);
+  $('#find').onclick=find;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    if(a.hash==='#main'){e.preventDefault();main.focus();return;}
+    if(dialog.open)dialog.close();
+    if(a.hash===location.hash){e.preventDefault();route();}
   });
-  document.body.classList.add('nav-ready');
-  setOpen(false, false);
-  showPage(pageFor(hashTarget()) || toc);
-  window.addEventListener('load', () => {
-    const target = hashTarget();
-    if (target) focusTarget(target);
-  }, {once: true});
+  window.addEventListener('hashchange',route);
+  resize();
+  route();
 })();

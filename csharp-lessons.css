@@ -1,114 +1,15 @@
-.lesson-lab {
-  --lab-accent: var(--nav-accent);
-  border-inline-start: 4px solid var(--lab-accent);
-  padding: clamp(16px, 3vw, 26px);
-}
-
-.lesson-lab p {
-  max-width: 72ch;
-}
-
-.lesson-reference {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
-  gap: 12px;
-  margin: 16px 0;
-}
-
-.lesson-reference > div {
-  min-width: 0;
-  padding: 14px;
-  border-radius: 8px;
-  background: var(--panel-2);
-}
-
-.lesson-reference dt {
-  font-weight: 700;
-}
-
-.lesson-reference dd {
-  margin: 6px 0 0;
-}
-
-.lesson-trace, .lesson-question, .lesson-practice {
-  margin: 18px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.lesson-lab h4 {
-  font-size: 16px;
-  margin: 0 0 8px;
-}
-
-.lesson-lab .trace-steps {
-  padding: 0;
-  list-style: none;
-}
-
-.trace-steps li {
-  padding: 14px;
-  border-radius: 8px;
-  background: var(--panel-2);
-  scroll-margin-top: calc(var(--header-height) + 16px);
-}
-
-.trace-steps pre {
-  margin-bottom: 0;
-}
-
-.trace-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.trace-controls button {
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  min-height: 44px;
-  padding: 6px 12px;
-  color: var(--fg);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.trace-controls button:disabled {
-  opacity: .55;
-  cursor: default;
-}
-
-.trace-controls .trace-next {
-  border-color: var(--lab-accent);
-  background: var(--nav-soft);
-}
-
-.trace-progress {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.lesson-question details {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  margin-top: 8px;
-}
-
-.lesson-question details[open] {
-  background: var(--panel-2);
-}
-
-.lesson-question summary {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 10px 14px;
-}
-
-.lesson-question details p {
-  margin: 0;
-  padding: 0 14px 12px;
-}
+.lab-graph{max-width:510px;margin:18px auto 0;padding:0 18px}
+.lab-graph svg{width:100%;display:block}
+.task-ref{font-size:13px;line-height:1.45;color:var(--mint);margin:0 0 12px}
+.u1 .lab-values{display:flex;flex-wrap:wrap;gap:14px;padding:22px}
+.lab-values>div{flex:1 1 112px;color:var(--muted);font-size:14px;line-height:1.4}
+.lab-values strong{display:block;color:var(--mint);font:600 19px/1.5 var(--f-mono);margin-top:4px}
+.experiment{background:var(--dark);border:1px solid var(--divider);border-radius:13px;overflow:hidden;margin:18px 0 26px}
+.experiment .u1-tools{padding:0 20px}
+.experiment button:first-child{background:var(--mint);color:#0e3027;border-color:transparent}
+.experiment button:first-child:enabled:hover{color:#0e3027;background:#90f1d0}
+.experiment button:last-child{background:transparent;margin-left:auto}
+.u1 .experiment p{margin:15px 20px 20px;color:#c9d4e4;font-size:15px}
+.u1 .u1-answers button{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.u1 .u1-eyebrow{font:600 13px/1.35 var(--f-body);letter-spacing:0;gap:9px}
+.u1 .u1-eyebrow i{flex:none}

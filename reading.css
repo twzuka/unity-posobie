@@ -22,20 +22,6 @@ body {
   line-height: 1.65;
 }
 
-.sidebar {
-  background: var(--sidebar-bg);
-}
-
-.nav-group {
-  font-weight: 700;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-
-.chapter-list a.on {
-  color: var(--accent);
-}
-
 main.wrap {
   max-width: 1060px;
 }
@@ -98,78 +84,6 @@ main.wrap {
 
 .card pre.cs:focus-visible {
   outline-offset: 2px;
-}
-
-.card.sum {
-  background: var(--accent-soft);
-}
-
-.card.sum h3 {
-  font-size: 14px;
-}
-
-:is(#ch20, #ch21, #ch22, #ch23, #ch24, #ch25) > .grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.lesson-lab {
-  --lab-accent: var(--accent);
-}
-
-.lesson-reference {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 14px;
-  margin-block: 20px;
-}
-
-.lesson-reference > div {
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.lesson-reference dt {
-  color: var(--accent);
-}
-
-.lesson-trace, .lesson-question, .lesson-practice {
-  padding: clamp(14px, 2.4vw, 20px);
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  margin-top: 20px;
-}
-
-.lesson-trace {
-  background: var(--accent-soft);
-  border-top: 3px solid var(--accent);
-}
-
-.lesson-lab .trace-steps li {
-  padding: 0;
-  background: transparent;
-}
-
-.lesson-trace .trace-next:not(:disabled) {
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 700;
-}
-
-.lesson-question details {
-  background: var(--panel);
-}
-
-.lesson-question summary:hover {
-  background: var(--panel-2);
-}
-
-.lesson-practice {
-  background: var(--tip-bg);
-  border-inline-start: 3px solid var(--tip);
-}
-
-.chapter-pagination .next {
-  background: var(--accent-soft);
-  border-color: var(--accent);
 }
 
 /* Reference pages use cards with room for both keys and their descriptions. */
@@ -256,9 +170,4 @@ main.wrap {
 #words dl.words dd {
   line-height: 1.7;
   overflow-wrap: anywhere;
-}
-
-.chapter-list a.on,
-.chapter-list a.on b {
-  color: var(--nav-accent);
 }
