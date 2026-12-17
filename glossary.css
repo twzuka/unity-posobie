@@ -1,5 +1,5 @@
-/* Keep each term in the typography of the sentence or highlighted C# sample. */
-.u1 a.glossary-term {
+/* Preserve the typography of lesson text, keyboard labels and C# samples. */
+.u1 a.ref-hint {
   color:inherit;
   text-decoration:underline dotted;
   text-decoration-color:#8c9fb59c;
@@ -8,14 +8,29 @@
   border-radius:3px;
 }
 .u1 article pre a.glossary-term {text-decoration-color:transparent;user-select:text}
-.u1 a.glossary-term:is(:hover,:focus-visible,.term-active) {
-  color:var(--mint);
+.u1 a.keys-hint {--hint-color:#a8ccff;text-decoration-color:var(--hint-color)}
+.u1 a.fix-hint {--hint-color:#f4c582;text-decoration-color:var(--hint-color)}
+.u1 a.ref-hint:is(:hover,:focus-visible,.term-active) {
+  color:var(--hint-color,var(--mint));
   text-decoration-color:currentColor;
   background:var(--soft);
 }
-.u1 a.glossary-term:focus-visible {outline-color:var(--mint)}
-.u1 article .term-related {font-size:14px;color:var(--subtle);margin:20px 0 0}
-.u1 article .term-related a.glossary-term {color:var(--mint)}
+.u1 a.ref-hint:focus-visible {outline-color:var(--hint-color,var(--mint))}
+.u1 a.keys-hint:is(:hover,:focus-visible) kbd {color:var(--hint-color);border-color:currentColor}
+.u1 .ref-related {font-size:15px;color:var(--subtle);margin-top:16px}
+.u1 div.ref-related {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.u1 .ref-related > span {font-weight:500}
+.u1 .ref-related a.ref-hint {color:var(--hint-color,var(--mint));min-width:0}
+.u1 .keys-related a {
+  padding:4px 9px;border-radius:6px;border:1px solid #47576e;
+  font:600 14px/1.5 var(--f-mono);text-decoration:none;
+}
+.u1 .keys-related a:hover {border-color:currentColor}
+.u1 details.fix-related {border:1px solid var(--divider);border-radius:10px}
+.u1 .fix-related summary {padding:12px 16px;color:var(--fg)}
+.u1 .fix-related summary::after {color:#f4c582}
+.u1 details.fix-related a {display:block;margin:0 16px;padding:9px 0;border-top:1px solid var(--divider)}
+.u1 details.fix-related a:last-child {margin-bottom:5px}
 .ref-list .term-return {
   color:var(--fg);
   font:600 14px/1.35 var(--f-body);
@@ -42,8 +57,10 @@
   font:650 16px/1.35 var(--f-body);
 }
 .term-popup p {margin:7px 0 0}
+.term-popup[data-section="fix"] {width:min(400px,calc(100% - 20px))}
+.term-popup[data-section="fix"] p+p {padding-top:8px;border-top:1px solid #424c5c}
 .term-popup code {color:#c1ddff;white-space:normal;font-size:.91em}
 @media print {
   .term-popup,.term-return {display:none}
-  .u1 a.glossary-term {text-decoration:none}
+  .u1 a.ref-hint {text-decoration:none}
 }

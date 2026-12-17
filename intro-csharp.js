@@ -273,11 +273,14 @@
       group.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
       if (button.dataset.why) {
         status.textContent = button.dataset.why;
-        return;
+        } else {
+          const right = button.hasAttribute('data-right');
+          status.dataset.result = right ? 'yes' : 'no';
+          status.textContent = (right ? 'Верно. ' : 'Попробуй ещё. ') + button.dataset.tip;
+        }
+        if (button.dataset.hint) {
+          status.dispatchEvent(new CustomEvent('answerchange', {bubbles:true, detail:button.dataset}));
       }
-      const right = button.hasAttribute('data-right');
-      status.dataset.result = right ? 'yes' : 'no';
-      status.textContent = (right ? 'Верно. ' : 'Попробуй ещё. ') + button.dataset.tip;
     });
   }
 

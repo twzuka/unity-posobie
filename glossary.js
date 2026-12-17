@@ -1,12 +1,50 @@
 (() => {
+  // Both explicit lesson links and automatically matched words use the live cards.
+  const references = new Map();
+  const related = new Map();
+  for (const group of ['words', 'keys', 'fix']) {
+    for (const entry of document.querySelectorAll('#' + group + ' .ref-list li')) {
+      const paragraphs = [...entry.querySelectorAll('p')];
+      const description = paragraphs.map((p, i) => {
+        p.id = entry.id + '-definition' + (i ? '-' + i : '');
+        return p.id;
+      }).join(' ');
+      references.set(entry.id, {group, paragraphs, description});
+      if (group === 'words' && !entry.hasAttribute('data-related')) continue;
+      const step = entry.querySelector('.lesson-jump').hash.slice(1);
+      if (!related.has(step)) related.set(step, {words:[], keys:[], fix:[]});
+      related.get(step)[group].push(entry);
+    }
+  }
+
+  function referenceLink(entry, link = document.createElement('a')) {
+    const {group, description} = references.get(entry.id);
+    link.classList.add('ref-hint', group === 'words' ? 'glossary-term' : group + '-hint');
+    link.draggable = false;
+    link.href = '#' + entry.id;
+    link.setAttribute('aria-describedby', description);
+    return link;
+  }
+  // Single keys and error codes depend on context (Shift in Terrain vs. Rect Transform).
+  for (const link of document.querySelectorAll('.u1 a[href^="#keys-part-"], .u1 a[href^="#fix-part-"]')) {
+    referenceLink(document.getElementById(link.hash.slice(1)), link);
+  }
+  document.addEventListener('answerchange', event => {
+    const {hint, match} = event.detail;
+    const text = event.target.textContent;
+    const index = text.indexOf(match);
+    if (index < 0 || !references.has(hint)) return;
+    const link = referenceLink(document.getElementById(hint));
+    link.textContent = match;
+    event.target.replaceChildren(text.slice(0,index), link, text.slice(index + match.length));
+  });
+
   // Aliases live on the dictionary entries. Keep the case of C# names:
   // GameObject is a type and gameObject is a property.
   const entries = new Map();
   const normalize = value => value.replace(/[А-ЯЁё]/g, c => c.toLowerCase().replace('ё', 'е'))
     .replace(/[‑‐]/g, '-').replace(/\u00a0/g, ' ');
   for (const card of document.querySelectorAll('#words [data-terms]')) {
-    const definition = card.querySelector('p');
-    definition.id = card.id + '-definition';
     for (const name of card.dataset.terms.split(';')) entries.set(normalize(name), card);
   }
   if (!entries.size) return;
@@ -85,15 +123,6 @@
     }
   }
 
-  function termLink(entry) {
-    const link = document.createElement('a');
-    link.className = 'glossary-term';
-    link.draggable = false;
-    link.href = '#' + entry.id;
-    link.setAttribute('aria-describedby', entry.id + '-definition');
-    return link;
-  }
-
   // Highlighted code can split a single name (Time.deltaTime) across spans.
   // Work backwards so earlier offsets and the text used by Copy remain unchanged.
   function annotate(nodes, step) {
@@ -116,7 +145,7 @@
       if (begin[0].parentElement.closest('.u1-string,.u1-comment')) continue;
       range.setStart(...begin);
       range.setEnd(...end);
-      const link = termLink(entry);
+      const link = referenceLink(entry);
       link.append(range.extractContents());
       range.insertNode(link);
     }
@@ -137,25 +166,28 @@
     }
   }
 
-  // Some lessons demonstrate a concept without naming it (vertex snapping, for example).
-  const related = new Map();
-  for (const entry of document.querySelectorAll('#words [data-related]')) {
-    const step = entry.querySelector('.lesson-jump').hash.slice(1);
-    if (!related.has(step)) related.set(step, []);
-    related.get(step).push(entry);
-  }
+  // Use the reference's link back to the practical step. Don't list an inline hint twice.
   function addRelated(step) {
-    if (!related.has(step.id)) return;
-    const row = document.createElement('p');
-    row.className = 'term-related';
-    row.append('Ещё в словаре · ');
-    for (const entry of related.get(step.id)) {
-      const link = termLink(entry);
-      link.textContent = entry.querySelector('h4').textContent;
-      if (row.children.length) row.append(' · ');
-      row.append(link);
+    const groups = related.get(step.id);
+    if (!groups) return;
+    const pager = step.querySelector('.u1-pager');
+    const labels = {words:'Ещё в словаре', keys:'Горячие клавиши', fix:'Разбор ошибки'};
+    for (const [group, cards] of Object.entries(groups)) {
+      const missing = cards.filter(entry => !step.querySelector('a[href="#' + entry.id + '"]'));
+      if (!missing.length) continue;
+      const fold = group === 'fix' && missing.length > 1;
+      const row = document.createElement(fold ? 'details' : 'div');
+      row.className = 'ref-related ' + group + '-related';
+      const title = document.createElement(fold ? 'summary' : 'span');
+      title.textContent = fold ? 'Если что-то не работает (' + missing.length + ')' : labels[group];
+      row.append(title);
+      for (const entry of missing) {
+        const link = referenceLink(entry);
+        link.textContent = entry.querySelector('h4').textContent;
+        row.append(link);
+      }
+      pager.before(row);
     }
-    step.querySelector('.u1-pager').before(row);
   }
   for (const lesson of document.querySelectorAll('section.u1')) {
     lesson.addEventListener('topicshow', () => {
@@ -196,9 +228,14 @@
     const entry = document.getElementById(link.hash.slice(1));
     const heading = document.createElement('strong');
     heading.textContent = entry.querySelector('h4').textContent;
-    const definition = entry.querySelector('p').cloneNode(true);
-    definition.removeAttribute('id');
-    popup.replaceChildren(heading, definition);
+    const {group, paragraphs} = references.get(entry.id);
+    popup.replaceChildren(heading);
+    for (const paragraph of paragraphs) {
+      const copy = paragraph.cloneNode(true);
+      copy.removeAttribute('id');
+      popup.append(copy);
+    }
+    popup.dataset.section = group;
     popup.dataset.group = entry.closest('.ref-block').dataset.group;
     active = link;
     link.classList.add('term-active');
@@ -225,7 +262,7 @@
   }
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch') return;
-    const link = event.target.closest('.glossary-term');
+    const link = event.target.closest('.ref-hint');
     if (!link || link.contains(event.relatedTarget)) return;
     hide();
     const y = event.clientY;
@@ -234,13 +271,13 @@
     }, 150);
   });
   document.addEventListener('pointerout', event => {
-    const link = event.target.closest('.glossary-term');
+    const link = event.target.closest('.ref-hint');
     if (link && !link.contains(event.relatedTarget)) leave();
   });
   popup.addEventListener('pointerenter', () => clearTimeout(closeTimer));
   popup.addEventListener('pointerleave', leave);
   document.addEventListener('focusin', event => {
-    const link = event.target.closest('.glossary-term');
+    const link = event.target.closest('.ref-hint');
     if (link && link.matches(':focus-visible')) {
       hide();
       openTimer = setTimeout(() => {

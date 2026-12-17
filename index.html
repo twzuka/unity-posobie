@@ -180,7 +180,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <link rel="stylesheet" href="csharp-lessons.css?v=1404d4d8ab">
 <link rel="stylesheet" href="navigation.css?v=73d7968fc8">
 <link rel="stylesheet" href="workshop.css?v=5126cc5cff">
-<link rel="stylesheet" href="glossary.css?v=7ca07ac8bc">
+<link rel="stylesheet" href="glossary.css?v=356c181d1a">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -265,7 +265,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <article id="engine" data-search-page data-s>
 
 <h3>Что происходит, когда ты нажимаешь «Прыжок»?</h3>
-<p class="u1-lead">Представь узкий мост перед башней. Ты жмёшь пробел, герой взлетает, внизу мелькает вода, на другом берегу слышен стук ботинок. Кто всё это придумал и как компьютер успел показать?</p>
+<p class="u1-lead">Представь узкий мост перед башней. Ты жмёшь <a href="#keys-part-31">пробел</a>, герой взлетает, внизу мелькает вода, на другом берегу слышен стук ботинок. Кто всё это придумал и как компьютер успел показать?</p>
 <dl>
 <dt>Механика</dt><dd>Правило игры. Например, с земли герой может прыгнуть, а в воздухе ещё раз оттолкнуться нельзя.</dd>
 <dt>Динамика</dt><dd>Что игрок делает из-за этих правил. На узком мосту он притормаживает перед краем или рискует и прыгает с разбега.</dd>
@@ -289,8 +289,8 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 </ol>
 <div class="u1-call"><b>Почему на слайде 3D (Core)</b>Слайды показывают старый шаблон со встроенной графикой Built-In. Если проект уже создан с ним, продолжай в нём. В уроке о материалах есть <a href="#ch8">оба набора настроек</a>. URP означает Universal Render Pipeline. Он определяет, как Unity рисует сцену.</div>
 <h4>Сохрани первую сцену</h4>
-<p>В нижнем окне Project открой Assets. Щёлкни по пустому месту правой кнопкой (ПКМ), нажми Create → Folder. Создай <code>Levels</code>, а внутри неё <code>Scenes</code>. Выбери File → Save As, открой Assets/Levels/Scenes и введи <code>Clearing</code>.</p>
-<p>После сохранения появится файл <code>Clearing.unity</code>. Нажимай Ctrl + S после важных изменений. На Mac для сохранения используй ⌘ + S.</p>
+<p>В нижнем окне Project открой Assets. Щёлкни по пустому месту <a href="#keys-part-18">правой кнопкой (ПКМ)</a>, нажми Create → Folder. Создай <code>Levels</code>, а внутри неё <code>Scenes</code>. Выбери File → Save As, открой Assets/Levels/Scenes и введи <code>Clearing</code>.</p>
+<p>После сохранения появится файл <code>Clearing.unity</code>. Нажимай <a href="#keys-part-6">Ctrl + S</a> после важных изменений. На Mac для сохранения используй <a href="#keys-part-6">⌘ + S</a>.</p>
 <details class="u1-fold"><summary>Как продолжить на следующем уроке?</summary><p>В Hub открой TowerGarden. В Project дважды щёлкни Clearing в Levels/Scenes. Если переносишь работу на другой компьютер, нужен проект с папками Assets, Packages и ProjectSettings. Одна сцена не содержит сами файлы материалов и моделей.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Проект"><a href="#engine">← Игра</a><a href="#ch2">Далее · Окна →</a></nav>
 </article>
@@ -319,7 +319,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <dt>Project</dt><dd>Файлы проекта. Найди здесь сохранённую сцену. Файл, который Unity может использовать в проекте, называют ассетом. Сцена, текстура и звуковая запись — примеры ассетов.</dd>
 </dl>
 <section class="workshop" data-demo="windows" aria-label="Найди окно по задаче"><div class="u1-bar"><b>Найди окно по задаче</b></div></section>
-<div class="u1-call"><b>Как вернуть пропавшее окно</b>Открой Window → General и выбери нужное окно. Внутри Assets перемещай и переименовывай файлы через Project. Unity сохранит связь файла с его служебной меткой .meta.</div>
+<div class="u1-call"><b>Как вернуть <a href="#fix-part-46">пропавшее окно</a></b>Открой Window → General и выбери нужное окно. Внутри Assets перемещай и переименовывай файлы через Project. Unity сохранит связь файла с его служебной меткой .meta.</div>
 <nav class="u1-pager" aria-label="Шаги урока, Окна"><a href="#hub">← Проект</a><a href="#ch3">Далее · Объект →</a></nav>
 </article>
 <article id="ch3" data-search-page data-s>
@@ -327,7 +327,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Из чего состоит игровой объект</h3>
 <p class="u1-lead">Имя Directional Light помогает нам найти солнце в списке. За освещение отвечает компонент Light. Проверь это на полигоне.</p>
 <ol>
-<li>Выбери GameObject → 3D Object → Plane. В Inspector найди Transform. Через меню компонента ⋮ → Reset верни начальное положение, поворот и масштаб. Переименуй плоскость в Ground через F2 или Rename.</li>
+<li>Выбери GameObject → 3D Object → Plane. В Inspector найди Transform. Через меню компонента ⋮ → Reset верни начальное положение, поворот и масштаб. Переименуй плоскость в Ground через <a href="#keys-part-15">F2</a> или Rename.</li>
 <li>Выбери Directional Light. В Inspector выключи галочку у компонента Light и посмотри на плоскость. Включи галочку обратно. Сам объект всё время оставался в Hierarchy.</li>
 </ol>
 <figure>
@@ -349,14 +349,14 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
         <figcaption>Объект «солнце» = Transform + Light.</figcaption>
       </figure>
 <ol start="3">
-<li>Нажми E и потяни за цветное кольцо. Вместе с углом света меняется освещённость. Если Scene выглядит одинаково, включи освещение сцены кнопкой с солнцем и сравни результат в Game.</li>
+<li>Нажми <a href="#keys-part-2">E</a> и потяни за цветное кольцо. Вместе с углом света меняется освещённость. Если Scene выглядит одинаково, включи освещение сцены кнопкой с солнцем и сравни результат в Game.</li>
 </ol>
 <dl>
 <dt>GameObject</dt><dd>Объект, к которому можно добавлять компоненты. У солнца есть Light, у камеры — Camera. Поэтому даже одинаково названные объекты могут вести себя по-разному.</dd>
 <dt>Transform</dt><dd>Хранит положение (Position), поворот в градусах (Rotation) и множитель размера (Scale). В 3D ось X красная, Y зелёная, Z синяя. Вверх обычно идёт Y.</dd>
 </dl>
 <div class="u1-ask"><strong>В Project виден Clearing, но там нет Ground. Где искать плоскость?</strong><div class="u1-answers"><button type="button" data-right data-tip="Плоскость пока существует как объект внутри сцены. Отдельный ассет для неё мы не создавали.">В Hierarchy открытой сцены</button><button type="button" data-tip="Самостоятельный файл с заготовкой объекта появится, когда сделаешь префаб.">В папке Scenes рядом с файлом</button></div><p role="status"></p></div>
-<details class="u1-fold"><summary>Почему пол пропадает при взгляде снизу?</summary><p>Обычная плоскость Plane с исходным материалом видна с одной стороны. Посмотри сверху. Если нужен пол с видимыми боками и низом, попробуй сплющенный Cube.</p></details>
+<details class="u1-fold"><summary><span>Почему <a href="#fix-part-6">пол пропадает при взгляде снизу</a>?</span></summary><p>Обычная плоскость Plane с исходным материалом видна с одной стороны. Посмотри сверху. Если нужен пол с видимыми боками и низом, попробуй сплющенный Cube.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Объект"><a href="#ch2">← Окна</a><a href="#ch4">Далее · Клавиши →</a></nav>
 </article>
 <article id="ch4" data-search-page data-s>
@@ -369,23 +369,23 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <figure>
         <div class="ue">
           <div class="ue-tools">
-            <span>✋<small>Q</small></span>
-            <span class="hl">✥<small>W · Move</small></span>
-            <span class="hl">⟳<small>E · Rotate</small></span>
-            <span class="hl">⤢<small>R · Scale</small></span>
-            <span>▭<small>T</small></span>
-            <span>⊕<small>Y</small></span>
+            <span>✋<small><a href="#keys-part-20">Q</a></small></span>
+            <span class="hl">✥<small><a href="#keys-part-1">W</a> · Move</small></span>
+            <span class="hl">⟳<small><a href="#keys-part-2">E</a> · Rotate</small></span>
+            <span class="hl">⤢<small><a href="#keys-part-3">R</a> · Scale</small></span>
+            <span>▭<small><a href="#keys-part-21">T</a></small></span>
+            <span>⊕<small><a href="#keys-part-22">Y</a></small></span>
           </div>
         </div>
-        <figcaption>Каждому инструменту соответствует клавиша. Чаще всего нужны W, E и R.</figcaption>
+        <figcaption>Каждому инструменту соответствует клавиша. Чаще всего нужны <a href="#keys-part-1">W</a>, <a href="#keys-part-2">E</a> и <a href="#keys-part-3">R</a>.</figcaption>
       </figure>
 <ol start="2">
-<li>Нажми R и потяни за центральную ручку, чтобы изменить все три размера. Затем нажми E, поверни куб. Ctrl + Z отменит последнее изменение.</li>
-<li>Выдели Cube_1 в Hierarchy и нажми Ctrl + D. Назови дубликат <code>Cube_2</code>. Нажми W и потяни за красную стрелку. Копия появилась в той же точке, поэтому сначала её было трудно увидеть.</li>
-<li>Зажми Ctrl и выбери оба куба в списке. Shift выделяет диапазон от одного пункта до другого. Перемести сразу оба объекта инструментом W.</li>
+<li>Нажми <a href="#keys-part-3">R</a> и потяни за центральную ручку, чтобы изменить все три размера. Затем нажми <a href="#keys-part-2">E</a>, поверни куб. <a href="#keys-part-8">Ctrl + Z</a> отменит последнее изменение.</li>
+<li>Выдели Cube_1 в Hierarchy и нажми <a href="#keys-part-5">Ctrl + D</a>. Назови дубликат <code>Cube_2</code>. Нажми <a href="#keys-part-1">W</a> и потяни за красную стрелку. <a href="#fix-part-5">Копия появилась в той же точке</a>, поэтому сначала её было трудно увидеть.</li>
+<li>Зажми <a href="#keys-part-17">Ctrl</a> и выбери оба куба в списке. <a href="#keys-part-9">Shift</a> выделяет диапазон от одного пункта до другого. Перемести сразу оба объекта инструментом <a href="#keys-part-1">W</a>.</li>
 </ol>
 <h4>Посмотри с другой стороны</h4>
-<p>В Scene зажми ПКМ и двигай мышью. Клавиши W, A, S, D во время полёта перемещают взгляд, Q и E опускают и поднимают его. Отпусти ПКМ, чтобы W снова выбирала Move. Колесо мыши приближает и отдаляет вид.</p>
+<p>В Scene зажми <a href="#keys-part-10">ПКМ</a> и двигай мышью. Клавиши <a href="#keys-part-10">W, A, S, D</a> во время полёта перемещают взгляд, <a href="#keys-part-25">Q и E</a> опускают и поднимают его. Отпусти <a href="#keys-part-10">ПКМ</a>, чтобы <a href="#keys-part-1">W</a> снова выбирала Move. <a href="#keys-part-24">Колесо мыши</a> приближает и отдаляет вид.</p>
 <figure class="diagram">
         <svg viewbox="0 0 220 130" role="img" aria-label="Гизмо с осями X, Y, Z">
           <line x1="110" y1="70" x2="110" y2="18" class="ys" stroke-width="4"></line>
@@ -397,14 +397,14 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
         </svg>
         <figcaption>Значок в правом верхнем углу окна Scene.</figcaption>
       </figure>
-<p>Щёлкни по концу оси в правом верхнем углу, чтобы посмотреть вдоль неё. Потерял куб? Выдели его в Hierarchy, наведи мышь на Scene и нажми F. Теперь выбери только Cube_1 и Cube_2 и нажми Delete. Ground оставь. Остальные сочетания есть в <a href="#keys">справочнике</a>.</p>
+<p>Щёлкни по концу оси в правом верхнем углу, чтобы посмотреть вдоль неё. <a href="#fix-part-3">Потерял куб</a>? Выдели его в Hierarchy, наведи мышь на Scene и нажми <a href="#keys-part-4">F</a>. Теперь выбери только Cube_1 и Cube_2 и нажми <a href="#keys-part-16">Delete</a>. Ground оставь. Остальные сочетания есть в <a href="#keys">справочнике</a>.</p>
 <nav class="u1-pager" aria-label="Шаги урока, Клавиши"><a href="#ch3">← Объект</a><a href="#tower">Далее · Практика →</a></nav>
 </article>
 <article id="tower" data-search-page data-s>
 <div class="task-ref">Задание на платформе «Работа с объектами в Unity»</div>
 <h3>Башня и деревья на поляне</h3>
 <p class="u1-lead">На Plane собери башню и одно или два дерева из простых фигур. Настрой свет и сдай снимок. Придумай свою форму или повтори пример ниже.</p>
-<h4>Почему куб наполовину под землёй</h4>
+<h4>Почему <a href="#fix-part-49">куб наполовину под землёй</a></h4>
 <p>У стандартного куба точка отсчёта находится в центре. Если его высота 2, а центр стоит на высоте 0, снизу целая единица ушла под пол. Чтобы основание касалось пола на Y = 0, подними центр на половину высоты.</p>
 <section class="workshop" data-demo="ground" aria-label="Поставь куб на землю"><div class="u1-bar"><b>Поставь куб на землю</b></div></section>
 <details class="u1-fold"><summary>Свериться с примером сборки</summary><p>Для пола с Position (0, 0, 0) и Scale (1, 1, 1) создай фигуры из таблицы. Каждый ряд — отдельный объект без родителя. Поворот оставь нулевым. В каждой тройке идут X, Y, Z. Десятичная точка отделяет дробную часть.</p>
@@ -419,8 +419,8 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 </table></div>
 </details>
 <p>У исходного цилиндра высота 2. При Scale Y = 0.8 высота станет 1.6. Для второго дерева продублируй ствол и крону вместе и сдвинь по Z. Поверни солнце так, чтобы различались дверь и ступени.</p>
-<div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>Вид сбоку подтверждает, что башня и стволы стоят на земле.</span></label><label><input type="checkbox"><span>Могу выделить крону отдельно и вернуть её в центр вида клавишей F.</span></label><label><input type="checkbox"><span>Сохранил Clearing и загрузил снимок сцены в задание.</span></label></div>
-<div class="u1-call"><b>Как сдавать сцену</b>Выйди из Play. Нажми Ctrl + S. Сними выделение, при необходимости скрой значки через Gizmos. Подбери вид в Scene и сними область экрана через Win + Shift + S или ⌘ + Shift + 4. Сохрани PNG и приложи к заданию. Для продолжения работы оставь на диске весь проект.</div>
+<div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>Вид сбоку подтверждает, что башня и стволы стоят на земле.</span></label><label><input type="checkbox"><span>Могу выделить крону отдельно и вернуть её в центр вида клавишей <a href="#keys-part-4">F</a>.</span></label><label><input type="checkbox"><span>Сохранил Clearing и загрузил снимок сцены в задание.</span></label></div>
+<div class="u1-call"><b>Как сдавать сцену</b>Выйди из Play. Нажми <a href="#keys-part-6">Ctrl + S</a>. Сними выделение, при необходимости скрой значки через Gizmos. Подбери вид в Scene и сними область экрана через <a href="#keys-part-19">Win + Shift + S</a> или <a href="#keys-part-19">⌘ + Shift + 4</a>. Сохрани PNG и приложи к заданию. Для продолжения работы оставь на диске весь проект.</div>
 <nav class="u1-pager" aria-label="Шаги урока, Практика"><a href="#ch4">← Клавиши</a></nav>
 </article>
 </section>
@@ -439,7 +439,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 
 <h3>Как поднять дерево целиком</h3>
 <p class="u1-lead">Вчера дерево состояло из ствола и кроны. Сегодня понадобятся пять деревьев. Если передвигать каждую часть отдельно, легко оставить крону висеть в воздухе.</p>
-<p>Открой <a href="#tower">сцену с башней</a>. В Hierarchy с Ctrl выбери Trunk и Crown одного дерева. Нажми ПКМ по выделению → Create Empty Parent. Назови появившийся пустой объект <code>Tree</code>.</p>
+<p>Открой <a href="#tower">сцену с башней</a>. В Hierarchy с <a href="#keys-part-17">Ctrl</a> выбери Trunk и Crown одного дерева. Нажми <a href="#keys-part-18">ПКМ</a> по выделению → Create Empty Parent. Назови появившийся пустой объект <code>Tree</code>.</p>
 <figure>
         <div class="ue">
           <div class="ue-tabs"><span class="on">Hierarchy</span></div>
@@ -451,7 +451,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
         </div>
         <figcaption>Ствол и крона вложены в контейнер Tree.</figcaption>
       </figure>
-<p>Tree — родитель. Две строки со сдвигом под ним — дочерние объекты. Стрелка слева сворачивает список, при этом само дерево остаётся видимым. Нажми W и перемести Tree. Обе части двигаются вместе.</p>
+<p>Tree — родитель. Две строки со сдвигом под ним — дочерние объекты. Стрелка слева сворачивает список, при этом само дерево остаётся видимым. Нажми <a href="#keys-part-1">W</a> и перемести Tree. Обе части двигаются вместе.</p>
 <details class="u1-fold"><summary>Чем отличается Create Empty?</summary><p>Можно сначала создать пустой объект, выставить его в нужную точку, а затем перетащить на него детали. Если центр пустого объекта остался далеко, дерево будет неудобно ставить и вращать. Create Empty Parent сразу группирует выделенные части. Проверь положение центра в режиме Pivot.</p></details>
 <div class="u1-ask"><strong>Как сдвинуть только верхушку?</strong><div class="u1-answers"><button type="button" data-tip="Вместе с родителем уедут обе детали.">Выбрать Tree</button><button type="button" data-right data-tip="Изменится положение кроны относительно дерева.">Выбрать Crown</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Иерархия"><a href="#local">Далее · Позиция →</a></nav>
@@ -463,7 +463,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <p>У дочернего объекта Position задаёт смещение в системе координат родителя. Если у Tree нет поворота, масштаб единичный и X равен 3, то крона с локальным X = 1 окажется на мировом X = 4.</p>
 <section class="workshop" data-demo="parent" aria-label="Передвинь дерево и крону"><div class="u1-bar"><b>Передвинь дерево и крону</b></div></section>
 <p>Поверни Tree на 90° по Y. Смещение кроны повернётся вместе с родителем. Если увеличить весь Tree вдвое, увеличатся и детали, и расстояния между ними. Сложение двух X из примера работает только при выбранных там условиях.</p>
-<div class="u1-call"><b>Как посмотреть вдоль оси</b>Верни пробные правки через Ctrl + Z. В <a href="#ch4">окне Scene</a> посмотри на дерево сверху и сбоку. Переключатель Local / Global задаёт направление ручек инструмента. Числа дочернего Transform в Inspector остаются локальными.</div>
+<div class="u1-call"><b>Как посмотреть вдоль оси</b>Верни пробные правки через <a href="#keys-part-8">Ctrl + Z</a>. В <a href="#ch4">окне Scene</a> посмотри на дерево сверху и сбоку. Переключатель Local / Global задаёт направление ручек инструмента. Числа дочернего Transform в Inspector остаются локальными.</div>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/class-Transform.html" target="_blank" rel="noopener">Положение, поворот и масштаб</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Позиция"><a href="#family">← Иерархия</a><a href="#grove">Далее · Роща →</a></nav>
 </article>
@@ -472,11 +472,11 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Сначала сделай обычные копии</h3>
 <p class="u1-lead">Результат этого шага — пять отдельных деревьев и одна башня. Сохрани сцену до следующего эксперимента.</p>
 <ol>
-<li>Если на поляне есть второе дерево, собери и его в отдельную группу. Сними галочку рядом с именем этой группы в Inspector, чтобы на время скрыть её. Теперь выдели весь первый Tree, нажми Ctrl + D и сразу отодвинь копию. Повтори ещё три раза. На поляне видны исходное дерево и четыре дубликата.</li>
+<li>Если на поляне есть второе дерево, собери и его в отдельную группу. Сними галочку рядом с именем этой группы в Inspector, чтобы на время скрыть её. Теперь выдели весь первый Tree, нажми <a href="#keys-part-5">Ctrl + D</a> и сразу отодвинь копию. Повтори ещё три раза. На поляне видны исходное дерево и четыре дубликата.</li>
 <li>В одном дубликате слегка увеличь Crown. Посмотри на соседние деревья. Эта правка коснулась только одной кроны. Верни исходный размер.</li>
 <li>Выдели Wall, Roof, Door и Steps. Снова используй Create Empty Parent, назови группу <code>Tower</code>. Перемести её и проверь, что ни одна деталь не осталась на прежнем месте.</li>
 </ol>
-<div class="u1-ask"><strong>Почему ветка, которую добавили первому Tree, не появилась у остальных?</strong><div class="u1-answers"><button type="button" data-tip="Обычные копии остаются независимыми и после запуска.">Нужно нажать Play</button><button type="button" data-right data-tip="Ctrl + D скопировал целую группу в том состоянии, в котором она была на тот момент.">При копировании ещё не было общего шаблона</button></div><p role="status"></p></div>
+<div class="u1-ask"><strong>Почему ветка, которую добавили первому Tree, не появилась у остальных?</strong><div class="u1-answers"><button type="button" data-tip="Обычные копии остаются независимыми и после запуска.">Нужно нажать Play</button><button type="button" data-right data-hint="keys-part-5" data-match="Ctrl + D" data-tip="Ctrl + D скопировал целую группу в том состоянии, в котором она была на тот момент.">При копировании ещё не было общего шаблона</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Роща"><a href="#local">← Позиция</a><a href="#ch6">Далее · Префаб →</a></nav>
 </article>
 <article id="ch6" data-search-page data-s>
@@ -573,7 +573,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <p class="u1-lead">Материал хранит настройки поверхности. Шейдер — программа, которая использует их при отрисовке. От выбранного шейдера зависят поля в Inspector.</p>
 <details class="u1-fold"><summary>Как узнать, какой столбец мне нужен?</summary><p>Открой Edit → Project Settings → Quality. Посмотри Render Pipeline Asset для текущего уровня качества. Если поле пустое, посмотри Default Render Pipeline в разделе Graphics. Файл Universal Render Pipeline Asset означает URP. Оба поля пусты? Используй Built-In. Менять эти настройки для опыта не нужно.</p></details>
 <ol>
-<li>Создай папку Assets/Art/Materials. В ней нажми ПКМ → Create → Material. Назови материал <code>CrownColor</code>. Второй назови <code>WallColor</code>. Системный материал по умолчанию оставь как есть.</li>
+<li>Создай папку Assets/Art/Materials. В ней нажми <a href="#keys-part-18">ПКМ</a> → Create → Material. Назови материал <code>CrownColor</code>. Второй назови <code>WallColor</code>. Системный материал по умолчанию оставь как есть.</li>
 <li>Выбери CrownColor в Project и найди строку Shader. Используй колонку для своего проекта. При работе в URP для опыта с металлом оставь Workflow Mode → Metallic.</li>
 </ol>
 <div class="tbl" tabindex="0"><table>
@@ -586,7 +586,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <li>Нажми на прямоугольник цвета. Для опыта возьми зелёный <code>4A956B</code> и песочный <code>C89769</code>. Шесть знаков в поле Hexadecimal задают доли красного, зелёного и синего. Можно выбрать цвет мышью.</li>
 <li>Выдели Wall одной башни. В Mesh Renderer → Materials перетащи WallColor на Element 0. Для всех крон открой префаб Tree, перетащи CrownColor на Crown и сохрани правку.</li>
 </ol>
-<div class="u1-call"><b>Если перекрасились все стены</b>Несколько объектов могут ссылаться на один файл материала. Для особой стены продублируй материал в Project, переименуй копию и назначь её только этой стене.</div>
+<div class="u1-call"><b>Если <a href="#fix-part-11">перекрасились все стены</a></b>Несколько объектов могут ссылаться на один файл материала. Для особой стены продублируй материал в Project, переименуй копию и назначь её только этой стене.</div>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/srp-setting-render-pipeline-asset.html" target="_blank" rel="noopener">Как определить графический конвейер проекта</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Материал"><a href="#mesh">← Сетка</a><a href="#surface">Далее · Блики →</a></nav>
 </article>
@@ -627,7 +627,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Камень без растянутых швов</h3>
 <p class="u1-lead">Текстура — картинка, по которой материал берёт цвет или другие свойства в разных точках поверхности. Одной картинкой можно покрыть длинную стену.</p>
 <ol>
-<li>Скачай <code>Stone.png</code> из задания. Создай Assets/Art/Textures. Нажми ПКМ внутри → Import New Asset и выбери изображение. В Inspector текстуры проверь Wrap Mode → Repeat и нажми Apply, если менял настройку.</li>
+<li>Скачай <code>Stone.png</code> из задания. Создай Assets/Art/Textures. Нажми <a href="#keys-part-18">ПКМ</a> внутри → Import New Asset и выбери изображение. В Inspector текстуры проверь Wrap Mode → Repeat и нажми Apply, если менял настройку.</li>
 <li>Создай материал <code>WallStone</code>. Перетащи Stone на маленький квадрат рядом с Base Map или Albedo. Оставь белый оттенок, чтобы увидеть исходные цвета. Назначь материал стене.</li>
 <li>В материале измени Tiling с (1, 1) на (3, 2). Картинка повторится три раза по горизонтали и два по вертикали на обычной грани куба. Смещение узора задаёт Offset.</li>
 </ol>
@@ -644,7 +644,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <li>Подготовь материалы для ствола и веток, двери, ступеней, крыши и земли. Используй текстуры из задания там, где они улучшают результат. Сначала реши, какие изменения должны попасть во весь <a href="#branches-tree">префаб</a>.</li>
 <li>Отойди на расстояние. Проверь, видна ли дверь на фоне камня. Подойди ближе. Сравни размер рисунка стены и двери. Подстрой цвет, Metallic, Smoothness и Tiling.</li>
 </ol>
-<details class="u1-fold"><summary>Бонус. Почему мерцает дверь?</summary><p>У двух поверхностей, лежащих почти в одной плоскости, изображение может чередоваться при движении камеры. Это Z-fighting. Чуть выдвини дверь из стены по перпендикуляру к ней, например на 0.02 единицы. Не оставляй просвета.</p></details>
+<details class="u1-fold"><summary><span>Бонус. Почему <a href="#fix-part-13">мерцает дверь</a>?</span></summary><p>У двух поверхностей, лежащих почти в одной плоскости, изображение может чередоваться при движении камеры. Это Z-fighting. Чуть выдвини дверь из стены по перпендикуляру к ней, например на 0.02 единицы. Не оставляй просвета.</p></details>
 <div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>Знаю, где посмотреть сетку и где заменить материал.</span></label><label><input type="checkbox"><span>Есть примеры отражения, прозрачности и свечения на разных кронах.</span></label><label><input type="checkbox"><span>На стене и земле рисунок соответствует масштабу. Сделал снимок для задания.</span></label></div>
 <p>Сохрани сцену и <a href="#tower">загрузи скриншот</a>. Предложи соседу по изображению угадать место и эпоху.</p>
 <nav class="u1-pager" aria-label="Шаги урока, Проверка"><a href="#ch9">← Текстура</a></nav>
@@ -682,7 +682,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <dt>Действия</dt><dd>Каким способом герой решит задачу? «Подобрать ключ у пристани, перепрыгнуть пролом или пройти пригнувшись по тоннелю, открыть решётку».</dd>
 </dl>
 <section class="workshop" data-demo="brief" aria-label="Черновик идеи"><div class="u1-bar"><b>Черновик идеи</b></div></section>
-<p>Скопируй свой текст в шаблон. Назови идею одним предложением вслух. Если из него непонятно, что делает игрок, уточни действие.</p>
+<p>Скопируй свой текст и вставь его в шаблон (<a href="#keys-part-38">Ctrl + C и Ctrl + V</a>). Назови идею одним предложением вслух. Если из него непонятно, что делает игрок, уточни действие.</p>
 <nav class="u1-pager" aria-label="Шаги урока, Документ"><a href="#idea">← Замысел</a><a href="#paths">Далее · Маршрут →</a></nav>
 </article>
 <article id="paths" data-search-page data-s>
@@ -819,7 +819,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Проложи путь сквозь уровень</h3>
 <p class="u1-lead">Начни со старта и финиша. Пройди по схеме и добавляй по одной локации. У каждой развилки должно быть видно хотя бы одно продолжение.</p>
 <ol>
-<li>Размести экземпляры Floor и Corridor. Чтобы совместить углы, выбери W, удерживай V, наведи указатель на ближайшую вершину исходного объекта и перетащи её к вершине соседнего блока.</li>
+<li>Размести экземпляры Floor и Corridor. Чтобы совместить углы, выбери <a href="#keys-part-1">W</a>, удерживай <a href="#keys-part-11">V</a>, наведи указатель на ближайшую вершину исходного объекта и перетащи её к вершине соседнего блока.</li>
 <li>Для примера с маяком положи три секции пола между стартом и финишем. На верхней дороге оставь небольшой разрыв для прыжка. Нижнюю проведи через Room. Поставь цветной куб на место ключа, высокую башню на место цели.</li>
 <li>Выбери импортированную стену. Если у неё нет Collider и подходящего коллайдера на дочерних деталях, добавь Box Collider. Нажми Edit Collider и подгони рамку под стену. Is Trigger для твёрдой преграды оставь выключенным.</li>
 </ol>
@@ -835,10 +835,10 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <ol>
 <li>Импортируй контроллер из задания способом <a href="#assets">для пакетов</a>. В проекте курса используется Mini First Person Controller. Перетащи его префаб First Person Controller на старт, немного выше пола. Капсула персонажа не должна пересекать стены.</li>
 <li>Раскрой героя в Hierarchy. Если внутри активна игровая камера со слушателем, отключи старую Main Camera на сцене или её компоненты Camera и Audio Listener. Убедись, что остались одна игровая камера и один активный слушатель.</li>
-<li>Сохрани сцену, нажми Play и щёлкни внутри Game. Попробуй WASD, поворот мышью, бег с левым Shift и прыжок пробелом. Проверь приседание по клавише, назначенной в Crouch. Если управление отличается, смотри поля контроллера.</li>
-<li>Пройди обе ветки. Пробуй задеть край двери, остановиться на мосту, перепрыгнуть пролом. Для правок выйди из Play. Изменения положения на сцене во время теста обычно сбрасываются при выходе.</li>
+<li>Сохрани сцену, нажми Play и щёлкни внутри Game. Попробуй <a href="#keys-part-29">WASD</a>, поворот мышью, бег с <a href="#keys-part-30">левым Shift</a> и прыжок <a href="#keys-part-31">пробелом</a>. Проверь приседание по клавише, назначенной в Crouch. Если управление отличается, смотри поля контроллера.</li>
+<li>Пройди обе ветки. Пробуй задеть край двери, остановиться на мосту, перепрыгнуть пролом. Для правок выйди из Play. Изменения положения на сцене во время теста обычно <a href="#fix-part-4">сбрасываются при выходе</a>.</li>
 </ol>
-<details class="u1-fold"><summary>Нет управления или ошибка про UnityEngine.Input</summary><p>Старый контроллер читает классический ввод. Проверь <a href="#platformer">Active Input Handling и обновление контроллера для Unity 6</a>. Если персонаж бесконечно падает, проверь коллайдер пола и высоту появления.</p></details>
+<details class="u1-fold"><summary><span><a href="#fix-part-55">Нет управления</a> или <a href="#fix-part-78">ошибка про UnityEngine.Input</a></span></summary><p>Старый контроллер читает классический ввод. Проверь <a href="#platformer">Active Input Handling и обновление контроллера для Unity 6</a>. Если <a href="#fix-part-14">персонаж бесконечно падает</a>, проверь коллайдер пола и высоту появления.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Игрок"><a href="#greybox">← Сборка</a><a href="#ch12">Далее · Web →</a></nav>
 </article>
 <article id="ch12" data-search-page data-s>
@@ -847,12 +847,12 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <p class="u1-lead">Билд — версия игры для конкретной платформы. В курсе веб-сборка называется WebGL. В Unity 6 выбирай Web в Build Profiles.</p>
 <ol>
 <li>Сохрани сцену и проверь Console. Открой File → Build Profiles → Platforms → Scene List. Нажми Add Open Scenes или перетащи нужные сцены из Project. Проверь галочки. Для этого прототипа достаточно Prototype. Если включён Override Global Scene List, проверяй список профиля.</li>
-<li>В Platforms выбери Web или создай профиль через Add Build Profile → Web. Нет поддержки Web? В Unity Hub → Installs открой меню этой версии → Add modules, добавь Web Build Support и перезапусти редактор. На учебном компьютере с ограничениями обратись к преподавателю.</li>
+<li>В Platforms выбери Web или создай профиль через Add Build Profile → Web. <a href="#fix-part-56">Нет поддержки Web</a>? В Unity Hub → Installs открой меню этой версии → Add modules, добавь Web Build Support и перезапусти редактор. На учебном компьютере с ограничениями обратись к преподавателю.</li>
 <li>Нажми Switch Platform или Switch Profile, дождись импорта. Для задания открой Edit → Project Settings → Player → Web → Publishing Settings. Установи Compression Format → Disabled. При отключённом сжатии Decompression Fallback не требуется и может быть недоступен.</li>
-<li>Нажми Build And Run. Выбери отдельную пустую папку вне Assets, например TowerWeb. Дождись запуска локального сервера и открой игру в браузере. Проверь управление. Двойной щелчок по index.html может не сработать из-за ограничений браузера.</li>
+<li>Нажми Build And Run. Выбери отдельную пустую папку вне Assets, например TowerWeb. Дождись запуска локального сервера и открой игру в браузере. Проверь управление. <a href="#fix-part-19">Двойной щелчок по index.html может не сработать</a> из-за ограничений браузера.</li>
 </ol>
 <details class="u1-fold"><summary>Какой порядок нужен, если сцен несколько?</summary><p>Первая включённая сцена получает индекс 0 и открывается при запуске. Следующая получит 1. В <a href="#scene-link">проекте с меню</a> понадобятся Menu, Level_1, Level_2 именно в таком порядке. Для <a href="#web">первого уровня без меню</a> ставь игровой уровень первым.</p></details>
-<details class="u1-fold"><summary>Браузер сообщает об ошибке распаковки</summary><p>Сверь папку с последней сборкой, не смешивай файлы двух версий. Для сжатой сборки сервер должен сообщать браузеру формат сжатия. Когда сервер нельзя настроить, можно попробовать Decompression Fallback для сжатых файлов. Сначала проверь вариант курса без сжатия.</p></details>
+<details class="u1-fold"><summary><span>Браузер сообщает об <a href="#fix-part-57">ошибке распаковки</a></span></summary><p>Сверь папку с последней сборкой, не смешивай файлы двух версий. Для сжатой сборки сервер должен сообщать браузеру формат сжатия. Когда сервер нельзя настроить, можно попробовать Decompression Fallback для сжатых файлов. Сначала проверь вариант курса без сжатия.</p></details>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/build-profile-scene-list.html" target="_blank" rel="noopener">Список сцен в сборке</a></p>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/webgl-deploying.html" target="_blank" rel="noopener">Сжатие и запуск Web-игры</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Web"><a href="#ch11">← Игрок</a><a href="#playtest">Далее · В паре →</a></nav>
@@ -914,7 +914,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Подготовь участок 50 на 50</h3>
 <p class="u1-lead">Создай <a href="#hub">новый проект в Unity Hub</a> с именем Terrain. В нём будем работать до презентации в конце модуля. Сохрани сцену под отдельным именем, например Valley.</p>
 <ol>
-<li>В редакторе выбери GameObject → 3D Object → Terrain. Выбери площадку в Hierarchy, наведи мышь на Scene и нажми F. Если камера слишком далеко, приблизься колесом.</li>
+<li>В редакторе выбери GameObject → 3D Object → Terrain. Выбери площадку в Hierarchy, наведи мышь на Scene и нажми <a href="#keys-part-4">F</a>. Если камера слишком далеко, приблизься <a href="#keys-part-24">колесом</a>.</li>
 <li>Оставь Position (0, 0, 0). Для Terrain позиция отмечает угол участка. При ширине и длине 50 его центр в плане будет в X = 25, Z = 25. У обычного Plane центр находится в точке самого объекта.</li>
 <li>В Inspector в компоненте Terrain открой Terrain Settings (шестерёнка). Найди Mesh Resolution и задай параметры ниже. Укажи размеры до рисования рельефа.</li>
 </ol>
@@ -929,20 +929,20 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <dt>Terrain</dt><dd>Содержит инструменты для формы земли, покраски, деревьев и травы. Высоты хранятся в отдельном ассете Terrain Data.</dd>
 <dt>Terrain Collider</dt><dd>Даёт физическую поверхность, на которой может стоять игрок. Оставь включённым.</dd>
 </dl>
-<div class="u1-call"><b>Копия сцены может делить тот же рельеф</b>Если хочешь экспериментировать на отдельной копии, сохрани резервную копию проекта. Два объекта могут ссылаться на один Terrain Data. Простое Save As сцены не всегда изолирует изменения высот.</div>
+<div class="u1-call"><b><a href="#fix-part-59">Копия сцены может делить тот же рельеф</a></b>Если хочешь экспериментировать на отдельной копии, сохрани резервную копию проекта. Два объекта могут ссылаться на один Terrain Data. Простое Save As сцены не всегда изолирует изменения высот.</div>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/terrain-OtherSettings.html" target="_blank" rel="noopener">Размеры и настройки Terrain</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Terrain"><a href="#bubbles">← План</a><a href="#height">Далее · Кисти →</a></nav>
 </article>
 <article id="height" data-search-page data-s>
 
-<h3>Почему не получается выкопать яму</h3>
+<h3>Почему <a href="#fix-part-20">не получается выкопать яму</a></h3>
 <p class="u1-lead">На новом участке все точки уже на нижнем пределе. Прежде чем делать долину, дадим поверхности запас высоты.</p>
 <ol>
 <li>На новом Terrain выбери Paint Terrain (кисть) → Set Height. При Y = 0 задай Height 8. Для одного участка нажми Flatten Tile. В проекте с единственной плиткой подойдёт и показанная в курсе Flatten All.</li>
 </ol>
 <div class="u1-call"><b>До нажатия проверь участок</b>Flatten Tile выравнивает выбранную плитку, Flatten All затрагивает все плитки сцены. Эта операция стирает прежние перепады. К уже готовым горам её не применяй.</div>
 <ol start="2">
-<li>Выбери Raise or Lower Terrain. Мягкой широкой кистью сделай холм. Удерживая Shift при рисовании, вырежи рядом впадину. Сравни высоты под разными углами.</li>
+<li>Выбери Raise or Lower Terrain. Мягкой широкой кистью сделай холм. Удерживая <a href="#keys-part-12">Shift</a> при рисовании, вырежи рядом впадину. Сравни высоты под разными углами.</li>
 <li>Измени Brush Size, затем Opacity. Первый параметр задаёт размер отпечатка. Второй влияет на силу изменения за один проход. Слабой кистью проще сделать плавный склон.</li>
 </ol>
 <section class="workshop" data-demo="height" aria-label="Посмотри на землю в разрезе"><div class="u1-bar"><b>Посмотри на землю в разрезе</b></div></section>
@@ -956,7 +956,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <p class="u1-lead">От больших форм переходи к маленьким. Пока не трать время на деревья. Сначала выясни, можно ли пройти по задуманному пути.</p>
 <ol>
 <li>По своей диаграмме наметь хребет, холм и плато. Плато — широкая ровная площадка на высоте. Возьми Set Height и пройдись кистью только по вершине, чтобы было где остановиться.</li>
-<li>Выбери Set Height. С Shift щёлкни по точке склона, чтобы взять образец высоты в Height. На Mac в этой операции может использоваться Control. Округли значение и сделай следующий уступ ниже на высоту доступного прыжка или чуть меньше.</li>
+<li>Выбери Set Height. С <a href="#keys-part-33">Shift</a> щёлкни по точке склона, чтобы взять образец высоты в Height. На Mac в этой операции может использоваться Control. Округли значение и сделай следующий уступ ниже на высоту доступного прыжка или чуть меньше.</li>
 <li>Для плавного перехода от верхней отметки отними 0.5. В опыте курса мягкая кисть builtin_brush_3, размер 3 и Opacity 1. Если название отличается, подбери похожий мягкий отпечаток. Проведи несколько раз между уступами.</li>
 <li>Пройдись Smooth Height по резким стыкам. Не размывай саму площадку приземления. Если тропа слишком крута, удлини её вдоль склона.</li>
 </ol>
@@ -1066,14 +1066,14 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h4>Берег и вода</h4>
 <ol>
 <li>В задании открой Water. На слайдах используется AQUAS Lite. Если пакет доступен для твоего проекта и совместим с его графикой, <a href="#assets">импортируй его</a>. В AQUAS-Lite/Prefabs выбери префаб воды, перетащи в сцену. Подними поверхность чуть выше дна и ниже берега. Для этой версии материала сравни Main Color и Deep Water Color.</li>
-<li>Если пакет недоступен или вода розовая в URP, сделай учебную замену. Создай Plane с именем Lake, положи в низину и уменьши по X и Z. Удали или отключи Mesh Collider на этой плоскости. Создай <a href="#glass">полупрозрачный материал</a> цвета воды. Такой макет покажет берег без волн и плавания.</li>
+<li>Если пакет недоступен или <a href="#fix-part-62">вода розовая в URP</a>, сделай учебную замену. Создай Plane с именем Lake, положи в низину и уменьши по X и Z. Удали или отключи Mesh Collider на этой плоскости. Создай <a href="#glass">полупрозрачный материал</a> цвета воды. Такой макет покажет берег без волн и плавания.</li>
 </ol>
 <h4>Деревья и мелкие детали</h4>
 <ol>
 <li>Возьми модели деревьев из задания. Выбери Terrain → Paint Trees → Edit Trees → Add Tree. Укажи префаб и нажми Add. Начни с небольшой Tree Density. Меняй Tree Height и размер кисти. Проверь вид с тропы.</li>
 <li>Импортируй текстуру травы, в её настройках включи Read/Write и нажми Apply. Открой Paint Details → Edit Details → Add Grass Texture. Выбери картинку травы с прозрачным фоном. Для цветов добавь отдельный образец и нарисуй небольшие группы.</li>
 </ol>
-<div class="u1-call"><b>Где исчезла трава</b>Приблизься к месту мазка. В Terrain Settings проверь Detail Distance и Detail Density. Убедись, что выбран образец травы. Для Add Grass Texture нужна текстура, для Add Tree — префаб.</div>
+<div class="u1-call"><b>Где <a href="#fix-part-63">исчезла трава</a></b>Приблизься к месту мазка. В Terrain Settings проверь Detail Distance и Detail Density. Убедись, что выбран образец травы. Для Add Grass Texture нужна текстура, для Add Tree — префаб.</div>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/terrain-Trees.html" target="_blank" rel="noopener">Деревья на ландшафте</a></p>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/terrain-Grass.html" target="_blank" rel="noopener">Трава и детали</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Вода"><a href="#normal">← Рельеф</a><a href="#check-style">Далее · Проверка →</a></nav>
@@ -1139,7 +1139,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <li>Верни X на 30° и покрути Rotation Y. Следи, как меняется направление теней. Попробуй сдвинуть сам источник по X. Такое перемещение солнца на освещение не повлияет.</li>
 </ol>
 <section class="workshop" data-demo="light" aria-label="Сравни время суток и местные источники"><div class="u1-bar"><b>Сравни время суток и местные источники</b></div></section>
-<div class="u1-call"><b>Почему при 270° всё ещё светло</b>Поворот одного света не переключает небо и фоновое освещение автоматически во всех проектах. Загляни в Window → Rendering → Lighting → Environment. Сравни цвет неба, вклад окружающего света и настройки экспозиции. Если свет запекался, измени и пересчитай его перед итоговой проверкой.</div>
+<div class="u1-call"><b>Почему <a href="#fix-part-22">при 270° всё ещё светло</a></b>Поворот одного света не переключает небо и фоновое освещение автоматически во всех проектах. Загляни в Window → Rendering → Lighting → Environment. Сравни цвет неба, вклад окружающего света и настройки экспозиции. Если свет запекался, измени и пересчитай его перед итоговой проверкой.</div>
 <nav class="u1-pager" aria-label="Шаги урока, Солнце"><a href="#light-design">← Замысел</a><a href="#lantern">Далее · Фонарь →</a></nav>
 </article>
 <article id="lantern" data-search-page data-s>
@@ -1165,7 +1165,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Наведи прожектор на финиш</h3>
 <p class="u1-lead">Персонаж должен заметить важный объект с последнего поворота. Сначала найди этот ракурс в Game. Запомни, что закрывает обзор.</p>
 <ol>
-<li>Создай GameObject → Light → Spot Light. Расположи источник выше и чуть впереди двери или знака. Клавишей E поверни конус к цели. Если трудно прицелиться, временно поставь у двери яркий куб.</li>
+<li>Создай GameObject → Light → Spot Light. Расположи источник выше и чуть впереди двери или знака. Клавишей <a href="#keys-part-2">E</a> поверни конус к цели. Если трудно прицелиться, временно поставь у двери яркий куб.</li>
 <li>Увеличивай Range, пока конус не достанет до стены. Настрой Spot Angle или внешний угол Outer Spot Angle так, чтобы в пятно вошла дверь. Если доступен Inner Spot Angle, измени его и посмотри на мягкость края.</li>
 <li>Для загадочной атмосферы попробуй холодный оттенок на фоне тёплых фонарей. Снизь яркость второстепенных источников, если они перетягивают внимание. Убери пробный куб.</li>
 </ol>
@@ -1183,7 +1183,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <li>Открой Window → Rendering → Lighting. В Scene создай или назначь Lighting Settings, если нужно. Включи Baked Global Illumination. Запусти Generate Lighting и дождись завершения. Сохрани сцену и полученные данные.</li>
 <li>Проверь результат в Game. Сдвинул фонарь, повернул солнце или изменил рельеф? Для запечённых участков снова запусти расчёт.</li>
 </ol>
-<details class="u1-fold"><summary>Стена освещена, а персонаж очень тёмный</summary><p>Подвижный объект не получает свою карту света на стене. Для пробного варианта сохрани один небольшой источник Realtime. Для полноценной сцены изучи световые пробы для динамических объектов. Если тёмная сама стена, проверь Contribute GI и разметку Lightmap UV у модели.</p></details>
+<details class="u1-fold"><summary><span>Стена освещена, а <a href="#fix-part-69">персонаж очень тёмный</a></span></summary><p>Подвижный объект не получает свою карту света на стене. Для пробного варианта сохрани один небольшой источник Realtime. Для полноценной сцены изучи световые пробы для динамических объектов. Если тёмная сама стена, проверь Contribute GI и разметку Lightmap UV у модели.</p></details>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/Lightmapping.html" target="_blank" rel="noopener">Подготовка сцены к запеканию</a></p>
 <p class="manual">Справка · <a href="https://docs.unity3d.com/6000.5/Documentation/Manual/lighting-window.html" target="_blank" rel="noopener">Окно Lighting</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Запекание"><a href="#spot">← Цель</a><a href="#check-lights">Далее · Проверка →</a></nav>
@@ -1255,7 +1255,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <h3>Настрой FireSmoke</h3>
 <p class="u1-lead">Сначала измени время жизни, затем скорость и только потом плотность. Так можно понять, какая настройка отвечает за высоту дыма.</p>
 <ol>
-<li>В верхнем модуле поставь Duration 5 и выключи Looping. Перезапусти предпросмотр. Через пять секунд перестанут появляться новые частицы. Последние доживут свой срок. Верни Looping.</li>
+<li>В верхнем модуле поставь Duration 5 и выключи Looping. Перезапусти предпросмотр. Через пять секунд <a href="#fix-part-25">перестанут появляться новые частицы</a>. Последние доживут свой срок. Верни Looping.</li>
 <li>У четырёх полей ниже выбери справа Random Between Two Constants. Каждая новая частица получит своё значение между нижней и верхней границей. Введи значения со слайдов.</li>
 </ol>
 <div class="tbl" tabindex="0"><table>
@@ -1291,7 +1291,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <article id="smoke-color" data-search-page data-s>
 
 <h3>Спрячь края картинки</h3>
-<p class="u1-lead">Если видны летящие квадраты, сначала проверь текстуру с прозрачным фоном и режим смешивания. Увеличение числа частиц только добавит квадратов.</p>
+<p class="u1-lead">Если <a href="#fix-part-24">видны летящие квадраты</a>, сначала проверь текстуру с прозрачным фоном и режим смешивания. Увеличение числа частиц только добавит квадратов.</p>
 <ol>
 <li>Скачай WhiteSmoke из задания, импортируй в Art/Textures. Создай в Art/Materials материал <code>FireSmoke</code>. Имя как у объекта, но файл в Project и объект в Hierarchy выполняют разные задачи.</li>
 </ol>
@@ -1352,11 +1352,11 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <p class="u1-lead">Audio Source воспроизводит звук в точке сцены. Audio Listener принимает его с позиции игрока. Источников может быть много, а активный слушатель для нашей сцены нужен один.</p>
 <ol>
 <li>Импортируй запись <code>CampfireCrackles</code> из задания, например в Art/Sounds. Выбери CampFire → Add Component → Audio Source. Перетащи запись в верхнее поле звука. В документации Unity 6.5 оно называется Audio Generator, в других версиях можно встретить Audio Resource или AudioClip.</li>
-<li>Включи Play On Awake и Loop. Оставь умеренную громкость Volume. При Spatial Blend = 0 (2D) запусти Play, отойди от огня. Запомни, как меняется громкость.</li>
+<li>Включи Play On Awake и Loop. Оставь умеренную громкость Volume. При Spatial Blend = 0 (2D) запусти Play (<a href="#keys-part-27">Ctrl + P</a>), отойди от огня. Запомни, как меняется громкость.</li>
 <li>Останови игру, сдвинь Spatial Blend до 1 (3D). В 3D Sound Settings выставь Max Distance 6, а для опыта Min Distance 1. Пройдись снова. Для полного затихания у отметки 6 выбери Volume Rolloff → Linear Rolloff.</li>
 </ol>
 <section class="workshop" data-demo="sound" aria-label="Сравни режимы на одной дистанции"><div class="u1-bar"><b>Сравни режимы на одной дистанции</b></div></section>
-<div class="u1-call"><b>Почему треск может остаться слышен</b>При Logarithmic Rolloff звук быстро слабеет вблизи, затем медленнее. Max Distance не гарантирует тишины в этом режиме. Для проверки точной границы используй линейную кривую. Если вообще нет звука, проверь запись, Mute у источника, значок звука в Game и <a href="#ch11">слушателя на камере</a>.</div>
+<div class="u1-call"><b>Почему <a href="#fix-part-28">треск может остаться слышен</a></b>При Logarithmic Rolloff звук быстро слабеет вблизи, затем медленнее. Max Distance не гарантирует тишины в этом режиме. Для проверки точной границы используй линейную кривую. Если вообще нет звука, проверь запись, Mute у источника, значок звука в Game и <a href="#ch11">слушателя на камере</a>.</div>
 <div class="u1-ask"><strong>Что произойдёт, если добавить ещё один Audio Listener на костёр?</strong><div class="u1-answers"><button type="button" data-tip="За пространственное звучание отвечает настройка источника.">Звук станет объёмным</button><button type="button" data-right data-tip="Оставь один активный Audio Listener на игровой камере. Костру нужен Audio Source.">В сцене окажутся два слушателя</button></div><p role="status"></p></div>
 <p class="manual">Справка · <a href="https://docs.unity.com/en-us/engine/6000.5/manual/audio/reference/class-audio-source/source-reference" target="_blank" rel="noopener">Громкость и расстояние</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Звук"><a href="#flame">← Искры</a><a href="#ch19">Далее · Показ →</a></nav>
@@ -1464,7 +1464,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
     <h4>1. Подготовь проект Scripting</h4>
     <ol>
       <li>В Unity Hub нажми <strong>New project</strong>. Выбери установленный редактор Unity 6 и обычный шаблон 3D с URP. Ищи название <strong>3D URP</strong> или <strong>Universal 3D</strong>. Назови проект <code>Scripting</code> и нажми <strong>Create project</strong>. Если проект уже создан, открой его.</li>
-      <li>В окне <strong>Project</strong> открой <strong>Assets</strong>. Нажми правой кнопкой по свободному месту, выбери <strong>Create → Folder</strong> и назови папку <code>Code</code>. Открой её.</li>
+      <li>В окне <strong>Project</strong> открой <strong>Assets</strong>. Нажми <a href="#keys-part-18">правой кнопкой</a> по свободному месту, выбери <strong>Create → Folder</strong> и назови папку <code>Code</code>. Открой её.</li>
       <li>В верхнем меню выбери <strong>Assets → Create → Scripting → MonoBehaviour Script</strong>. Сразу введи <code>HelloWorld</code> и нажми <kbd>Enter</kbd>. Проверь, что файл лежит в <code>Assets/Code</code>.</li>
       <li>Дважды щёлкни по скрипту. Откроется редактор кода. Найди строку <code>public class HelloWorld : MonoBehaviour</code>. Проверь заглавные буквы H и W. Для C# имена <code>HelloWorld</code> и <code>Helloworld</code> разные.</li>
     </ol>
@@ -1481,11 +1481,11 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
     <div class="u1-gloss">
       <b>Нажми на часть команды</b>
       <div class="u1-parts" role="group" aria-label="Из чего состоит команда print">
-        <button data-why="Метод print просит Unity записать сообщение в Console. Так мы проверим, что код выполнился.">print</button><button data-why="Открывающая круглая скобка начинает список того, что мы передаём методу.">(</button><button data-why="В прямых двойных кавычках записана строка, то есть текст. Кавычки не появятся в Console.">&quot;Hello, World!&quot;</button><button data-why="Закрывающая скобка завершает список. Здесь мы передали одно значение — текст приветствия.">)</button><button data-why="Точка с запятой завершает эту команду. Если её пропустить, компилятор может сообщить об ошибке CS1002.">;</button>
+        <button data-why="Метод print просит Unity записать сообщение в Console. Так мы проверим, что код выполнился.">print</button><button data-why="Открывающая круглая скобка начинает список того, что мы передаём методу.">(</button><button data-why="В прямых двойных кавычках записана строка, то есть текст. Кавычки не появятся в Console.">&quot;Hello, World!&quot;</button><button data-why="Закрывающая скобка завершает список. Здесь мы передали одно значение — текст приветствия.">)</button><button data-hint="fix-part-31" data-match="CS1002" data-why="Точка с запятой завершает эту команду. Если её пропустить, компилятор может сообщить об ошибке CS1002.">;</button>
       </div>
       <p role="status">Для чего нужны кавычки? А точка с запятой?</p>
     </div>
-    <p>Добавь над командой комментарий <code>// Вывод в консоль</code>. Сохрани файл сочетанием <kbd>Ctrl</kbd> + <kbd>S</kbd> (на Mac — <kbd>⌘</kbd> + <kbd>S</kbd>). Вернись в Unity и подожди, пока редактор скомпилирует код — проверит его и переведёт в форму, которую сможет выполнить.</p>
+    <p>Добавь над командой комментарий <code>// Вывод в консоль</code>. Сохрани файл сочетанием <a href="#keys-part-7"><kbd>Ctrl</kbd> + <kbd>S</kbd></a> (на Mac — <a href="#keys-part-7"><kbd>⌘</kbd> + <kbd>S</kbd></a>). Вернись в Unity и подожди, пока редактор скомпилирует код — проверит его и переведёт в форму, которую сможет выполнить.</p>
     <details class="u1-file"><summary><span>HelloWorld.cs</span> <span>Решение целиком</span></summary>
       <div class="u1-file-body">
         <div class="u1-file-controls"><span>Весь файл из проекта курса</span><button type="button" class="u1-copy" aria-label="Скопировать HelloWorld.cs">Копировать</button></div>
@@ -1536,8 +1536,8 @@ public class HelloWorld : MonoBehaviour
       <div class="u1-answers"><button data-tip="Вычисление произойдёт без кавычек. Здесь внутри кавычек текст.">5</button><button data-right data-tip="Кавычки сохраняют текст как есть. Сравни с print(2 + 3) без кавычек — увидишь 5.">2 + 3</button><button data-tip="Кавычки отмечают границы строки в коде. В вывод они не попадут.">&quot;2 + 3&quot;</button></div>
       <p role="status"></p>
     </div>
-    <details class="u1-fold"><summary>В Console пусто или скрипт не прикрепляется</summary>
-      <p>Сначала открой первую красную ошибку двойным щелчком. Проверь прямые кавычки, обе скобки и <code>;</code> после вызова. Сравни имя класса с именем файла. Сохрани код и дождись окончания компиляции.</p>
+    <details class="u1-fold"><summary><span><a href="#fix-part-37">В Console пусто</a> или <a href="#fix-part-36">скрипт не прикрепляется</a></span></summary>
+      <p>Сначала открой <a href="#fix-part-30">первую красную ошибку</a> двойным щелчком. Проверь прямые кавычки, обе скобки и <code>;</code> после вызова. Сравни имя класса с именем файла. Сохрани код и дождись окончания компиляции.</p>
       <p>Проверь, что камера активна, компонент включён и команда находится внутри <code>Start()</code>. Удали текст из строки поиска Console. Если всё ещё пусто, останови игру и запусти её снова.</p>
     </details>
     <div class="u1-call"><b>Перед самостоятельной работой</b>Закончи задание «Введение в программирование». Для задания «GitHub и написание скриптов» сохрани проверенный <code>HelloWorld.cs</code>. Если нужен репозиторий уже сейчас, открой <a href="#u1-git">инструкцию по GitHub</a> и вернись сюда.</div>
@@ -1598,7 +1598,7 @@ public class Crickets : MonoBehaviour
       <li>В Console нажми <strong>Clear</strong>, включи <strong>Collapse</strong> и на секунду запусти Play. Останови игру. У строки <code>crickets</code> должен вырасти счётчик.</li>
     </ol>
     <details class="u1-fold"><summary>Вижу одну строку. Почему?</summary>
-      <p><strong>Collapse</strong> объединяет одинаковые сообщения. Отключи его и посмотри на отдельные записи. Если запись действительно одна, проверь, не попал ли вызов в <code>Start()</code>.</p>
+      <p><strong>Collapse</strong> объединяет <a href="#fix-part-38">одинаковые сообщения</a>. Отключи его и посмотри на отдельные записи. Если запись действительно одна, проверь, не попал ли вызов в <code>Start()</code>.</p>
       <p>В этом опыте одно сообщение соответствует одному вызову <code>Update()</code>. На разных компьютерах за секунду может пройти разное число кадров. Постоянная печать замедляет игру, поэтому после проверки отключи компонент Crickets.</p>
     </details>
     <div class="u1-call"><b>Проверь себя</b>Каким будет результат, если перенести команду обратно в Start? Выскажи догадку, попробуй и верни вариант из задания. Для сравнения можно <a href="#u1-base">вернуться к модели кадров</a>.</div>
@@ -1727,7 +1727,7 @@ public class CreatePrimitives : MonoBehaviour
       </div>
     </details>
     <h4>3. Сверь с моделью</h4>
-    <p>Сохрани изменения. Убедись, что на Builder только один компонент Create Primitives. Включи Play и посчитай новые объекты Cube в Hierarchy. Выбери один из них, наведи курсор на окно Scene и нажми <kbd>F</kbd>, чтобы сфокусироваться на кубе. Отдали вид колёсиком и посмотри на фигуру спереди.</p>
+    <p>Сохрани изменения. Убедись, что на Builder только один компонент Create Primitives. Включи Play и посчитай новые объекты Cube в Hierarchy. Выбери один из них, наведи курсор на окно Scene и нажми <a href="#keys-part-4"><kbd>F</kbd></a>, чтобы сфокусироваться на кубе. Отдали вид <a href="#keys-part-24">колёсиком</a> и посмотри на фигуру спереди.</p>
     <div class="u1-call"><b>Если кубов становится всё больше</b>Сразу останови Play. Проверь, что команды стоят в <code>Start()</code>. В <code>Update()</code> шесть новых объектов создавались бы каждый кадр.</div>
     <div class="u1-ask"><strong>Какой центр поднимет верхний куб ещё на одну единицу?</strong>
       <div class="u1-answers">
@@ -1762,7 +1762,7 @@ public class CreatePrimitives : MonoBehaviour
     </ol>
     <h4>2. Отправь файлы</h4>
     <ol>
-      <li>В Unity щёлкни правой кнопкой по папке Code в Project и выбери <b>Show in Explorer</b> на Windows или <b>Reveal in Finder</b> на Mac. Открой папку с файлами <code>.cs</code>.</li>
+      <li>В Unity щёлкни <a href="#keys-part-18">правой кнопкой</a> по папке Code в Project и выбери <b>Show in Explorer</b> на Windows или <b>Reveal in Finder</b> на Mac. Открой папку с файлами <code>.cs</code>.</li>
       <li>В GitHub выбери <b>Add file → Upload files</b>. В пустом репозитории подойдёт ссылка <b>uploading an existing file</b>.</li>
       <li>Перетащи три проверенных файла и бонусный, если сделал. Пропусти файлы с окончанием <code>.meta</code>. Проверь, что в коде нет личных данных.</li>
       <li>Опиши изменения, например «Добавил первые скрипты Unity». Нажми <b>Commit changes</b>. Коммит — сохранённая версия изменений с описанием.</li>
@@ -1928,11 +1928,11 @@ public class NPC : MonoBehaviour
         transform.position = newPosition;
     }
 }</code></pre><small role="status"></small></div></details>
-<div class="u1-call"><b>Почему в Inspector другое число</b>У нового компонента в коде стоит <code>1.2f</code>. В готовой сцене Lesson 2 уже сохранено 5. При изменении исходного файла Unity сохраняет настройки существующего компонента. Для сравнения выставляй скорость вручную до Play.</div>
+<div class="u1-call"><b>Почему <a href="#fix-part-40">в Inspector другое число</a></b>У нового компонента в коде стоит <code>1.2f</code>. В готовой сцене Lesson 2 уже сохранено 5. При изменении исходного файла Unity сохраняет настройки существующего компонента. Для сравнения выставляй скорость вручную до Play.</div>
 <h4>Найди ошибку</h4>
-<details class="u1-fold"><summary>CS0103 у newPosition</summary><p>Если переменную объявить в <code>Start</code>, метод <code>Update</code> её не увидит. Все три команды движения должны находиться в одних фигурных скобках <code>Update</code>.</p></details>
-<details class="u1-fold"><summary>CS1002 или CS0664</summary><p>Первый код подсказывает, что потеряна точка с запятой. Проверь также конец предыдущей строки. Во втором случае попробуй заменить <code>1.2</code> на <code>1.2f</code>. Без буквы дробное число считается <code>double</code>.</p></details>
-<details class="u1-fold"><summary>Куб движется, но быстро исчезает</summary><p>Выбери NPC в Hierarchy, наведи мышь на Scene и нажми F. Если Z растёт, проверь, куда смотрит камера. Она не следует за кубом автоматически.</p></details>
+<details class="u1-fold"><summary><span><a href="#fix-part-33">CS0103</a> у newPosition</span></summary><p>Если переменную объявить в <code>Start</code>, метод <code>Update</code> её не увидит. Все три команды движения должны находиться в одних фигурных скобках <code>Update</code>.</p></details>
+<details class="u1-fold"><summary><span><a href="#fix-part-31">CS1002</a> или <a href="#fix-part-74">CS0664</a></span></summary><p>Первый код подсказывает, что потеряна точка с запятой. Проверь также конец предыдущей строки. Во втором случае попробуй заменить <code>1.2</code> на <code>1.2f</code>. Без буквы дробное число считается <code>double</code>.</p></details>
+<details class="u1-fold"><summary>Куб движется, но быстро исчезает</summary><p>Выбери NPC в Hierarchy, наведи мышь на Scene и нажми <a href="#keys-part-4">F</a>. Если Z растёт, проверь, куда смотрит камера. Она не следует за кубом автоматически.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, NPC.cs"><a href="#move">← Движение</a><a href="#verify-npc">Далее · Проверка →</a></nav>
 </article>
 <article id="verify-npc" data-search-page data-s>
@@ -1990,11 +1990,11 @@ public class NPC : MonoBehaviour
 <ol>
 <li>Скачай стартовый проект из задания, распакуй его в отдельную папку. Оставь исходную копию на случай обновления проекта. В Unity Hub → Projects → Add → Add project from disk выбери папку, где лежат Assets, Packages и ProjectSettings.</li>
 <li>Открой рабочую копию в Unity 6. Дождись импорта и проверки скриптов. Если редактор предлагает обновить устаревшие вызовы API в скриптах проекта, используй обновление на копии. Открой сцену с мостом и найди Arrows.</li>
-<li>У игрока проверь Collider, Rigidbody, First Person Movement и Jump. В режиме Play щёлкни по Game, пройди вперёд и попробуй бег с левым Shift. Запомни значение Run Speed. Останови игру.</li>
+<li>У игрока проверь Collider, Rigidbody, First Person Movement и Jump. В режиме Play щёлкни по Game, пройди вперёд и попробуй бег с <a href="#keys-part-30">левым Shift</a>. Запомни значение Run Speed. Останови игру.</li>
 </ol>
-<div class="u1-call"><b>Если управление не реагирует</b>Контроллер использует <code>UnityEngine.Input</code>. В Edit → Project Settings → Player → Other Settings → Configuration найди Active Input Handling. Для проекта с двумя системами ввода выбери Both и перезапусти редактор, если он попросит. Для проверки кликни в Game.</div>
-<details class="u1-fold"><summary>Почему появляется CS0246 у FirstPersonMovement?</summary><p>Это класс из Mini First Person Controller в учебном проекте. В пустом проекте его нет. Найди в Project файлы FirstPersonMovement.cs и Jump.cs, проверь ошибки в них и убедись, что открыл нужную папку. Опция создания нового скрипта с таким же именем не добавит управление.</p></details>
-<details class="u1-fold"><summary>Предупреждение CS0618 у Rigidbody.velocity</summary><p>Старый контроллер в FirstPersonMovement.cs обращается к <code>rigidbody.velocity</code>. Unity 6 предупреждает, что это имя устарело. Дай редактору обновить скрипт на копии проекта. Если предупреждение осталось, в этой строке замени оба обращения к <code>rigidbody.velocity</code> на <code>rigidbody.linearVelocity</code>. Сохрани и снова проверь ходьбу и бег.</p></details>
+<div class="u1-call"><b>Если <a href="#fix-part-78">управление не реагирует</a></b>Контроллер использует <code>UnityEngine.Input</code>. В Edit → Project Settings → Player → Other Settings → Configuration найди Active Input Handling. Для проекта с двумя системами ввода выбери Both и перезапусти редактор, если он попросит. Для проверки кликни в Game.</div>
+<details class="u1-fold"><summary><span>Почему появляется <a href="#fix-part-35">CS0246</a> у FirstPersonMovement?</span></summary><p>Это класс из Mini First Person Controller в учебном проекте. В пустом проекте его нет. Найди в Project файлы FirstPersonMovement.cs и Jump.cs, проверь ошибки в них и убедись, что открыл нужную папку. Опция создания нового скрипта с таким же именем не добавит управление.</p></details>
+<details class="u1-fold"><summary><span>Предупреждение <a href="#fix-part-77">CS0618</a> у Rigidbody.velocity</span></summary><p>Старый контроллер в FirstPersonMovement.cs обращается к <code>rigidbody.velocity</code>. Unity 6 предупреждает, что это имя устарело. Дай редактору обновить скрипт на копии проекта. Если предупреждение осталось, в этой строке замени оба обращения к <code>rigidbody.velocity</code> на <code>rigidbody.linearVelocity</code>. Сохрани и снова проверь ходьбу и бег.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Проект"><a href="#classes">← Класс</a><a href="#ch23">Далее · Триггер →</a></nav>
 </article>
 <article id="ch23" data-search-page data-s>
@@ -2057,7 +2057,7 @@ public class SpeedTrigger : MonoBehaviour
 <p class="u1-lead">В контроллере из примера скорость бега по умолчанию равна 9. Посчитай, сколько получится при множителе 2,5.</p>
 <p>Переключи ходьбу и бег. Войди на стрелки и выйди с них. Сравни скорость движения и поле runSpeed.</p><div class="experiment" data-model="3"></div>
 <div class="u1-ask"><strong>Что будет, если при выходе вычесть 2,5 вместо деления?</strong><div class="u1-answers"><button type="button" data-tip="Умножение отменяется делением, а вычитание отменяет сложение.">Снова 9</button><button type="button" data-right data-tip="После входа 9 × 2,5 = 22,5. Если вычесть 2,5, останется 20.">Получится 20</button></div><p role="status"></p></div>
-<details class="u1-fold"><summary>Появилась NullReferenceException</summary><p>В зону мог попасть другой объект или дочерний коллайдер без FirstPersonMovement. Останови игру и сравни объект с коллайдером и объект со скриптом. В <a href="#enemy-check">уроке об условиях</a> научимся пропускать посторонних.</p></details>
+<details class="u1-fold"><summary><span>Появилась <a href="#fix-part-1">NullReferenceException</a></span></summary><p>В зону мог попасть другой объект или дочерний коллайдер без FirstPersonMovement. Останови игру и сравни объект с коллайдером и объект со скриптом. В <a href="#enemy-check">уроке об условиях</a> научимся пропускать посторонних.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Опыт"><a href="#speed">← Скрипт</a><a href="#verify-speed">Далее · Проверка →</a></nav>
 </article>
 <article id="verify-speed" data-search-page data-s>
@@ -2187,7 +2187,7 @@ public class Trampoline : MonoBehaviour
     }
 }</code></pre><small role="status"></small></div></details>
 <ol>
-<li>Сначала прыгни с пола. Зайди на батут и снова нажми клавишу прыжка. Ещё раз прыгни за пределами батута. Сравни высоту.</li>
+<li>Сначала прыгни с пола. Зайди на батут и снова нажми <a href="#keys-part-31">клавишу прыжка</a>. Ещё раз прыгни за пределами батута. Сравни высоту.</li>
 </ol>
 <div class="u1-call"><b>Если персонаж стоит на месте</b>Батут меняет силу следующего прыжка. Сам прыжок запускает игрок. Если в поле видно 10, проверь опору и компонент Ground Check в контроллере.</div>
 <div class="u1-ask"><strong>В Inspector у героя было 4. Какое значение установит исходный скрипт после выхода?</strong><div class="u1-answers"><button type="button" data-tip="Для этого понадобилось бы заранее запомнить прежнее число.">4</button><button type="button" data-right data-tip="В методе выхода прямо записана двойка. В своём варианте можно сохранять исходное значение.">2</button></div><p role="status"></p></div>
@@ -2217,7 +2217,7 @@ public class Teleport : MonoBehaviour
 <li>Назначь Teleport.cs входной зоне. Из Hierarchy перетащи ExitPoint в поле Teleport Point. Оставь выход за границами других телепортов.</li>
 <li>Запусти игру. После переноса проверь, что можешь уйти с площадки. Останови игру, перемести ExitPoint и повтори тест.</li>
 </ol>
-<details class="u1-fold"><summary>Почему игрок скачет между двумя местами?</summary><p>Если выход первого портала внутри входа второго, новый вход немедленно возвращает героя обратно. Разнеси выходы и зоны. Для обратного пути поставь рядом отдельный вход.</p></details>
+<details class="u1-fold"><summary><span>Почему <a href="#fix-part-87">игрок скачет между двумя местами</a>?</span></summary><p>Если выход первого портала внутри входа второго, новый вход немедленно возвращает героя обратно. Разнеси выходы и зоны. Для обратного пути поставь рядом отдельный вход.</p></details>
 <div class="u1-ask"><strong>Чем отличается teleportPoint от teleportPoint.position?</strong><div class="u1-answers"><button type="button" data-tip="В поле хранится компонент, у него много свойств.">Это одна и та же тройка чисел</button><button type="button" data-right data-tip="Через точку получаем у Transform значение Vector3.">Ссылка и координаты</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Телепорт"><a href="#jump">← Батут</a><a href="#review">Далее · В паре →</a></nav>
 </article>
@@ -2388,15 +2388,15 @@ public class Enemy : MonoBehaviour
 <ol>
 <li>Unity передаёт методу <code>OnTriggerEnter</code> коллайдер вошедшего объекта. Строка <code>Player player = other.GetComponent&lt;Player&gt;();</code> сохраняет ссылку на компонент. Первое Player — тип, маленькое player — имя переменной.</li>
 <li>Враг берёт число 2 из своего поля <code>playerDamage</code> и передаёт его методу игрока. Внутри TakeDamage это число называется <code>damage</code>.</li>
-<li>Поле <code>health</code> у игрока становится равным 8. Открой Console. Найди «Здоровье игрока: 8». Выйди из зоны и войди ещё раз.</li>
+<li>Поле <code>health</code> у игрока становится равным 8. Открой Console (<a href="#keys-part-37">Ctrl + Shift + C</a>). Найди «Здоровье игрока: 8». Выйди из зоны и войди ещё раз.</li>
 </ol>
 <div class="u1-ask"><strong>Если остаться внутри одного триггера на 30 кадров, сколько раз при одном входе вызовется TakeDamage?</strong><div class="u1-answers"><button type="button" data-tip="Действие стоит внутри OnTriggerEnter. Как часто начинается одно пересечение?">30</button><button type="button" data-right data-tip="Для следующего входа нужно сначала разойтись.">Один раз</button></div><p role="status"></p></div>
-<details class="u1-fold"><summary>Ошибка возникает при касании другого объекта</summary><p>В этой версии предполагается, что у вошедшего объекта есть Player. Разведи посторонние коллайдеры и проверь <a href="#null">как отследить пустую ссылку</a>. Защиту добавим в <a href="#enemy-check">условиях</a>.</p></details>
+<details class="u1-fold"><summary><span><a href="#fix-part-1">Ошибка возникает</a> при касании другого объекта</span></summary><p>В этой версии предполагается, что у вошедшего объекта есть Player. Разведи посторонние коллайдеры и проверь <a href="#null">как отследить пустую ссылку</a>. Защиту добавим в <a href="#enemy-check">условиях</a>.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Контакт"><a href="#enemy">← Погоня</a><a href="#verify-method">Далее · Проверка →</a></nav>
 </article>
 <article id="verify-method" data-search-page data-s>
 <h3>Один метод для двух противников</h3>
-<p class="u1-lead">Продублируй противника. Оставь у первого урон 2, у второго выставь 3. Разведи их по разным участкам площадки.</p>
+<p class="u1-lead">Продублируй противника (<a href="#keys-part-5">Ctrl + D</a>). Оставь у первого урон 2, у второго выставь 3. Разведи их по разным участкам площадки.</p>
 <ol>
 <li>Дай каждому коснуться героя по одному разу. Сначала предскажи две строки Console, потом проверь себя.</li>
 <li>Поменяй только значение Player Damage в Inspector. В файле Player.cs ничего исправлять не нужно.</li>
@@ -2409,7 +2409,7 @@ public class Enemy : MonoBehaviour
 <section class="sec u1" id="ch26" aria-labelledby="lesson-6">
 <div class="u1-hero"><div class="u1-title">
 <div class="u1-eyebrow"><span>Программирование на C#</span><i></i> Unity 6</div>
-<h2 id="lesson-6">Практическая работа по функциям и методам</h2><p>Добавим в платформер монеты и волшебные шары. По пути найдём причину ошибки NullReferenceException и проверим игру в паре.</p>
+<h2 id="lesson-6">Практическая работа по функциям и методам</h2><p>Добавим в платформер монеты и волшебные шары. По пути найдём причину ошибки <a href="#fix-part-1">NullReferenceException</a> и проверим игру в паре.</p>
 </div><div class="u1-illustration" aria-hidden="true"><svg viewBox="0 0 300 215" fill="none" aria-hidden="true">
  <path d="M-20 182 192 68l129 68M-3 145 205 252M40 123 245 231M90 101 285 209M140 77 335 187M-3 217 235 93M54 236 290 114M128 233 308 139" stroke="#546e92" opacity=".4"/>
  <path fill="#141e2d" d="m44 164 104-53 109 52-107 49z"/>
@@ -2535,10 +2535,10 @@ public class Player : MonoBehaviour
     }
 }</code></pre><small role="status"></small></div></details>
 <ol>
-<li>В Fireball Prefab перетащи префаб из Project, в Attack Point — дочернюю точку из Hierarchy. Открой Game и щёлкни левой кнопкой. В Hierarchy появится Fireball(Clone).</li>
+<li>В Fireball Prefab перетащи префаб из Project, в Attack Point — дочернюю точку из Hierarchy. Открой Game и щёлкни <a href="#keys-part-40">левой кнопкой</a>. В Hierarchy появится Fireball(Clone).</li>
 </ol>
 <dl>
-<dt>Input.GetMouseButtonDown(0)</dt><dd>Проверяет начало нажатия левой кнопки в этом кадре. Удержание не создаёт поток копий. Если Unity жалуется на Input, вернись к <a href="#platformer">настройке ввода</a>.</dd>
+<dt>Input.GetMouseButtonDown(0)</dt><dd>Проверяет начало нажатия <a href="#keys-part-40">левой кнопки</a> в этом кадре. Удержание не создаёт поток копий. Если <a href="#fix-part-78">Unity жалуется на Input</a>, вернись к <a href="#platformer">настройке ввода</a>.</dd>
 <dt>Instantiate</dt><dd>Создаёт копию. Три аргумента отвечают на вопросы «что?», «где?» и «с каким поворотом?». Поворот берётся у AttackPoint, поэтому важна его синяя ось.</dd>
 </dl>
 <p class="manual">Справка Unity · <a target="_blank" rel="noopener" href="https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Input.GetMouseButtonDown.html">Input.GetMouseButtonDown</a></p>
@@ -2591,10 +2591,10 @@ public class Missile : MonoBehaviour
 </article>
 <article id="null" data-search-page data-s>
 <h3>Где потерялась ссылка</h3>
-<p class="u1-lead">NullReferenceException означает, что код попытался обратиться к полю или методу через пустую ссылку. Сначала определи, на какой строке это произошло.</p>
+<p class="u1-lead"><a href="#fix-part-1">NullReferenceException</a> означает, что код попытался обратиться к полю или методу через пустую ссылку. Сначала определи, на какой строке это произошло.</p>
 <ol>
-<li>В Console выбери первую красную запись. Дважды щёлкни по строке со своим файлом и номером. Посмотри, какое имя стоит перед точкой.</li>
-<li>Если это <code>attackPoint.position</code>, останови игру и проверь поле Attack Point на игроке. Если <code>enemy.gameObject</code>, выясни, во что попал шар. На стене нет Enemy, поэтому GetComponent вернул <code>null</code>.</li>
+<li>В Console выбери <a href="#fix-part-30">первую красную запись</a>. Дважды щёлкни по строке со своим файлом и номером. Посмотри, какое имя стоит перед точкой.</li>
+<li>Если это <code>attackPoint.position</code>, останови игру и проверь поле Attack Point на игроке. Если <code>enemy.gameObject</code>, выясни, во что попал шар. <a href="#fix-part-96">На стене нет Enemy</a>, поэтому GetComponent вернул <code>null</code>.</li>
 <li>В копии своего решения замени только тело <code>OnTriggerEnter</code> в Missile фрагментом ниже. Проверь попадание в противника и в пол.</li>
 </ol>
 <pre tabindex="0"><code>Enemy enemy = other.GetComponent&lt;Enemy&gt;();
@@ -2735,7 +2735,7 @@ public class Player : MonoBehaviour
 <li>В Inspector перетащи Damage Audio в Audio Source игрока, звуковой файл из Project в Damage Sound. Проверь ссылки на шар и Attack Point. Запусти сцену с десятью жизнями.</li>
 </ol>
 <div class="u1-ask"><strong>При пяти контактах по 2 когда сработает перезапуск?</strong><div class="u1-answers"><button type="button" data-tip="Остаётся 2, условие health &gt; 0 ещё истинно.">После четвёртого</button><button type="button" data-right data-tip="После вычитания получаем 0, выбирается else.">После пятого</button></div><p role="status"></p></div>
-<details class="u1-fold"><summary>Урона не видно в Console</summary><p>В этой версии перед строкой <code>print</code> стоит <code>//</code>. Это комментарий. Для отладки временно выведи health после вычитания и до условия. Если сцена не загружается, проверь её галочку в Scene List.</p></details>
+<details class="u1-fold"><summary>Урона не видно в Console</summary><p>В этой версии перед строкой <code>print</code> стоит <code>//</code>. Это комментарий. Для отладки временно выведи health после вычитания и до условия. Если <a href="#fix-part-111">сцена не загружается</a>, проверь её галочку в Scene List.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Звук"><a href="#branches">← Условия</a><a href="#lift">Далее · Платформа →</a></nav>
 </article>
 <article id="lift" data-search-page data-s>
@@ -2844,7 +2844,7 @@ public class Timer : MonoBehaviour
 <li>При <code>seconds &lt;= 0</code> проверяем минуты. Если они есть, уменьшаем их число на один и пополняем секунды. Если минут нет, перезагружаем сцену.</li>
 <li>Проверь два старта. Для 0 минут и 5 секунд ожидай перезапуск. Для 1 минуты и 0 секунд сначала посмотри, какое число появится в Seconds.</li>
 </ol>
-<div class="u1-call"><b>Почему минута в примере короче</b>В архиве к секундам прибавляется 59. За каждую полную минуту теряется секунда. Для точного интервала замени <code>seconds += 59;</code> на <code>seconds += 60;</code>. При значении −0,02 станет 59,98. Так сохраняется часть кадра за границей минуты.</div>
+<div class="u1-call"><b>Почему <a href="#fix-part-98">минута в примере короче</a></b>В архиве к секундам прибавляется 59. За каждую полную минуту теряется секунда. Для точного интервала замени <code>seconds += 59;</code> на <code>seconds += 60;</code>. При значении −0,02 станет 59,98. Так сохраняется часть кадра за границей минуты.</div>
 <div class="u1-ask"><strong>Почему проверка seconds == 0 ненадёжна?</strong><div class="u1-answers"><button type="button" data-right data-tip="Было 0,01, вычли 0,016 и получили отрицательное число. Условие &lt;= 0 это заметит.">Шаг может перескочить через ноль</button><button type="button" data-tip="Один раз вызывается Start. Длительность каждого кадра может отличаться.">Update вызывается однажды</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Время"><a href="#lift">← Платформа</a><a href="#enemy-check">Далее · Защита →</a></nav>
 </article>
@@ -2932,7 +2932,7 @@ public class Missile : MonoBehaviour
 <h3>Испытай граничные случаи</h3>
 <p class="u1-lead">Граница — место, где решение меняется. Для здоровья это ноль, для лифта — край пути, для времени — конец минуты.</p>
 <div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>При остатке 1 слышен звук. При 0 и при отрицательном остатке сцена перезапускается.</span></label><label><input type="checkbox"><span>Платформа ждёт без игрока, разворачивается у обеих точек и замирает после выхода.</span></label><label><input type="checkbox"><span>Таймер проходит через минуту и перезапускает уровень в конце.</span></label><label><input type="checkbox"><span>Противник пропускает объекты без Player.</span></label></div>
-<p>Поставь таймер на время, достаточное для теста следующего урока. Сохрани значения вне режима Play. Запиши одну проверку в виде «если …, то …, иначе …».</p>
+<p>Поставь таймер на время, достаточное для теста следующего урока. Выйди из Play, задай значения и сохрани сцену (<a href="#keys-part-6">Ctrl + S</a>). Запиши одну проверку в виде «если …, то …, иначе …».</p>
 <nav class="u1-pager" aria-label="Шаги урока, Проверка"><a href="#enemy-check">← Защита</a></nav>
 </article>
 </section>
@@ -2976,7 +2976,7 @@ public class Missile : MonoBehaviour
 <p class="u1-lead">Якоря задают точки привязки к прямоугольнику родителя. У нижнего левого угла координаты (0, 0), у верхнего правого (1, 1). Pivot — опорная точка самого элемента.</p>
 <ol>
 <li>Внутри HealthBar создай UI → Image с именем Heart. Поставь Anchors Min (0, 0) и Max (1, 1). Обнули отступы. Видишь, как картинка растянулась?</li>
-<li>Сделай оба якоря (0,5, 0,5). Вместо отступов появятся размеры и позиция. Теперь открой Anchor Presets и с Shift нажми middle-left, чтобы переместить и Pivot. Задай Pos X и Y по 0, размер 100 × 100.</li>
+<li>Сделай оба якоря (0,5, 0,5). Вместо отступов появятся размеры и позиция. Теперь открой Anchor Presets и с <a href="#keys-part-42">Shift</a> нажми middle-left, чтобы переместить и Pivot. Задай Pos X и Y по 0, размер 100 × 100.</li>
 <li>Перетащи картинку сердца в Source Image. Если файл не принимается, выдели его в Project, укажи Texture Type → Sprite (2D and UI), нажми Apply.</li>
 <li>В том же HealthBar создай UI → Slider, назови Bar. Выбери средний якорь, размеры 400 × 50. Убери видимый бегунок Handle Slide Area, отключи Interactable. Для Background выбери тёмно-красный, для Fill — светло-красный.</li>
 <li>У Background, Fill Area и Fill проверь отступы. Убери лишние поля по краям. Поставь Min Value 0, Max Value 10, Whole Numbers и Value 10. Уменьши Value до 5. Ожидай половину полосы.</li>
@@ -3102,7 +3102,7 @@ public class PlayerUI : MonoBehaviour
 <dt>coins.ToString()</dt><dd>Превращает число 3 в текст «3», который можно присвоить свойству <code>text</code>. Сам счёт остаётся числом.</dd>
 <dt>maxValue и value</dt><dd>Первое задаёт полную шкалу, второе — текущий уровень. При 6 из 10 заполнено 60 %. При 6 из 12 была бы ровно половина.</dd>
 </dl>
-<div class="u1-ask"><strong>Вместо цифры монет видна ошибка CS0029 о преобразовании int в string. Что изменить?</strong><div class="u1-answers"><button type="button" data-tip="Счёт должен уметь увеличиваться как число.">Сделать coins текстом</button><button type="button" data-right data-tip="Текст нужен только в момент отображения на экране.">При выводе вызвать ToString()</button></div><p role="status"></p></div>
+<div class="u1-ask"><strong>Вместо цифры монет видна ошибка <a href="#fix-part-32">CS0029</a> о преобразовании int в string. Что изменить?</strong><div class="u1-answers"><button type="button" data-tip="Счёт должен уметь увеличиваться как число.">Сделать coins текстом</button><button type="button" data-right data-tip="Текст нужен только в момент отображения на экране.">При выводе вызвать ToString()</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Данные"><a href="#tmp">← Текст</a><a href="#hudtime">Далее · Таймер →</a></nav>
 </article>
 <article id="hudtime" data-search-page data-s>
@@ -3155,7 +3155,7 @@ public class Timer : MonoBehaviour
 <details class="u1-fold"><summary>Как получить 1:09 без потери секунды?</summary><p>Для точной минуты <a href="#countdown">исправь переход</a>. Вместо последних двух строк вывода можно считать общее время и разделить его обратно. <code>CeilToInt</code> округляет вверх, чтобы начатая секунда ещё отображалась. Оператор <code>%</code> даёт остаток, а <code>D2</code> дополняет его слева нулём.</p></details>
 <pre tabindex="0"><code>int total = Mathf.Max(0, Mathf.CeilToInt(minutes * 60 + seconds));
 timerText.text = (total / 60) + ":" + (total % 60).ToString("D2");</code></pre>
-<div class="u1-call"><b>Если интерфейс съехал</b>Проверь Game при 1920 × 1080 и 1280 × 720. Затем попробуй более узкое окно. Если сетка переносит третью ячейку, у Canvas Scaler с Match Width Or Height сдвинь Match к Width или уменьши ширину ячеек.</div>
+<div class="u1-call"><b>Если <a href="#fix-part-100">интерфейс съехал</a></b>Проверь Game при 1920 × 1080 и 1280 × 720. Затем попробуй более узкое окно. Если сетка переносит третью ячейку, у Canvas Scaler с Match Width Or Height сдвинь Match к Width или уменьши ширину ячеек.</div>
 <p class="manual">Справка Unity · <a target="_blank" rel="noopener" href="https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Mathf.RoundToInt.html">Mathf.RoundToInt</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Таймер"><a href="#hud">← Данные</a><a href="#verify-hud">Далее · Проверка →</a></nav>
 </article>
@@ -3164,7 +3164,7 @@ timerText.text = (total / 60) + ":" + (total % 60).ToString("D2");</code></pre>
 <p class="u1-lead">Предложи напарнику назвать количество монет, оставшееся время и здоровье сразу после контакта с противником.</p>
 <div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>Иконки и числа не перекрываются при двух размерах окна Game.</span></label><label><input type="checkbox"><span>Подбор монеты сразу увеличивает число, а потеря здоровья уменьшает полосу.</span></label><label><input type="checkbox"><span>Таймер обновляется до перезапуска уровня.</span></label><label><input type="checkbox"><span>Все три ссылки PlayerUI и поле Timer Text заполнены.</span></label></div>
 <h4>Дополнительно. Почему аптечек может не хватить</h4>
-<p>В задании на повторение условий разберись с Medicine.cs. Для отдельной проверки добавь его на объект с Player и задай Medicine 1. Сначала потеряй две жизни, потом дважды нажми правую кнопку мыши.</p>
+<p>В задании на повторение условий разберись с Medicine.cs. Для отдельной проверки добавь его на объект с Player и задай Medicine 1. Сначала потеряй две жизни, потом дважды нажми <a href="#keys-part-41">правую кнопку мыши</a>.</p>
 <details class="u1-file"><summary><span>Medicine.cs</span><span>Дополнительное задание</span></summary>
 <div class="u1-file-body"><div class="u1-file-controls"><span>Пример из проекта</span><button type="button" class="u1-copy">Копировать</button></div>
 <pre class="cs" tabindex="0" data-course-file="Medicine.cs" data-source="6"><code>using System.Collections;
@@ -3411,14 +3411,14 @@ public class PlayerUI : MonoBehaviour
 <nav class="u1-pager" aria-label="Шаги урока, Связи"><a href="#parts">← Модули</a><a href="#compiler">Далее · Ошибки →</a></nav>
 </article>
 <article id="compiler" data-search-page data-s>
-<h3>Что значит CS0246</h3>
+<h3>Что значит <a href="#fix-part-2">CS0246</a></h3>
 <p class="u1-lead">Когда все обращения обновлены, убери компонент Player со сцены и из используемых префабов. Перемести старый Player.cs в резервную папку за пределами Assets. Оставь сам объект героя и его тег Player.</p>
 <pre tabindex="0"><code>Player player = other.GetComponent&lt;Player&gt;();</code></pre>
-<p>Если такая строка осталась в Coin.cs, компилятор не найдёт тип Player и сообщит CS0246. В этой задаче причина известна. Вместо прежнего класса надо выбрать владельца нужного метода.</p>
+<p>Если такая строка осталась в Coin.cs, компилятор не найдёт тип Player и сообщит <a href="#fix-part-2">CS0246</a>. В этой задаче причина известна. Вместо прежнего класса надо выбрать владельца нужного метода.</p>
 <div class="u1-ask"><strong>В Coin.cs осталась команда player.CollectCoins(). Где теперь этот метод?</strong><div class="u1-answers"><button type="button" data-tip="Здесь меняется здоровье. Проверь, кто владеет полем coins.">Health</button><button type="button" data-right data-tip="Замени тип слева и в GetComponent. Если переименовал переменную в coins, исправь и вызов.">CoinsCounter</button><button type="button" data-tip="Этот компонент читает результат, а прибавляет монету другой.">PlayerUI</button></div><p role="status"></p></div>
 <ol>
-<li>Открой первую ошибку в Console. Исправь имя типа в объявлении и в <code>GetComponent&lt;...&gt;()</code>. Сохрани, дождись повторной проверки.</li>
-<li>CS1061 означает, что у выбранного типа нет указанного члена. Проверь написание <code>currenthealth</code> и к какому компоненту обращаешься.</li>
+<li>Открой <a href="#fix-part-30">первую ошибку в Console</a>. Исправь имя типа в объявлении и в <code>GetComponent&lt;...&gt;()</code>. Сохрани, дождись повторной проверки.</li>
+<li><a href="#fix-part-75">CS1061</a> означает, что у выбранного типа нет указанного члена. Проверь написание <code>currenthealth</code> и к какому компоненту обращаешься.</li>
 <li>Если код собирается, но в Inspector видно Missing (Mono Script), найди старый компонент на объекте или в префабе. Удали только отсутствующую запись, перепроверь три новых компонента.</li>
 </ol>
 <div class="u1-call"><b>Эксперимент</b>Выключи только FireballAttack. Проверь монету и получение урона. Затем включи обратно. Если даже без него появляются шары, проверь, остался ли на игроке старый Player.</div>
@@ -3429,7 +3429,7 @@ public class PlayerUI : MonoBehaviour
 <p class="u1-lead">Собранная игра должна вести себя так же, как сцена в редакторе. Сначала пройди короткий маршрут в Play, затем повтори его в Web.</p>
 <ol>
 <li>Проверь <a href="#trap">версию SceneChange для сборки</a>. Поиск по собственным игровым скриптам не должен находить <code>using UnityEditor.SceneManagement;</code>.</li>
-<li>Открой <a href="#ch12">инструкцию по сборке для браузера</a>. На этом этапе первой включённой сценой должна быть игровая. Если вместо неё открывается пустая сцена, проверь порядок.</li>
+<li>Открой <a href="#ch12">инструкцию по сборке для браузера</a>. На этом этапе первой включённой сценой должна быть игровая. Если вместо неё <a href="#fix-part-113">открывается пустая сцена</a>, проверь порядок.</li>
 <li>Повтори записанный в начале урока тест. Щёлкни внутри окна игры, чтобы оно получило управление. Сравни здоровье, две монеты и шар. Проверь таймер и лифт.</li>
 </ol>
 <details class="u1-fold"><summary>Почему в браузере пропали ссылки?</summary><p>Проверь, что изменения сделаны вне Play и сцена сохранена. Посмотри, какая копия сцены включена в сборку. Убедись, что открыл новую сборку, а не сохранённую раньше.</p></details>
@@ -3471,7 +3471,7 @@ public class PlayerUI : MonoBehaviour
 <h3>Собери зимний уровень</h3>
 <p class="u1-lead">На первом уровне правила игры уже работают. Теперь проверим, можно ли использовать часть компонентов в другой сцене.</p>
 <ol>
-<li>Сохрани Level_1. Создай <a href="#ch6">префабы</a> игрока и интерфейса. В учебном проекте открой Level_2. Если собираешь площадку самостоятельно, сохрани новую сцену с этим именем, добавь землю с коллайдером и несколько ориентиров.</li>
+<li>Сохрани Level_1 (<a href="#keys-part-6">Ctrl + S</a>). Создай <a href="#ch6">префабы</a> игрока и интерфейса. В учебном проекте открой Level_2. Если собираешь площадку самостоятельно, сохрани новую сцену с этим именем, добавь землю с коллайдером и несколько ориентиров.</li>
 <li>Поставь игрока рядом с Bonfire_1. Перенеси Canvas. Если вместе с игроком перенеслась камера, оставь только нужную камеру игрока и один Audio Listener. Восстанови связи PlayerUI со шкалой и счётчиком, а Health — со звуком.</li>
 <li>На втором уровне убери FireballAttack и жезл. Чтобы изменения остались только здесь, используй отдельный вариант префаба или Prefab → Unpack для этой копии. Не применяй удаление ко всем экземплярам.</li>
 <li>На месте таймера подготовь текст TemperatureText. Убери ненужный Timer на этой сцене, иначе он перезапустит уровень. Оставь Health и нужные интерфейсу компоненты.</li>
@@ -3529,7 +3529,7 @@ public class Temperature : MonoBehaviour
 <nav class="u1-pager" aria-label="Шаги урока, Холод"><a href="#winter">← Сцена</a><a href="#heat">Далее · Костры →</a></nav>
 </article>
 <article id="heat" data-search-page data-s>
-<h3>Почему все костры погасли сразу</h3>
+<h3>Почему <a href="#fix-part-108">все костры погасли сразу</a></h3>
 <p class="u1-lead">Добавь к префабу костра зону обогрева и Bonfire.cs. Убедись, что персонаж может зайти в зону, не упираясь в твёрдую часть модели.</p>
 <details class="u1-file"><summary><span>Bonfire.cs</span><span>Решение целиком</span></summary>
 <div class="u1-file-body"><div class="u1-file-controls"><span>Пример из проекта</span><button type="button" class="u1-copy">Копировать</button></div>
@@ -3653,7 +3653,7 @@ public class ExitButton : MonoBehaviour
 <li>Добавь скрипты на соответствующие кнопки. В Button → On Click () нажми плюс, перетащи туда объект кнопки и выбери StartButton → StartGame() или ExitButton → ExitGame().</li>
 <li>Запусти Menu. Вызов <code>LoadScene(1)</code> открывает вторую включённую сцену, потому что счёт начинается с нуля. Если открывается зима, проверь порядок.</li>
 </ol>
-<div class="u1-call"><b>Кнопка выхода</b>В редакторе <code>Application.Quit()</code> игнорируется, поэтому смотри сообщение Debug.Log в Console. В Web кнопка не закроет вкладку браузера. Для Web её можно скрыть и оставить только «Играть».</div>
+<div class="u1-call"><b>Кнопка выхода</b>В редакторе <code>Application.Quit()</code> игнорируется, поэтому смотри сообщение Debug.Log в Console. В Web <a href="#fix-part-115">кнопка не закроет вкладку браузера</a>. Для Web её можно скрыть и оставить только «Играть».</div>
 <p class="manual">Справка Unity · <a target="_blank" rel="noopener" href="https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Application.Quit.html">Application.Quit</a></p>
 <nav class="u1-pager" aria-label="Шаги урока, Переход"><a href="#thermo">← Экран</a><a href="#finish">Далее · Финал →</a></nav>
 </article>
@@ -3889,7 +3889,7 @@ public class ExitButton : MonoBehaviour
 </li>
 <li id="keys-part-38" data-s data-search="копирование вставка copy paste">
 <h4><a class="entry-link" href="#keys-part-38"><kbd>Ctrl</kbd> + <kbd>C</kbd> и <kbd>Ctrl</kbd> + <kbd>V</kbd></a></h4>
-<p>Скопируй и вставь выделенный код. На Mac используй ⌘ + C и ⌘ + V. При замене целого файла проверь, что в нём остался один класс с нужным именем.</p>
+<p>Ctrl + C копирует выделенный текст или код, Ctrl + V вставляет его в новое место. На Mac используй ⌘ + C и ⌘ + V. При замене целого файла проверь, что в нём остался один класс с нужным именем.</p>
 <a class="lesson-jump" href="#split">Что взять на другой уровень <span aria-hidden="true">→</span></a>
 </li>
 <li id="keys-part-39" data-s data-search="поиск класс">
@@ -5907,10 +5907,10 @@ public class ExitButton : MonoBehaviour
 
 })();
 </script>
-<script src="intro-csharp.js?v=fcd27d08ea"></script>
+<script src="intro-csharp.js?v=0ae17e3543"></script>
 <script src="csharp-lessons.js?v=9a629687e0"></script>
 <script src="workshop.js?v=4deaae6deb"></script>
-<script src="glossary.js?v=3bb652c8da"></script>
-<script src="navigation.js?v=f6b6bafb7a"></script>
+<script src="glossary.js?v=7d17ef7dae"></script>
+<script src="navigation.js?v=a06e1f7263"></script>
 </body>
 </html>
