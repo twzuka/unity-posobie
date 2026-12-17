@@ -1,0 +1,49 @@
+/* Keep each term in the typography of the sentence or highlighted C# sample. */
+.u1 a.glossary-term {
+  color:inherit;
+  text-decoration:underline dotted;
+  text-decoration-color:#8c9fb59c;
+  text-decoration-thickness:1px;
+  text-underline-offset:.21em;
+  border-radius:3px;
+}
+.u1 article pre a.glossary-term {text-decoration-color:transparent;user-select:text}
+.u1 a.glossary-term:is(:hover,:focus-visible,.term-active) {
+  color:var(--mint);
+  text-decoration-color:currentColor;
+  background:var(--soft);
+}
+.u1 a.glossary-term:focus-visible {outline-color:var(--mint)}
+.u1 article .term-related {font-size:14px;color:var(--subtle);margin:20px 0 0}
+.u1 article .term-related a.glossary-term {color:var(--mint)}
+.ref-list .term-return {
+  color:var(--fg);
+  font:600 14px/1.35 var(--f-body);
+  background:var(--panel-2);
+  margin-top:12px;
+  padding:10px 13px;
+  border:1px solid #566172;
+  border-radius:8px;
+}
+.ref-list .term-return:hover {color:var(--tone);border-color:var(--tone)}
+.term-popup {
+  position:fixed;z-index:45;
+  width:min(340px,calc(100% - 20px));
+  overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+  border:1px solid #505c6e;border-radius:13px;
+  padding:15px 17px 16px;
+  color:#e2e9f3;background:#252b36;
+  box-shadow:0 12px 32px #05081170,0 2px 6px #080e1d55;
+  font:400 15px/1.48 var(--f-body);
+}
+.term-popup strong {
+  display:block;
+  color:var(--tone);
+  font:650 16px/1.35 var(--f-body);
+}
+.term-popup p {margin:7px 0 0}
+.term-popup code {color:#c1ddff;white-space:normal;font-size:.91em}
+@media print {
+  .term-popup,.term-return {display:none}
+  .u1 a.glossary-term {text-decoration:none}
+}

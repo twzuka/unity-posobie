@@ -172,6 +172,7 @@
       guide.querySelector('b').textContent = 'Строка ' + (index + 1) + ' · Шаг ' + (position + 1) + ' из ' + steps.length;
       guide.querySelector('code').textContent = lines[index];
       guide.querySelector('p').textContent = hint;
+      guide.dispatchEvent(new Event('linechange', {bubbles:true}));
       back.disabled = position === 0;
       forward.textContent = position === steps.length - 1 ? 'Сначала' : 'Дальше';
     }

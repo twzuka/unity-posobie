@@ -31,6 +31,7 @@
   const units=chapters.slice(0,3).flat();
   const side=new Map(), listings=new Map(), menus=[];
   const filters=new Map();
+  let termOrigin=null;
   const store = {
     get(k,def) { try{return JSON.parse(localStorage.getItem('unity-book:'+k))??def;}catch{return def;} },
     set(k,value) { try{localStorage.setItem('unity-book:'+k,JSON.stringify(value));}catch{} }
@@ -379,6 +380,18 @@
     const tab=routes.indexOf(id);
     const target=resolve(id);
     const page=target?.closest('main > section.sec')||null;
+    // A definition's own example may be in a different lesson.
+    const origin=termOrigin;
+    const returning=origin && current?.id==='words' && origin.hash===location.hash;
+    origin?.button?.remove();
+    termOrigin=null;
+    if(origin && target===origin.card && current?.contains(origin.link)){
+      const back=node('button','term-return','← Вернуться к тексту');
+      back.type='button';
+      back.onclick=()=>history.back();
+      target.append(back);
+      termOrigin={...origin,button:back};
+    }
     const bookmarks=id==='saved';
     const atHome=!bookmarks&&!page;
     const g=page?groupOf(page):tab===-1?shelf:tab;
@@ -411,7 +424,11 @@
     }
     updateProgress();
     reveal();
-    if(tab>=0&&window.scrollY>$('#shelves').offsetTop-72){
+    if(returning && origin.link.getClientRects().length){
+      origin.link.focus({preventScroll:true});
+      const offset=origin.link.getBoundingClientRect().top-origin.top;
+      window.scrollBy({top:offset,behavior:'instant'});
+    } else if(tab>=0&&window.scrollY>$('#shelves').offsetTop-72){
       $('#shelves').scrollIntoView({block:'start'});
     } else if(page&&target!==page) {
       target.tabIndex=-1;
@@ -468,6 +485,9 @@
     const a=e.target.closest('a[href^="#"]');
     if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(a.hash==='#main'){e.preventDefault();main.focus();return;}
+    if(a.matches('.glossary-term')){
+      termOrigin={link:a,top:a.getBoundingClientRect().top,hash:location.hash,card:byId(a.hash.slice(1))};
+    }
     if(dialog.open)dialog.close();
     if(a.hash===location.hash){e.preventDefault();route();}
   });
