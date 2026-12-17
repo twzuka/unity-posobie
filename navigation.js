@@ -92,7 +92,11 @@
     const words=node('span');
     words.append(node('strong','',titles.get(p)));
     const tags=$$('.u1-road a',p).map(a=>a.lastChild.textContent);
-    const brief=tags.length?tags.slice(0,4).join(' · '):$('.sec-head p',p)?.textContent;
+    const brief=tags.length ? tags.slice(0,4).join(' · ') : {
+      keys:'Редактор и Game · Кисти Terrain · Интерфейс и код',
+      fix:'Настройки сцены · Свет и звук · Ошибки Console',
+      words:'Объекты и материалы · Ландшафт · Классы и методы C#'
+    }[p.id];
     words.append(node('small','',brief));
     row.append(marker,words);
     row.insertAdjacentHTML('beforeend',icon('right'));
@@ -192,22 +196,118 @@
     updateProgress();
   }
   star.addEventListener('click',()=>{ if(current)toggleStar(current.id); });
+
+  // A pasted Console line can include a path, position and English message.
+  function searchTerm(value) {
+    const text=normal(value);
+    const code=text.match(/\bcs\d{4}\b/);
+    if(code)return code[0];
+    const exception=text.match(/\b(\w+exception)\s*:/);
+    if(exception)return exception[1];
+    return text;
+  }
+  function matchText(text){
+    return text.replace(/\bcontrol\b/g,'ctrl').replace(/\b(?:cmd|command)\b/g,'⌘')
+      .replace(/[’‘]/g,"'").replace(/\s*\+\s*/g,'+').replace(/\(\)/g,'')
+      .replace(/^(ctrl|alt|shift|⌘) ([a-z])$/,'$1+$2');
+  }
+  function referenceTools(p,items){
+    const blocks=$$('.ref-block',p);
+    const panel=node('div','ref-tools');
+    const box=node('div','filter');
+    box.innerHTML=icon('search');
+    const input=node('input','filter-input');
+    input.type='search';
+    input.placeholder={keys:'Клавиша или действие',fix:'Симптом или код',words:'Найти термин'}[p.id];
+    input.setAttribute('aria-label',input.placeholder);
+    const count=node('span');
+    count.setAttribute('role','status');
+    box.append(input,count);
+    const select=node('select');
+    select.setAttribute('aria-label','Тема');
+    const tabs=node('div','ref-tabs');
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','Модуль');
+    const empty=node('div','ref-empty');
+    const reset=node('button','','Сбросить фильтры');
+    empty.append(node('p','','Совпадений нет. Попробуй одно слово или выбери все темы.'),reset);
+    panel.append(box,select,tabs);
+    $('.sec-head',p).after(panel,empty);
+    let module=-1;
+    function filter(scroll=false) {
+      const term=searchTerm(input.value);
+      const words=matchText(term).split(/\s+/);
+      const visible=new Set();
+      let found=0;
+      for(const item of items){
+        const {el,block,hay}=item;
+        const inTopic=!select.value || block===blocks[Number(select.value)];
+        const inModule=module<0 || Number(block.dataset.group)===module;
+        const hit=term.length===1 && p.id==='keys' && /[a-z]/.test(term)
+          ? $$('.entry-link kbd',el).some(k=>normal(k.textContent)===term)
+          : words.every(word=>hay.includes(word));
+        el.hidden=!(inModule && inTopic && hit);
+        if(!el.hidden){visible.add(block);found++;}
+      }
+      for(const block of blocks)block.hidden=!visible.has(block);
+      count.textContent=found+' из '+items.length;
+      empty.hidden=found>0;
+      if(scroll){
+        // The toolbar sticks to the screen. Its preceding heading stays in the page flow.
+        const headingBottom=panel.previousElementSibling.getBoundingClientRect().bottom;
+        const headerBottom=$('.top').getBoundingClientRect().bottom;
+        if(headingBottom<headerBottom)window.scrollBy({top:headingBottom-headerBottom,behavior:'instant'});
+      }
+    }
+    function choose(n,scroll=true){
+      module=n;
+      Array.from(tabs.children).forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i-1===n)));
+      select.replaceChildren(new Option('Все темы',''));
+      blocks.forEach((block,i)=>{
+        if(n<0 || Number(block.dataset.group)===n)select.add(new Option($('h3',block).lastChild.textContent,String(i)));
+      });
+      filter(scroll);
+    }
+    ['Все','Основы Юнити','Дизайн уровней','C#'].forEach((text,i)=>{
+      const tab=node('button','',text);
+      tab.dataset.group=i===0?3:i-1;
+      tab.onclick=()=>choose(i-1);
+      tabs.append(tab);
+    });
+    input.oninput=select.onchange=()=>filter(true);
+    reset.onclick=()=>{input.value='';choose(-1);input.focus({preventScroll:true});};
+    filters.set(p,target=>{
+      if(target!==p && target.closest('[hidden]')){
+        input.value='';
+        choose(-1,false);
+      }
+    });
+    choose(-1,false);
+  }
   // Label the reading stops before indexing them. Each search result gets a direct link.
   const index=[];
   pages.forEach((p,i)=>{
     const title=titles.get(p);
     const group=groupOf(p);
     const isLesson=group<3;
-    const topics=$$(isLesson?'article':'.grid > .card, .trouble > .tr, dl.words > div, dl.keys > div',p);
+    const topics=$$(isLesson?'article':'.ref-list > li',p);
+    const references=[];
     const entry=(target,heading,body,priority=2)=> {
       index.push({id:target.id,heading,body,title,group,priority,
-        key:normal(heading), hay:normal(body)});
+        key:matchText(normal(heading)), hay:matchText(normal(body))});
     };
     entry(p,title,$('.sec-head p,.u1-title p',p)?.textContent||'',0);
     topics.forEach((item,j)=>{
       if(!item.id)item.id=p.id+'-part-'+(j+1);
-      const h=$('h3,dt,.q',item)?.textContent.trim();
+      const h=$(isLesson?'h3':'h4',item)?.textContent.trim();
       if(!h)return;
+      if(!isLesson){
+        const block=item.closest('.ref-block');
+        const body=[item.textContent,item.dataset.search,$('h3',block).lastChild.textContent].join(' ');
+        references.push({el:item,block,hay:matchText(normal(body))});
+        entry(item,h,body);
+        return;
+      }
       const copy=item.cloneNode(true);
       $$('.u1-file, .u1-pager, .experiment, .workshop',copy).forEach(x=>x.remove());
       entry(item,h,copy.textContent.replace(/\s+/g,' '));
@@ -217,30 +317,7 @@
         entry(f,pre.dataset.courseFile+' · '+h,pre.textContent.replace(/\s+/g,' '),1);
       });
     });
-    if (group===3) {
-      const search=node('input','filter-input');
-      search.type='search';
-      search.placeholder={keys:'Команда или клавиша',fix:'Что случилось? Например, CS0246',words:'Найти термин или его значение'}[p.id];
-      search.setAttribute('aria-label',search.placeholder);
-      const info=node('span');
-      info.setAttribute('role','status');
-      const wrap=node('div','filter');
-      wrap.innerHTML=icon('search');
-      wrap.append(search,info);
-      $('.sec-head',p).after(wrap);
-      function filter() {
-        const q=normal(search.value);
-        let found=0;
-        topics.forEach(t=>{
-          t.hidden=!normal(t.textContent).includes(q);
-          if(!t.hidden) found++;
-        });
-        info.textContent=found?found+' из '+topics.length:'Нет совпадений';
-      }
-      search.oninput=filter;
-      filters.set(p,()=>{search.value='';filter();});
-      filter();
-    }
+    if(!isLesson)referenceTools(p,references);
     const end=node('nav','chapter-pagination');
     end.setAttribute('aria-label','Переход между темами');
     const next=pages[i+1],prev=pages[i-1];
@@ -324,7 +401,7 @@
     });
     menus.forEach((m,k)=>m.open=g===k&&!bookmarks);
     if(page) {
-      if(filters.has(page)) filters.get(page)();
+      if(filters.has(page))filters.get(page)(target);
       page.dispatchEvent(new CustomEvent('topicshow',{detail:target}));
       if(target.matches('details')) target.open=true;
       if(units.includes(page)){
@@ -339,15 +416,15 @@
     } else if(page&&target!==page) {
       target.tabIndex=-1;
       target.focus({preventScroll:true});
-      target.scrollIntoView({block:'start'});
+      target.scrollIntoView({block:'start',behavior:g===3?'instant':'auto'});
     } else {
       main.focus({preventScroll:true});
-      window.scrollTo(0,0);
+      window.scrollTo({top:0,left:0,behavior:'instant'});
     }
   }
   function normal(s) { return s.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim(); }
   function search(){
-    const term=normal(query.value);
+    const term=matchText(searchTerm(query.value));
     const items=term?index.map(item=>{
       const rank=item.key===term?0:item.key.startsWith(term)?1:item.key.includes(term)?2:item.hay.includes(term)?3:
         term.split(' ').every(t=>(item.key+' '+item.hay).includes(t))?4:5;
