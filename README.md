@@ -40,7 +40,15 @@
 
 ## Как пользоваться пособием
 
-Каждое занятие состоит из шести шагов. Внутри есть задания, примеры, вопросы с пояснениями и список для самопроверки. Можно открыть нужный шаг по прямой ссылке и [проверить настройки префаба](https://twzuka.github.io/unity-posobie/#branches-tree), [сравнить освещение](https://twzuka.github.io/unity-posobie/#sun) или [собрать Web-версию](https://twzuka.github.io/unity-posobie/#ch12). В [справочнике](https://twzuka.github.io/unity-posobie/#reference) собраны горячие клавиши, подсказки по ошибкам и словарь.
+Каждое занятие состоит из шести шагов. Внутри есть задания, примеры, вопросы с пояснениями и список для самопроверки. Можно открыть нужный шаг по прямой ссылке и [проверить настройки префаба](https://twzuka.github.io/unity-posobie/#branches-tree), [сравнить освещение](https://twzuka.github.io/unity-posobie/#sun) или [собрать Web-версию](https://twzuka.github.io/unity-posobie/#ch12).
+
+## [Справочник](https://twzuka.github.io/unity-posobie/#reference)
+
+В каждом разделе можно выбрать модуль и тему. Заголовок карточки открывает прямую ссылку на неё, а ссылка внизу ведёт к примеру в уроке.
+
+- [Горячие клавиши](https://twzuka.github.io/unity-posobie/#keys) — 44 подсказки для редактора, игры и работы с кодом. Сравни, как Shift работает [при изменении рельефа](https://twzuka.github.io/unity-posobie/#keys-part-12) и при выборе якорей интерфейса.
+- [Если что-то не работает](https://twzuka.github.io/unity-posobie/#fix) — 116 разборов. Введи симптом или вставь строку из Console с кодом ошибки, например [CS1002](https://twzuka.github.io/unity-posobie/#fix-part-31).
+- [Словарь терминов](https://twzuka.github.io/unity-posobie/#words) — 248 статей по трём модулям. Ищи по-русски или по названию из Unity, например [префаб или Prefab](https://twzuka.github.io/unity-posobie/#words-part-15).
 
 ## Локальный запуск
 
