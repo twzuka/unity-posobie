@@ -1,0 +1,54 @@
+/* The two scene-building modules share the lesson layout and step controls with C#. */
+section.sec.studio {--mint:#96c6ff}
+section.sec.studio[data-module="1"] {--mint:#c4aeff}
+.studio[data-module="1"] .u1-hero {
+  background:radial-gradient(ellipse at 85% 30%,#3a3258,transparent 56%),linear-gradient(110deg,#272838,#1f222f);
+  border-color:#4c4463
+}
+.studio .u1-road a[aria-current] span {color:#182238}
+.studio .u1-road span {flex-shrink:0}
+.studio .u1-illustration svg {width:104%;right:0}
+.studio figure {max-width:620px;margin:20px auto 26px}
+.studio .ue-tree li {margin:0}
+.studio .tbl {margin:14px 0 24px;border:1px solid var(--divider);border-radius:11px;overflow:auto}
+.studio table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.studio :is(th,td) {min-width:9em;text-align:left;padding:10px 14px;border-bottom:1px solid var(--divider);vertical-align:top}
+.studio th {font-weight:600}
+.studio th[scope=col] {background:#2b303b;color:var(--mint)}
+.studio td {color:#d1ddec}
+.studio tr:last-child>* {border-bottom:none}
+.studio article .manual {font-size:14px;color:var(--subtle)}
+.workshop {background:var(--dark);border:1px solid var(--divider);border-radius:13px;overflow:hidden;margin:20px 0 26px}
+.workshop .diagram {padding:16px 16px 0}
+.workshop .diagram svg {width:100%;max-width:580px;margin:auto;display:block;border-radius:8px}
+.workshop .settings {display:flex;flex-wrap:wrap;gap:10px;padding:16px;align-items:center}
+.workshop .settings button[aria-pressed=true] {background:var(--mint);border-color:var(--mint);color:#101928}
+.workshop .slider {display:grid;grid-template-columns:1fr auto;flex:1 1 180px;gap:4px 8px;font-size:14px}
+.workshop .slider span {color:var(--mint);font:600 16px/1.5 var(--f-mono)}
+.workshop input[type=range] {grid-column:1/-1;accent-color:var(--mint);width:100%;min-height:30px;margin:0;cursor:pointer}
+.workshop .explanation {border-top:1px solid var(--divider);background:var(--surface);color:#d1ddec;font-size:15px;padding:14px 18px}
+.workshop[data-demo=brief] .diagram {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:12px;font-size:14px}
+.workshop textarea {
+  display:block;width:100%;margin-top:5px;resize:vertical;font:400 16px/1.45 var(--f-body);
+  border:1px solid #475064;border-radius:8px;color:white;padding:10px;background:#232a36;
+  scroll-margin-top:calc(var(--header-height) + var(--tab-height) + 12px)
+}
+.workshop textarea::placeholder {color:#a8b6c8}
+.workshop textarea:focus-visible,.studio .tbl:focus-visible {outline:2px solid var(--mint);outline-offset:2px}
+.workshop .manual-copy {grid-column:1/-1}
+.workshop .swatches {display:flex;gap:6px;max-width:580px;margin:14px auto 0;flex-wrap:wrap}
+.workshop .swatches span {border-top:16px solid;flex:1 1 63px;font:500 13px/2 var(--f-mono);text-align:center}
+@media (max-width:640px) {
+  .workshop .diagram {padding:10px 6px 0}
+  .workshop[data-demo=brief] .diagram,.workshop[data-demo=windows] .diagram {padding:14px 12px 0}
+  .workshop .settings {padding:12px 10px;gap:8px}
+  .workshop .settings button {padding-inline:10px;flex:auto}
+  .workshop .explanation {padding:12px}
+  .studio :is(th,td) {min-width:7.6em;font-size:14px;padding:9px 8px}
+  .studio .u1-road a {gap:3px}
+}
+@media (max-width:395px) {
+  .studio .u1-road a span {display:none}
+  .studio .u1-eyebrow {font-size:12px}
+}
+@media print {.workshop .settings {display:none}}

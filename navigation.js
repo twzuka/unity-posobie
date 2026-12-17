@@ -23,10 +23,10 @@
   const mobile=matchMedia('(max-width: 900px)');
   const pages=$$('main > section.sec');
   const titles = new Map(pages.map(p=>[p,$('h2',p).textContent.trim()]));
-  const groups=['Основы Unity','Дизайн 3D-уровней','Программирование на C#','Справочник'];
+  const groups=['Основы Юнити','Дизайн 3D-уровней','Программирование на C#','Справочник'];
   const routes=['basics','design','programming','reference'];
   const logos=['box','peaks','code','words'];
-  const groupOf = p => p.classList.contains('u1')?2:!p.id.startsWith('ch')?3:Number(p.id.slice(2))<=12?0:1;
+  const groupOf = p => p.hasAttribute('data-module') ? Number(p.dataset.module) : p.classList.contains('u1') ? 2 : 3;
   const chapters=groups.map((_,i)=>pages.filter(p=>groupOf(p)===i));
   const units=chapters.slice(0,3).flat();
   const side=new Map(), listings=new Map(), menus=[];
@@ -35,9 +35,44 @@
     get(k,def) { try{return JSON.parse(localStorage.getItem('unity-book:'+k))??def;}catch{return def;} },
     set(k,value) { try{localStorage.setItem('unity-book:'+k,JSON.stringify(value));}catch{} }
   };
-  const done=new Set(store.get('finished',[]).filter(id=>units.includes(byId(id))));
-  const stars=new Set(store.get('stars',[]).filter(id=>pages.includes(byId(id))));
-  let last=store.get('place',''), current=null, shelf=2;
+  // The first 19 topics used to link to individual cards by their position.
+  const oldSteps = {
+    ch1:'engine hub hub', ch2:'ch2 ch2 hub hub hub', ch3:'ch3 ch3 ch2 ch4 ch4',
+    ch4:'ch4 ch4 ch4 ch4', ch5:'family family local',
+    ch6:'ch6 ch6 branches-tree branches-tree check-tree ch6',
+    ch7:'mesh mesh mesh mesh', ch8:'ch8 ch8 ch8 surface surface glass glass',
+    ch9:'ch9 ch9 ch9 ch9', ch10:'assets greybox rooms rooms rooms',
+    ch11:'ch11 ch11 playtest peer-plan', ch12:'ch12 ch12 ch12',
+    ch13:'terrain terrain terrain height terrace', ch14:'layers normal layers water water water',
+    ch15:'light-design lantern sun lantern spot bake light-design light-design',
+    ch16:'engine idea brief paths map bubbles orient style board',
+    ch17:'camp camp camp camp smoke smoke smoke smoke smoke-color smoke-color flame flame',
+    ch18:'ch18 ch18 ch18 ch18 ch18', ch19:'ch19 ch19 ch19 ch19 ch19'
+  };
+  function resolve(id) {
+    const match=/^(ch\d+)-part-(\d+)$/.exec(id);
+    const step=match && oldSteps[match[1]]?.split(' ')[Number(match[2])-1];
+    return byId(step || id);
+  }
+  const finished=new Set(store.get('finished',[]));
+  if(!store.get('merged-lessons',false)){
+    const original=[...finished];
+    for(const p of chapters[0].concat(chapters[1])){
+      const oldTopics=Object.keys(oldSteps).filter(id=>p.contains(byId(id)));
+      if(!oldTopics.every(id=>finished.has(id)))finished.delete(p.id);
+    }
+    store.set('finished',[...finished].filter(id=>units.includes(byId(id))));
+    store.set('merged-lessons',{previous:original});
+  }
+  const done=new Set([...finished].filter(id=>units.includes(byId(id))));
+  // Keep a bookmark's old destination even when it is now a step inside a lesson.
+  const stars=new Map();
+  for(const id of store.get('stars',[])){
+    const target=resolve(id);
+    const page=target?.closest('main > section.sec');
+    if(page && !stars.has(page.id))stars.set(page.id,target.id);
+  }
+  let last=resolve(store.get('place',''))?.id, current=null, shelf=0;
   function node(tag,cls,text) {
     const el=document.createElement(tag);
     if(cls) el.className=cls;
@@ -127,13 +162,16 @@
     const bookmarks=$('#bookmarks');
     bookmarks.replaceChildren();
     if (!stars.size) bookmarks.append(node('p','empty-state','Открой тему и нажми значок закладки вверху. Здесь появится ссылка на неё.'));
-    for(const id of stars){
+    for(const [id,step] of stars){
       const item=node('div','bookmark-item');
       const remove=node('button','icon');
       remove.innerHTML=icon('close');
       remove.setAttribute('aria-label','Убрать из закладок · '+titles.get(byId(id)));
       remove.addEventListener('click',()=>toggleStar(id));
-      item.append(catalogItem(byId(id)),remove);
+      const row=catalogItem(byId(id));
+      row.href='#'+step;
+      if(id!==step)$('small',row).textContent=$('h3',byId(step))?.textContent||titles.get(byId(id));
+      item.append(row,remove);
       bookmarks.append(item);
     }
     const lastPage=byId(last)?.closest('main > section');
@@ -148,8 +186,9 @@
     if(!resume.querySelector('svg')) resume.insertAdjacentHTML('beforeend',icon('arrow'));
   }
   function toggleStar(id){
-    if(stars.has(id))stars.delete(id);else stars.add(id);
-    store.set('stars',[...stars]);
+    if(stars.has(id))stars.delete(id);
+    else stars.set(id,resolve(location.hash.slice(1))?.closest('article')?.id||id);
+    store.set('stars',[...stars.values()]);
     updateProgress();
   }
   star.addEventListener('click',()=>{ if(current)toggleStar(current.id); });
@@ -158,10 +197,8 @@
   pages.forEach((p,i)=>{
     const title=titles.get(p);
     const group=groupOf(p);
-    const isLesson=group===2;
+    const isLesson=group<3;
     const topics=$$(isLesson?'article':'.grid > .card, .trouble > .tr, dl.words > div, dl.keys > div',p);
-    const links=node('nav','quicklinks');
-    links.setAttribute('aria-label','В этой теме');
     const entry=(target,heading,body,priority=2)=> {
       index.push({id:target.id,heading,body,title,group,priority,
         key:normal(heading), hay:normal(body)});
@@ -171,9 +208,8 @@
       if(!item.id)item.id=p.id+'-part-'+(j+1);
       const h=$('h3,dt,.q',item)?.textContent.trim();
       if(!h)return;
-      if(group<2) links.append(link(item.id,'',h));
       const copy=item.cloneNode(true);
-      $$('.u1-file, .u1-pager, .experiment',copy).forEach(x=>x.remove());
+      $$('.u1-file, .u1-pager, .experiment, .workshop',copy).forEach(x=>x.remove());
       entry(item,h,copy.textContent.replace(/\s+/g,' '));
       $$('.u1-file',item).forEach((f,k)=>{
         f.id='file-'+item.id+'-'+(k+1);
@@ -181,11 +217,6 @@
         entry(f,pre.dataset.courseFile+' · '+h,pre.textContent.replace(/\s+/g,' '),1);
       });
     });
-    if(links.childElementCount>1){
-      const wrap=node('details','quick');
-      wrap.append(node('summary','','В этой теме'),links);
-      $('.sec-head',p).after(wrap);
-    }
     if (group===3) {
       const search=node('input','filter-input');
       search.type='search';
@@ -269,7 +300,7 @@
   function route(){
     const id=location.hash.slice(1);
     const tab=routes.indexOf(id);
-    const target=byId(id);
+    const target=resolve(id);
     const page=target?.closest('main > section.sec')||null;
     const bookmarks=id==='saved';
     const atHome=!bookmarks&&!page;
