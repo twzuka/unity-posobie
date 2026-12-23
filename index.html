@@ -181,6 +181,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <link rel="stylesheet" href="navigation.css?v=73d7968fc8">
 <link rel="stylesheet" href="workshop.css?v=5126cc5cff">
 <link rel="stylesheet" href="glossary.css?v=356c181d1a">
+<link rel="stylesheet" href="winter/lesson.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -2939,25 +2940,44 @@ public class Missile : MonoBehaviour
 <section class="sec u1" id="ch28" aria-labelledby="lesson-8">
 <div class="u1-hero"><div class="u1-title">
 <div class="u1-eyebrow"><span>Программирование на C#</span><i></i> Unity 6</div>
-<h2 id="lesson-8">Интерфейс игрока</h2><p>Соберём игровой экран с сердцем, монетами и обратным отсчётом. Числа на нём будут меняться вместе с состоянием героя.</p>
-</div><div class="u1-illustration" aria-hidden="true"><svg viewBox="0 0 300 215" fill="none" aria-hidden="true">
- <path d="M-20 182 192 68l129 68M-3 145 205 252M40 123 245 231M90 101 285 209M140 77 335 187M-3 217 235 93M54 236 290 114M128 233 308 139" stroke="#546e92" opacity=".4"/>
- <path fill="#141e2d" d="m44 164 104-53 109 52-107 49z"/>
- <path fill="#496987" d="m58 147 95-46 92 46v12l-93 46-94-46z"/>
- <path fill="#314662" d="m152 193 93-46v12l-93 46z"/>
- <path fill="#89c5ef" d="m58 147 95-46 92 46-93 46z"/>
- <path fill="#364f6e" d="m67 147 86-41 83 41-84 41z"/>
- <path d="M99 131V64l59-29 55 28v65l-60 29z" fill="#7ce5c2"/>
- <path d="m99 64 59-29 55 28-60 29z" fill="#bcffdd"/><path fill="#328f8b" d="M153 92l60-29v65l-60 29z"/>
- <g transform="matrix(1 .23 0 1 58 57)"><rect width="116" height="74" rx="10" fill="#56779e"/><rect x="4" y="-4" width="116" height="74" rx="9" fill="#182539" stroke="#a7c5ff" stroke-width="2"/><path d="M18 9h.5m8 0h.5m8 0h.5" stroke="#7ce5c2" stroke-width="4" stroke-linecap="round"/>
- <text fill="#e4f3ff" x="62" y="51" text-anchor="middle" font-family="Consolas,monospace" font-size="30" font-weight="bold">♥</text></g>
- <path d="M70 33h14m-7-7v14m145 60h15m-7-7v14" stroke="#ffe1a2" stroke-width="3"/><circle cx="46" cy="111" r="3" fill="#b5a6ff"/></svg></div></div>
-<nav class="u1-road" aria-label="Шаги урока"><a href="#canvas"><span>1</span>Холст</a>
+<h2 id="lesson-8">Интерфейс игрока</h2><p>Последние сани отправляются к ёлке! Укрась свой платформер и помоги курьеру следить за здоровьем, монетами и временем.</p>
+</div><div class="u1-illustration" aria-hidden="true"><img class="winter-hero" src="winter/ChristmasTree.png" width="280" height="248" alt=""></div></div>
+<nav class="u1-road" aria-label="Шаги урока"><a href="#sleigh"><span>❄</span>Зима</a><a href="#canvas"><span>1</span>Холст</a>
 <a href="#anchors"><span>2</span>Якоря</a>
 <a href="#tmp"><span>3</span>Текст</a>
 <a href="#hud"><span>4</span>Данные</a>
 <a href="#hudtime"><span>5</span>Таймер</a>
 <a href="#verify-hud"><span>6</span>Проверка</a></nav>
+<article id="sleigh" data-search-page data-s>
+<div class="task-ref">27 декабря · 5 минут на оформление</div>
+<h3>Преврати свой уровень в зимнюю трассу</h3>
+<p class="u1-lead">Открой свой 3D-платформер. На финише курьера будет ждать ёлка, а у старта пойдёт снег. Монеты, ловушки и код игрока оставь как есть.</p>
+<div class="winter-pack">
+<img src="winter/Square.png" width="1080" height="432" alt="Пример расстановки моделей из набора. У ёлки стоят подарки, у снеговика — фонарь и гирлянда.">
+<div><strong>Последние сани</strong><p>7 префабов, 2 материала и 5 картинок для интерфейса. Весь набор в одном файле.</p>
+<a class="winter-get" href="winter/NewYear.unitypackage" download>Скачать набор для Unity ↓</a>
+<small>NewYear.unitypackage · меньше 1 МБ</small></div></div>
+<h4>1. Импортируй набор</h4>
+<ol><li>Останови Play. Сохрани сцену с помощью Ctrl + S. Если набор уже лежит в <code>Assets → NewYear</code>, переходи к шагу 2.</li>
+<li>В Unity выбери <strong>Assets → Import Package → Custom Package…</strong>. Открой скачанный <code>NewYear.unitypackage</code>. Распаковывать его не нужно.</li>
+<li>В окне Import Unity Package оставь все галочки и нажми <strong>Import</strong>. В окне Project открой <code>Assets → NewYear → Prefabs</code>.</li></ol>
+<h4>2. Поставь ёлку и добавь снег</h4>
+<ol><li>Перетащи <strong>ChristmasTree</strong> в окно Scene на землю сбоку от финиша. Если до финиша ещё далеко, поставь её у ближайшего поворота.</li>
+<li>Перетащи <strong>Snow</strong> на землю у старта. Это снегопад вокруг места, куда ты поставил объект. Посмотри на него в Play.</li>
+<li>Осталась минута? Останови Play и выбери ещё одну декорацию из каталога. Если нужно, нажми W и подвинь её стрелками. Клавиша E поможет повернуть снеговика лицом к герою.</li></ol>
+<div class="winter-grid"><figure><img src="winter/ChristmasTree.png" alt="Ёлка со звездой" width="280" height="248" loading="lazy"><figcaption><strong>ChristmasTree</strong>У финиша</figcaption></figure><figure><img src="winter/Snowman.png" alt="Снеговик в шарфе" width="280" height="248" loading="lazy"><figcaption><strong>Snowman</strong>У старта</figcaption></figure><figure><img src="winter/ChristmasLights.png" alt="Два фонаря с гирляндой" width="280" height="248" loading="lazy"><figcaption><strong>ChristmasLights</strong>У входа</figcaption></figure><figure><img src="winter/Gifts.png" alt="Три подарка" width="280" height="248" loading="lazy"><figcaption><strong>Gifts</strong>Под ёлкой</figcaption></figure><figure><img src="winter/WinterForest.png" alt="Заснеженные ели" width="280" height="248" loading="lazy"><figcaption><strong>WinterForest</strong>За трассой</figcaption></figure><figure><img src="winter/WinterLamp.png" alt="Фонарь" width="280" height="248" loading="lazy"><figcaption><strong>WinterLamp</strong>У поворота</figcaption></figure></div>
+<details class="u1-fold"><summary>Ещё есть время? Добавь вечернее небо и заснеженные платформы</summary>
+<p>Сначала останови Play. Открой в Project папку <code>Assets → NewYear → Materials</code>.</p>
+<p><b>Небо.</b> Перетащи <strong>WinterSky</strong> на свободный участок неба в Scene. Или открой Window → Rendering → Lighting → Environment и перетащи WinterSky в поле Skybox Material. Если в Game фон не меняется, проверь у камеры режим Skybox.</p>
+<p><b>Снег на платформе.</b> Перетащи <strong>SnowMaterial</strong> на одну обычную платформу с Mesh Renderer. Проверь результат. Не закрашивай лаву, ловушки и кнопки. Если материал попал не туда, нажми Ctrl + Z.</p></details>
+<details class="u1-fold"><summary>Не получается импортировать или не видно снега</summary>
+<p>Проверь, что ты открыл нужный проект. Найди NewYear в Project. Если модели розовые, повтори импорт со всеми галочками, включая Core. Если снег идёт далеко, выбери Snow в Hierarchy и передвинь его к старту. На длинной трассе можно сделать копию через Ctrl + D.</p>
+<p>Если набор не заработал, продолжай с обычным уровнем. Возьми Heart.png и Coin.png в «Ассетах для скачивания» на платформе или <a href="winter/WinterHUD.zip" download>скачай только картинки HUD</a>. Распакуй ZIP, перетащи PNG в окно Project, выбери Texture Type → Sprite (2D and UI), Sprite Mode → Single и нажми Apply.</p></details>
+<h4>3. Проверь путь и переходи к интерфейсу</h4>
+<p>Нажми Play. Видно ли, куда прыгать? Можно ли взять монету? Останови Play, исправь положение украшений, если нужно, и нажми Ctrl + S. За оформление отдельно ничего сдавать не нужно.</p>
+<div class="u1-call"><b>Пять минут прошли?</b>Переходи к шагу «Холст», даже если пока стоит только ёлка. Папка HUD понадобится на шагах «Якоря» и «Текст».</div>
+<nav class="u1-pager" aria-label="Шаги урока, Зима"><a href="#canvas">Далее · Холст →</a></nav>
+</article>
 <article id="canvas" data-search-page data-s>
 <div class="task-ref">Задание на платформе «Интерфейс игрока»</div>
 <h3>Где живут элементы интерфейса</h3>
@@ -2966,39 +2986,45 @@ public class Missile : MonoBehaviour
 <ol>
 <li>В Hierarchy выбери UI → Image. Unity создаст Canvas, а при необходимости и EventSystem для взаимодействия с UI. На Canvas выбери Render Mode → Screen Space - Overlay, чтобы интерфейс рисовался поверх игры.</li>
 <li>У Canvas Scaler в UI Scale Mode задай Scale With Screen Size и Reference Resolution 1920 × 1080. При таком эталоне удобно подбирать размеры. Удали временный Image.</li>
-<li>На Canvas добавь Grid Layout Group. Задай Cell Size (600, 150), Spacing (5, 0), Child Alignment → Upper Center. Создай три пустых дочерних UI-контейнера с Rect Transform. Первый назови HealthBar, второй TimerBox, третий CoinsBox.</li>
+<li>На Canvas добавь Grid Layout Group. Задай Cell Size (600, 150), Spacing (5, 0), Child Alignment → Upper Center. Создай три пустых дочерних UI-контейнера с Rect Transform. Первый назови HealthBar, второй Timer, третий CoinsCounter.</li>
 </ol>
-<p>Порядок соседей в Hierarchy задаёт порядок ячеек. Перетащи CoinsBox выше и проверь результат. Верни его вправо. Внутренние объекты каждой ячейки расположим отдельно.</p>
-<nav class="u1-pager" aria-label="Шаги урока, Холст"><a href="#anchors">Далее · Якоря →</a></nav>
+<p>Порядок соседей в Hierarchy задаёт порядок ячеек. Перетащи CoinsCounter выше и проверь результат. Верни его вправо. Внутренние объекты каждой ячейки расположим отдельно.</p>
+<nav class="u1-pager" aria-label="Шаги урока, Холст"><a href="#sleigh">← Зима</a><a href="#anchors">Далее · Якоря →</a></nav>
 </article>
 <article id="anchors" data-search-page data-s>
 <h3>Сердце и шкала здоровья</h3>
 <p class="u1-lead">Якоря задают точки привязки к прямоугольнику родителя. У нижнего левого угла координаты (0, 0), у верхнего правого (1, 1). Pivot — опорная точка самого элемента.</p>
+<div class="winter-hint"><img src="winter/Heart.png" width="66" height="66" alt=""><p><b>Сердце в шапке.</b> Картинки уже в <code>NewYear → HUD</code>. На старых скриншотах сердце другое. Для обычной версии подойдут иконки платформы. <a href="#sleigh">Вернуться к набору</a>.</p></div>
 <ol>
 <li>Внутри HealthBar создай UI → Image с именем Heart. Поставь Anchors Min (0, 0) и Max (1, 1). Обнули отступы. Видишь, как картинка растянулась?</li>
 <li>Сделай оба якоря (0,5, 0,5). Вместо отступов появятся размеры и позиция. Теперь открой Anchor Presets и с <a href="#keys-part-42">Shift</a> нажми middle-left, чтобы переместить и Pivot. Задай Pos X и Y по 0, размер 100 × 100.</li>
-<li>Перетащи картинку сердца в Source Image. Если файл не принимается, выдели его в Project, укажи Texture Type → Sprite (2D and UI), нажми Apply.</li>
+<li>Выбери Heart. Из <code>Assets → NewYear → HUD</code> перетащи <strong>Heart.png</strong> в Image → Source Image. Включи Preserve Aspect. Если файл не принимается, выдели его в Project, укажи Texture Type → Sprite (2D and UI), нажми Apply.</li>
 <li>В том же HealthBar создай UI → Slider, назови Bar. Выбери средний якорь, размеры 400 × 50. Убери видимый бегунок Handle Slide Area, отключи Interactable. Для Background выбери тёмно-красный, для Fill — светло-красный.</li>
 <li>У Background, Fill Area и Fill проверь отступы. Убери лишние поля по краям. Поставь Min Value 0, Max Value 10, Whole Numbers и Value 10. Уменьши Value до 5. Ожидай половину полосы.</li>
 </ol>
+<details class="u1-fold"><summary>По желанию · ледяная шкала здоровья</summary>
+<p>Сначала проверь обычную шкалу. Затем в Bar → Background перетащи <b>FrostBack</b> в Image → Source Image. В Bar → Fill Area → Fill назначь <b>FrostFill</b>. Для обеих картинок выбери белый Color, полную непрозрачность и Image Type → Sliced. Не меняй ссылки Slider. Проверь, что при Value 5 из 10 полоска заполнена наполовину.</p>
+<img src="winter/FrostBack.png" alt="Тёмная основа шкалы" width="180"><img src="winter/FrostFill.png" alt="Голубое заполнение" width="180"></details>
+<div class="u1-call"><b>После шкалы — тест «Интерфейс игрока»</b>Открой задание на платформе. Если понадобится подсказка, загляни в «Гайдлайн: Интерфейс игрока». После перерыва вернись сюда и выбери «Текст».</div>
 <div class="u1-ask"><strong>Почему Heart должен быть дочерним для HealthBar, а не четвёртым ребёнком Canvas?</strong><div class="u1-answers"><button type="button" data-right data-tip="Grid Layout Group управляет прямыми детьми. Внутри контейнера сердце можно привязать к краю.">Сетка выделит ему отдельную ячейку</button><button type="button" data-tip="Тип компонента не меняется при переносе.">Картинка станет текстом</button></div><p role="status"></p></div>
 <nav class="u1-pager" aria-label="Шаги урока, Якоря"><a href="#canvas">← Холст</a><a href="#tmp">Далее · Текст →</a></nav>
 </article>
 <article id="tmp" data-search-page data-s>
 <h3>Монеты и цифры таймера</h3>
 <p class="u1-lead">TextMesh Pro помогает рисовать текст в игре. Для холста нужен UI-вариант. Его компонент в коде называется TextMeshProUGUI.</p>
+<div class="winter-hint"><img src="winter/Coin.png" width="66" height="66" alt=""><p><b>Монета со снежинкой.</b> Для объекта Coin возьми <code>NewYear → HUD → Coin.png</code>. Иконка меняется только в интерфейсе. Сами монеты на трассе оставь прежними.</p></div>
 <ol>
-<li>В CoinsBox добавь Image с именем Coin и назначь спрайт монетки. Рядом создай UI → Text - TextMeshPro и назови Counter. Если открылся TMP Importer, выбери Import TMP Essentials. Повторно открыть импорт можно через Window → TextMeshPro → Import TMP Essential Resources.</li>
+<li>В CoinsCounter добавь Image с именем Coin и перетащи Coin.png в Image → Source Image. Включи Preserve Aspect. Рядом создай UI → Text - TextMeshPro и назови Counter. Если открылся TMP Importer, выбери Import TMP Essentials. Повторно открыть импорт можно через Window → TextMeshPro → Import TMP Essential Resources.</li>
 <li>В Counter поставь «0». Подбери middle-left, middle-center или middle-right так, чтобы иконка и число не перекрывались. Впиши 100 и убедись, что три цифры помещаются.</li>
-<li>В TimerBox создай ещё один текст TimerText, поставь по центру и задай пример «1:09». Выравнивание текста тоже сделай по центру.</li>
+<li>В контейнере Timer на Canvas создай ещё один текст TextMeshPro с именем Time, поставь по центру и задай пример «1:09». Выравнивание текста тоже сделай по центру.</li>
 </ol>
-<details class="u1-fold"><summary>Как поставить шрифт из задания?</summary><p>Помести файл LuckiestGuy в Art/Fonts. В Window → TextMeshPro → Font Asset Creator укажи его в Source Font File. Включи цифры и двоеточие в набор символов. Нажми Generate Font Atlas, сохрани полученный ассет и перетащи в Font Asset у Counter. Если появились квадраты, проверь набор символов.</p></details>
+<div class="winter-hint"><img src="winter/Clock.png" width="66" height="66" alt=""><p><b>По желанию.</b> Внутри Timer рядом с Time добавь UI → Image. Назови Clock, выбери Clock.png в Source Image, поставь размер 80 × 80 и сдвинь влево от текста. Не закрывай цифры. В коде нужен именно текст Time.</p></div><details class="u1-fold"><summary>Как поставить шрифт из задания?</summary><p>Помести файл LuckiestGuy в Art/Fonts. В Window → TextMeshPro → Font Asset Creator укажи его в Source Font File. Включи цифры и двоеточие в набор символов. Нажми Generate Font Atlas, сохрани полученный ассет и перетащи в Font Asset у Counter. Если появились квадраты, проверь набор символов.</p></details>
 <nav class="u1-pager" aria-label="Шаги урока, Текст"><a href="#anchors">← Якоря</a><a href="#hud">Далее · Данные →</a></nav>
 </article>
 <article id="hud" data-search-page data-s>
 <div class="task-ref">Задание на платформе «Программирование UI»</div>
 <h3>Откуда шкала берёт здоровье</h3>
-<p class="u1-lead">Составь карту связей. У Player хранятся числа. Компонент PlayerUI читает их и обновляет конкретные элементы холста.</p>
+<p class="u1-lead">На платформе открой «Программирование UI». В центре ментальной карты напиши PlayerUI и добавь две ветки «Поля» и «Методы». Сначала заполни их самостоятельно, затем сверься с примером. У Player хранятся числа. Компонент PlayerUI читает их и обновляет конкретные элементы холста.</p>
 <ol>
 <li>Открой Player.cs. Поля <code>health</code> и <code>coins</code> теперь доступны извне через <code>public</code>. Добавь <code>maxHealth</code> и задай ему то же начальное значение, что у здоровья. В примере это 10.</li>
 </ol>
@@ -3107,7 +3133,7 @@ public class PlayerUI : MonoBehaviour
 </article>
 <article id="hudtime" data-search-page data-s>
 <h3>Добавь вывод оставшегося времени</h3>
-<p class="u1-lead">В Timer.cs уже есть <a href="#countdown">обратный отсчёт</a>. Дополни его ссылкой timerText и двумя строками в конце Update. Готовая версия из проекта сохраняет исходное прибавление 59.</p>
+<p class="u1-lead">Открой уровень с инструкцией в «Программировании UI». Сначала попробуй самостоятельно вывести время на экран. В Timer.cs уже есть <a href="#countdown">обратный отсчёт</a>. Дополни его ссылкой timerText и двумя строками в конце Update. Готовая версия из проекта сохраняет исходное прибавление 59.</p>
 <details class="u1-file"><summary><span>Timer.cs</span><span>Решение целиком</span></summary>
 <div class="u1-file-body"><div class="u1-file-controls"><span>Пример из проекта</span><button type="button" class="u1-copy">Копировать</button></div>
 <pre class="cs" tabindex="0" data-course-file="Timer.cs" data-source="6"><code>using System.Collections;
@@ -3149,7 +3175,7 @@ public class Timer : MonoBehaviour
     }
 }</code></pre><small role="status"></small></div></details>
 <ol>
-<li>Перетащи TimerText в поле Timer Text на объекте Timer. Для проверки выставь 1 минуту и 9 секунд перед запуском.</li>
+<li>Перетащи текст Canvas → Timer → Time в поле Timer Text у компонента Timer (Script). Не перепутай контейнер Timer на холсте с объектом, на котором работает скрипт. Для проверки выставь 1 минуту и 9 секунд перед запуском.</li>
 <li>Метод <code>Mathf.RoundToInt</code> округляет дробное число до ближайшего целого. Склейка через <code>+</code> вставляет двоеточие между числами. В образце одиночная цифра выводится как «1:9».</li>
 </ol>
 <details class="u1-fold"><summary>Как получить 1:09 без потери секунды?</summary><p>Для точной минуты <a href="#countdown">исправь переход</a>. Вместо последних двух строк вывода можно считать общее время и разделить его обратно. <code>CeilToInt</code> округляет вверх, чтобы начатая секунда ещё отображалась. Оператор <code>%</code> даёт остаток, а <code>D2</code> дополняет его слева нулём.</p></details>
@@ -3163,6 +3189,8 @@ timerText.text = (total / 60) + ":" + (total % 60).ToString("D2");</code></pre>
 <h3>Проверь интерфейс без Console</h3>
 <p class="u1-lead">Предложи напарнику назвать количество монет, оставшееся время и здоровье сразу после контакта с противником.</p>
 <div class="u1-checklist"><div><strong>Мой результат</strong><output></output></div><label><input type="checkbox"><span>Иконки и числа не перекрываются при двух размерах окна Game.</span></label><label><input type="checkbox"><span>Подбор монеты сразу увеличивает число, а потеря здоровья уменьшает полосу.</span></label><label><input type="checkbox"><span>Таймер обновляется до перезапуска уровня.</span></label><label><input type="checkbox"><span>Все три ссылки PlayerUI и поле Timer Text заполнены.</span></label></div>
+<div class="u1-call"><b>Сдай «Программирование UI» на платформе</b>Останови Play и сохрани сцену. Обнови в своём репозитории <code>Player.cs</code>, <code>PlayerUI.cs</code> и <code>Timer.cs</code>. Открой репозиторий в браузере и проверь, что изменения появились. Скопируй ссылку на репозиторий, вставь её в ответ на платформе и отправь. Ссылка на это пособие для сдачи не подходит.</div>
+<details class="u1-fold"><summary>Если вы уже сдали работу · репортаж с трассы</summary><p>Один играет, второй вслух отмечает, что произошло со здоровьем, монетами и временем. Поменяйтесь ролями. Какая подсказка помогла успеть к ёлке?</p></details>
 <h4>Дополнительно. Почему аптечек может не хватить</h4>
 <p>В задании на повторение условий разберись с Medicine.cs. Для отдельной проверки добавь его на объект с Player и задай Medicine 1. Сначала потеряй две жизни, потом дважды нажми <a href="#keys-part-41">правую кнопку мыши</a>.</p>
 <details class="u1-file"><summary><span>Medicine.cs</span><span>Дополнительное задание</span></summary>

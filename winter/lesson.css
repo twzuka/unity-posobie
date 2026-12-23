@@ -1,0 +1,21 @@
+#ch28 .winter-hero{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+#ch28 .u1-hero{background:radial-gradient(ellipse at 80% 60%,#30567c 0,transparent 47%),linear-gradient(115deg,#212836,#272342)}
+#ch28 .winter-pack{display:grid;grid-template-columns:48% 1fr;border:1px solid #455879;border-radius:16px;overflow:hidden;background:#212d40;margin:20px 0 26px}
+#ch28 .winter-pack img{width:100%;height:100%;min-height:180px;object-fit:cover;object-position:50% 50%}
+#ch28 .winter-pack>div{padding:19px 22px;align-self:center}
+#ch28 .winter-pack strong{font:700 23px/1.2 var(--f-body);color:white}
+#ch28 .winter-pack p{font-size:15px;line-height:1.4;margin:6px 0 15px;color:#d2dff3}
+#ch28 .winter-pack small{display:block;color:#c3cfe2;font-size:12px;margin-top:6px}
+#ch28 a.winter-get{display:inline-flex;align-items:center;font:700 16px/1.3 var(--f-body);padding:13px 18px;color:#102c2c;background:#7eeac9;text-decoration:none;border-radius:10px}
+#ch28 a.winter-get:hover{background:#b2ffe7}
+#ch28 .winter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+#ch28 .winter-grid figure{margin:0;text-align:center;background:linear-gradient(#213049,#252a34);border:1px solid #394961;border-radius:14px;padding:10px 8px 14px}
+#ch28 .winter-grid img{display:block;width:100%;height:130px;object-fit:contain;margin:auto}
+#ch28 .winter-grid figcaption{color:#bbcbe3;font-size:14px}
+#ch28 .winter-grid strong{display:block;color:#edf6ff;font-size:16px}
+#ch28 .winter-hint{display:flex;align-items:center;gap:18px;padding:8px 18px;background:#222e40;border-radius:12px;margin:18px 0}
+#ch28 .winter-hint img{flex-shrink:0}
+#ch28 .winter-hint p{font-size:15px;line-height:1.52}
+#ch28 .u1-road a{padding-inline:4px}
+@media(max-width:1150px){#ch28 .u1-road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0}#ch28 .u1-road a{min-height:40px;font-size:13px}#ch28{--tab-height:84px}#ch28 .winter-pack{grid-template-columns:1fr}#ch28 .winter-pack img{height:auto;min-height:0}}
+@media(max-width:640px){#ch28 .winter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ch28 .winter-grid strong{font-size:13px}#ch28 .winter-pack>div{padding:16px}#ch28 .winter-hint{gap:12px;padding:6px 12px}#ch28 .winter-hint img{width:44px;height:44px}#ch28 .u1-road a span{display:none}#ch28 .u1-road a{padding:2px 0;font-size:clamp(11px,3.15vw,13px)}}
