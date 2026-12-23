@@ -202,7 +202,7 @@
         if (copied) selection.removeAllRanges();
       }
       status.textContent = copied
-        ? name + ' скопирован. Замени весь текст файла в редакторе и сохрани.'
+        ? (button.dataset.copyMessage || name + ' скопирован. Замени весь текст файла в редакторе и сохрани.')
         : 'Код выделен. Нажми Ctrl + C или ⌘ + C, чтобы скопировать.';
       button.textContent = copied ? 'Скопировано ✓' : 'Код выделен';
       setTimeout(() => { button.textContent = 'Копировать'; }, 2500);

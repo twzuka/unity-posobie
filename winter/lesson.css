@@ -19,3 +19,40 @@
 #ch28 .u1-road a{padding-inline:4px}
 @media(max-width:1150px){#ch28 .u1-road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0}#ch28 .u1-road a{min-height:40px;font-size:13px}#ch28{--tab-height:84px}#ch28 .winter-pack{grid-template-columns:1fr}#ch28 .winter-pack img{height:auto;min-height:0}}
 @media(max-width:640px){#ch28 .winter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ch28 .winter-grid strong{font-size:13px}#ch28 .winter-pack>div{padding:16px}#ch28 .winter-hint{gap:12px;padding:6px 12px}#ch28 .winter-hint img{width:44px;height:44px}#ch28 .u1-road a span{display:none}#ch28 .u1-road a{padding:2px 0;font-size:clamp(11px,3.15vw,13px)}}
+#ch28 .snow-stage{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mint);margin:0 0 14px;font-size:14px;font-weight:600}
+#ch28 details.snow-tracker{margin:0;min-width:0;color:#eff4ff}
+#ch28 details.snow-tracker[open]{width:100%;padding-bottom:16px}
+#ch28 .snow-tracker summary{display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:7px 12px;margin:0;color:white;background:#283951;border-radius:9px;font-size:14px;cursor:pointer}
+#ch28 .snow-tracker output{color:var(--mint)}
+#ch28 .snow-tracker progress{accent-color:var(--mint);width:100%;height:10px;margin-top:14px}
+#ch28 .snow-tracker p,#ch28 .snow-tracker small{display:block;color:#bacedf;margin:10px 0;font-weight:400}
+#ch28 .snow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #3b495b;font-size:15px;font-weight:400}
+#ch28 .snow-row label{display:flex;align-items:flex-start;cursor:pointer;padding:10px 0;gap:10px}
+#ch28 .snow-row input{width:18px;height:18px;flex-shrink:0;accent-color:#7ee8cb;margin:3px 0 0}
+#ch28 .snow-row a{white-space:nowrap;min-width:68px;text-align:right}
+#ch28 .snow-row:has(input:checked) label{color:#85eccb}
+#ch28 .snow-end{background:#1f302e;border:1px solid #36564f;border-radius:12px;padding:15px 18px 7px;margin:20px 0}
+#ch28 .snow-end b,#ch28 .snow-must b,#ch28 .snow-tree b{color:var(--mint)}
+#ch28 .snow-row:last-child{border:0}
+#ch28 .snow-help{border-color:#886c45}
+#ch28 .snow-help summary{color:#ffda92}
+#ch28 .snow-demo{margin:16px 0 22px}
+#ch28 .snow-demo img{display:block;width:100%;height:auto;border-radius:14px}
+#ch28 .snow-demo figcaption{font-size:14px;color:#bfcdec;margin-top:8px}
+#ch28 .snow-tree{border-left:3px solid #8bb6ed;padding:12px 20px;background:#222d3d;border-radius:0 12px 12px 0;margin:18px 0}
+#ch28 .snow-tree pre{background:transparent;white-space:pre;overflow:auto;margin:10px 0;padding:0;border:0;color:#d6e9ff;font:15px/1.48 Consolas,monospace}
+#ch28 .snow-tree code{font:inherit}
+#ch28 .snow-tree p{color:#ccd9eb;font-size:14px;margin:4px 0}
+#ch28 .snow-table{border-collapse:collapse;width:100%;line-height:1.4;font-size:15px;margin:20px 0}
+#ch28 .snow-table caption{text-align:left;font-weight:bold;padding-bottom:8px;color:white}
+#ch28 .snow-table th,#ch28 .snow-table td{padding:9px 10px;border-top:1px solid #3e4958;text-align:left}
+#ch28 .snow-table thead th{background:#283448;color:#cbe0ff}
+#ch28 .snow-table tbody th{font-weight:500;color:#81e1c2}
+#ch28 .winter-grid summary{display:block;position:relative;cursor:pointer;text-align:center;padding:0 4px 10px;margin:0;font-size:14px;color:#c4d3e6}
+#ch28 .winter-grid summary:after{display:inline;position:static;margin-left:5px;color:var(--mint)}
+#ch28 .winter-grid details{margin:2px 0}
+#ch28 .winter-grid p{font-size:14px;text-align:left;margin:4px 8px}
+#ch28 .winter-grid figure{align-self:start}
+#ch28 .snow-code{white-space:pre-wrap;overflow-wrap:anywhere}
+#ch28 .snow-must{padding:12px 16px;border:1px solid #3f655f;border-radius:10px;background:#203331}
+@media(max-width:630px){#ch28 .snow-table{font-size:13px}#ch28 .snow-table :is(th,td){padding:7px 4px}#ch28 .snow-row{font-size:14px}#ch28 .snow-tree{padding:10px}#ch28 .snow-tree pre{font-size:13px}#ch28 .snow-stage{font-size:13px}#ch28 .snow-tracker summary{font-size:13px}#ch28 .winter-grid strong{font-size:12px}}
