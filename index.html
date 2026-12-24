@@ -181,7 +181,7 @@ footer{color:var(--muted);font-size:14px;padding-block:24px 40px;border-top:1px 
 <link rel="stylesheet" href="navigation.css?v=73d7968fc8">
 <link rel="stylesheet" href="workshop.css?v=5126cc5cff">
 <link rel="stylesheet" href="glossary.css?v=356c181d1a">
-<link rel="stylesheet" href="winter/lesson.css?v=2">
+<link rel="stylesheet" href="winter/lesson.css?v=3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -2940,7 +2940,7 @@ public class Missile : MonoBehaviour
 <section class="sec u1" id="ch28" aria-labelledby="lesson-8">
 <div class="u1-hero"><div class="u1-title">
 <div class="u1-eyebrow"><span>Программирование на C#</span><i></i> Unity 6</div>
-<h2 id="lesson-8">Интерфейс игрока</h2><p>Последние сани отправляются к ёлке! Укрась свой платформер и помоги курьеру следить за здоровьем, монетами и временем.</p>
+<h2 id="lesson-8">Интерфейс игрока</h2><p>Последние сани отправляются к ёлке! Открой свой платформер или зимнюю трассу и помоги курьеру следить за здоровьем, монетами и временем.</p>
 </div><div class="u1-illustration" aria-hidden="true"><img class="winter-hero" src="winter/ChristmasTree.png" width="280" height="248" alt=""></div></div>
 <nav class="u1-road" aria-label="Шаги урока"><a href="#sleigh"><span>❄</span>Зима</a><a href="#canvas"><span>1</span>Холст</a>
 <a href="#anchors"><span>2</span>Якоря</a>
@@ -2951,23 +2951,36 @@ public class Missile : MonoBehaviour
 <article id="sleigh" data-search-page data-s>
 <div class="snow-stage"><span>Слайды 18–19 · Зима · 5 минут</span></div>
 
-<h3>Преврати свой уровень в зимнюю трассу</h3>
-<p class="u1-lead">Открой свой 3D-платформер. На финише курьера будет ждать ёлка, а у старта пойдёт снег. Пока украшаешь уровень, оставь монеты, ловушки и код игрока как есть.</p>
+<h3>С чего начнёшь?</h3>
+<p class="u1-lead">В пособии два варианта. Выбери один и скачай только нужный файл. В обоих проектах ты сам создашь интерфейс игрока.</p>
+<div class="winter-options">
 <div class="winter-pack">
-<img src="winter/Square.png" width="1080" height="432" alt="Пример расстановки моделей из набора. У ёлки стоят подарки, у снеговика — фонарь и гирлянда.">
-<div><strong>Последние сани</strong><p>7 префабов, 2 материала и 5 картинок для интерфейса. Весь набор в одном файле.</p>
+<img src="winter/Square.png" width="1080" height="432" alt="Набор украшений для своего уровня">
+<div><strong>У меня есть свой проект</strong><p>Открой платформер с прошлого урока. Добавь ёлку, снег и картинки для интерфейса.</p>
 <a class="winter-get" href="winter/NewYear.unitypackage" download>Скачать набор для Unity ↓</a>
-<small>NewYear.unitypackage · меньше 1 МБ</small></div></div>
-<p class="snow-must"><b>За пять минут</b> поставь ёлку и снег, запусти игру и подбери монету. Другие украшения — если успеешь.</p><h4>1. Импортируй набор · 2 минуты</h4>
-<ol><li>Останови Play. Сохрани сцену с помощью Ctrl + S. Если набор уже лежит в <code>Assets → NewYear</code>, переходи к шагу 2.</li>
-<li>В Unity выбери <strong>Assets → Import Package → Custom Package…</strong>. Открой скачанный <code>NewYear.unitypackage</code>. Распаковывать его не нужно.</li>
-<li>В окне Import Unity Package оставь все галочки и нажми <strong>Import</strong>. В окне Project открой <code>Assets → NewYear → Prefabs</code>.</li></ol>
-<h4>2. Поставь ёлку и добавь снег · 3 минуты с проверкой</h4>
-<ol><li>Перетащи <strong>ChristmasTree</strong> в окно Scene на землю сбоку от финиша. Если до финиша ещё далеко, поставь её у ближайшего поворота.</li>
-<li>Перетащи <strong>Snow</strong> на землю у старта. Снег идёт вокруг этого объекта. Оставь Play выключенным, пока расставляешь декорации.</li>
-</ol>
-<p><b>Проверь путь.</b> Включи Play. Видишь снег? Сделай прыжок и подбери монету. Украшения не должны закрывать путь. Останови Play, поправь украшения, если нужно, и нажми Ctrl + S.</p>
-<div class="u1-call"><b>Время вышло?</b>Переходи на <a href="#canvas">«Холст»</a>, даже если готова только ёлка. Оформление отдельно сдавать не нужно.</div>
+<small>NewYear.unitypackage · меньше 1 МБ</small>
+<details class="u1-fold"><summary>Как добавить украшения?</summary>
+<ol><li>Останови Play и сохрани сцену (Ctrl + S). Если в Assets уже есть NewYear с папками Prefabs и HUD, сразу переходи к пункту 3.</li>
+<li>В Unity выбери <b>Assets → Import Package → Custom Package…</b> и открой NewYear.unitypackage. Оставь все галочки и нажми <b>Import</b>. Распаковывать файл не нужно.</li>
+<li>В <b>Assets → NewYear → Prefabs</b> найди ChristmasTree. Перетащи ёлку в Scene на край финиша или к повороту. Оставь проход свободным.</li>
+<li>Из той же папки перетащи <b>Snow</b> на землю у старта. Остальные украшения добавь, если успеешь.</li></ol></details>
+</div></div>
+<div class="winter-pack">
+<img src="winter/Start.png" width="1280" height="720" alt="Старт зимней трассы в Unity с ёлкой, подарками и снеговиком">
+<div><strong>У меня нет проекта</strong><p>Если платформера нет или он не открывается, возьми «Последние сани». Зима и иконки уже внутри.</p>
+<a class="winter-get" href="https://github.com/twzuka/unity-posobie/releases/download/unity-hud-dec27/LastSleigh.zip">Скачать проект ↓</a>
+<small>LastSleigh.zip · 105 МБ · Unity 6</small>
+<details class="u1-fold"><summary>Как открыть проект?</summary>
+<ol><li>Нажми правой кнопкой на <b>LastSleigh.zip → Извлечь всё</b>. Выбери отдельную пустую папку. Не распаковывай ZIP в другой проект.</li>
+<li>В <b>Unity Hub → Projects → Add → Add project from disk</b> выбери папку, внутри которой видны <b>Assets, Packages и ProjectSettings</b>.</li>
+<li>Открой проект в Unity 6 и дождись загрузки. Проект проверен в версии 6000.5.7f1. Если Hub просит другую версию, позови преподавателя.</li>
+<li>В окне Project открой <b>Assets → Levels → Scenes</b> и дважды нажми <b>Level_1</b>. Видишь ёлку и снеговика? Набор уже добавлен, повторный импорт не нужен.</li></ol></details>
+<p class="winter-scene"><b>Открылась пустая сцена Untitled?</b><br>Внизу в Project открой <b>Assets → Levels → Scenes</b>. Дважды щёлкни по сцене <b>Level_1</b> со значком Unity. Когда в Hierarchy появятся Player и Winter, нажми Play.</p>
+</div></div></div>
+<p class="snow-must"><b>Раскрой подсказку под своей кнопкой.</b> На открытие проекта и оформление есть 5 минут. Если загрузка затянулась, сразу скажи преподавателю.</p>
+<h4>Проверка для всех</h4>
+<p>Включи Play и щёлкни в Game. Пройдись (WASD), прыгни (пробел) и подбери монету. В «Последних санях» повернись мышью назад от старта. Монета исчезнет, а счётчик мы сделаем дальше.</p>
+<div class="u1-call"><b>Уровень работает?</b>Останови Play, нажми Ctrl + S и открой <a href="#canvas">«Холст»</a>. Оформление отдельно сдавать не нужно.</div>
 <details class="u1-fold snow-help"><summary>У меня не получается</summary><p><b>Модель под землёй или слишком большая.</b> Останови Play. Выдели её в Hierarchy и наведи курсор на Scene. Нажми F, чтобы увидеть объект. Нажми W и потяни зелёную стрелку вверх. Для размера нажми R и тяни центральный кубик. Для поворота нажми E и тяни кольцо. Ctrl + Z отменяет действие.</p><p><b>Не видно снега.</b> Выдели Snow. Перемести его в центр нужного участка трассы. Проверь в Play. Для длинного участка можешь продублировать Snow через Ctrl + D и сдвинуть копию.</p><p><b>Импорт не удался.</b> Проверь проект и папку Assets → NewYear. Если объекты розовые, повтори импорт со всеми галочками, включая Core. Если время вышло, работай на обычном уровне. Возьми Heart.png и Coin.png в «Ассетах для скачивания» на платформе или <a href="winter/WinterHUD.zip" download>скачай картинки HUD</a>. Распакуй ZIP и перетащи PNG в Project. Выдели картинки, выбери Texture Type → Sprite (2D and UI), Sprite Mode → Single и нажми Apply.</p></details>
 <details class="u1-fold"><summary>Как работает Snow</summary><p>Snow создаёт снегопад в области вокруг себя. Перетащи его на землю у старта в Scene. При необходимости смести к пути героя через W. Для проверки нажми Play.</p></details>
 <h4>Если успел · каталог украшений</h4><p>Нажми на название модели для подсказки. Все модели бери в папке Prefabs.</p>
@@ -6008,6 +6021,6 @@ public class ExitButton : MonoBehaviour
 <script src="workshop.js?v=4deaae6deb"></script>
 <script src="glossary.js?v=7d17ef7dae"></script>
 <script src="navigation.js?v=a06e1f7263"></script>
-<script src="winter/route.js?v=2"></script>
+<script src="winter/route.js?v=3"></script>
 </body>
 </html>

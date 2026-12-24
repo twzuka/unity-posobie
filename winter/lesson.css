@@ -56,3 +56,14 @@
 #ch28 .snow-code{white-space:pre-wrap;overflow-wrap:anywhere}
 #ch28 .snow-must{padding:12px 16px;border:1px solid #3f655f;border-radius:10px;background:#203331}
 @media(max-width:630px){#ch28 .snow-table{font-size:13px}#ch28 .snow-table :is(th,td){padding:7px 4px}#ch28 .snow-row{font-size:14px}#ch28 .snow-tree{padding:10px}#ch28 .snow-tree pre{font-size:13px}#ch28 .snow-stage{font-size:13px}#ch28 .snow-tracker summary{font-size:13px}#ch28 .winter-grid strong{font-size:12px}}
+
+#ch28 .winter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;align-items:start}
+#ch28 .winter-options .winter-pack{display:flex;flex-direction:column;min-width:0;margin:0;overflow-wrap:anywhere}
+#ch28 .winter-options .winter-pack img{height:auto;aspect-ratio:2.35;min-height:0;object-fit:cover}
+#ch28 .winter-options .winter-pack>div{align-self:stretch;padding:18px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+#ch28 .winter-options .winter-pack strong{font-size:20px}
+#ch28 .winter-options .winter-pack details{align-self:stretch;margin:14px 0 0}
+#ch28 .winter-options .winter-pack details li{font-size:15px;line-height:1.5}
+#ch28 .winter-options .winter-pack a{margin-top:0}
+@media(max-width:840px){#ch28 .winter-options{grid-template-columns:1fr}}
+#ch28 .winter-options .winter-pack .winter-scene{padding:12px 14px;margin:12px 0 0;border-left:3px solid #7eeac9;background:#192536;border-radius:6px}
