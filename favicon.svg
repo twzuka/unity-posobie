@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Unity handbook">
+  <rect width="64" height="64" rx="13" fill="#24272e"/>
+  <path d="M12 21 34 8 51 18 28 31Z" fill="#fff"/>
+  <path d="M12 21 28 31v13l10 6 0 4-6 4-20-12Z" fill="#f0edf8"/>
+  <path d="M38 34 54 25v22L38 56Z" fill="#bc91f8"/>
+</svg>
